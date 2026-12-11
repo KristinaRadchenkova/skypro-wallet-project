@@ -1,6 +1,6 @@
 .analysis-page {
   min-height: 100vh;
-  background-color: #F5F5F7;
+  background-color: #f5f5f7;
 }
 
 .analysis-container {
@@ -10,181 +10,298 @@
 }
 
 .analysis-title {
+  margin: 0 0 24px 0;
   font-size: 40px;
   font-weight: 700;
   color: #000000;
-  margin: 0 0 32px 0;
 }
 
-.analysis-content {
+.analysis-state {
+  margin: 0;
+  padding: 40px 0;
+  font-size: 15px;
+  color: #999999;
+  text-align: center;
+}
+
+.analysis-state--error {
+  color: #c0392b;
+}
+
+/* Фильтры */
+.analysis-filters {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 24px;
-  align-items: start;
-}
-
-/* Календарь */
-.calendar-card {
-  background: #ffffff;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 24px 32px;
   border-radius: 24px;
-  padding: 32px;
+  background: #ffffff;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
 
-.calendar-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: #000000;
-  margin: 0 0 24px 0;
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
 }
 
-.calendar-header {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.calendar-header span {
-  text-align: center;
-  font-size: 12px;
-  color: #999999;
-  font-weight: 400;
-}
-
-.calendar-month {
-  margin-bottom: 24px;
-}
-
-.month-name {
-  font-size: 16px;
+.filter-label {
+  min-width: 108px;
+  font-size: 13px;
   font-weight: 600;
-  color: #000000;
-  margin: 0 0 16px 0;
+  color: #6b6375;
 }
 
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+.filter-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filter-date {
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-.calendar-day {
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 50%;
-  background: #F5F5F7;
-  font-size: 14px;
+.filter-date .date-picker {
+  width: 168px;
+}
+
+.filter-date-label {
+  font-size: 13px;
+  color: #999999;
+}
+
+.filter-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-presets button,
+.filter-chip {
+  padding: 7px 14px;
+  border: 1px solid #d9d9e0;
+  border-radius: 20px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
   color: #333333;
   cursor: pointer;
   transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.calendar-day:hover {
-  background: #E5E5E5;
+.filter-presets button:hover,
+.filter-chip:hover {
+  border-color: #7b2ff2;
+  color: #7b2ff2;
 }
 
-.calendar-day--active {
-  background: #7B2FF2;
-  color: #ffffff;
+.filter-presets button.is-active {
+  border-color: #7b2ff2;
+  background: #f3e8ff;
+  color: #7b2ff2;
   font-weight: 600;
 }
 
-.calendar-day--active:hover {
-  background: #6A1FE0;
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-/* Диаграмма */
-.chart-card {
-  background: #ffffff;
+.filter-chip--active,
+.filter-chip--active:hover {
+  border-color: #7b2ff2;
+  background: #7b2ff2;
+  color: #ffffff;
+}
+
+/* Карточки */
+.analysis-card {
+  margin-bottom: 20px;
+  padding: 28px 32px;
   border-radius: 24px;
-  padding: 32px;
+  background: #ffffff;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
 
-.chart-header {
-  margin-bottom: 32px;
+.chart-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}
+
+.chart-range {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #999999;
 }
 
 .chart-total {
+  margin: 0;
   font-size: 32px;
   font-weight: 700;
   color: #000000;
-  margin: 0 0 8px 0;
 }
 
-.chart-period {
-  font-size: 14px;
+.view-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f3f3f6;
+  flex-shrink: 0;
+}
+
+.view-switch__button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #6b6375;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-switch__button:hover {
+  color: #7b2ff2;
+}
+
+.view-switch__button--active,
+.view-switch__button--active:hover {
+  background: #ffffff;
+  color: #7b2ff2;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.spend-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+
+.chart-axis {
+  font-family: inherit;
+  font-size: 11px;
+  fill: #9a94a6;
+}
+
+.chart-caption {
+  margin: 10px 0 0;
+  font-size: 13px;
   color: #999999;
+  text-align: left;
+}
+
+/* Разбивка по категориям */
+.breakdown-title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  text-align: left;
+}
+
+.breakdown-list {
+  display: grid;
+  gap: 14px;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.chart-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  min-height: 350px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid #F0F0F0;
-}
-
-.chart-bar-wrapper {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.breakdown-item {
+  display: grid;
+  grid-template-columns: 12px 140px 100px 1fr 120px 48px;
   align-items: center;
   gap: 12px;
-}
-
-.chart-bar {
-  width: 100%;
-  max-width: 80px;
-  border-radius: 12px 12px 0 0;
-  transition: all 0.3s;
-  min-height: 10px;
-}
-
-.chart-bar:hover {
-  opacity: 0.8;
-  transform: translateY(-2px);
-}
-
-.chart-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.chart-amount {
+  text-align: left;
   font-size: 14px;
+}
+
+.breakdown-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.breakdown-name {
   font-weight: 600;
   color: #000000;
 }
 
-.chart-category {
-  font-size: 13px;
-  color: #666666;
-  text-align: center;
+.breakdown-count {
+  font-size: 12px;
+  color: #999999;
 }
 
-/* Адаптивность */
-@media (max-width: 968px) {
-  .analysis-content {
-    grid-template-columns: 1fr;
+.breakdown-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: #f0f0f4;
+  overflow: hidden;
+}
+
+.breakdown-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+}
+
+.breakdown-sum {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #000000;
+}
+
+.breakdown-share {
+  text-align: right;
+  font-size: 12px;
+  color: #999999;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .breakdown-item {
+    grid-template-columns: 12px 1fr auto;
+    grid-template-areas:
+      'dot name sum'
+      '. bar bar'
+      '. count share';
   }
-  
-  .chart-container {
-    flex-wrap: wrap;
-    min-height: auto;
+
+  .breakdown-dot {
+    grid-area: dot;
   }
-  
-  .chart-bar-wrapper {
-    width: 30%;
+
+  .breakdown-name {
+    grid-area: name;
+  }
+
+  .breakdown-count {
+    grid-area: count;
+  }
+
+  .breakdown-bar {
+    grid-area: bar;
+  }
+
+  .breakdown-sum {
+    grid-area: sum;
+  }
+
+  .breakdown-share {
+    grid-area: share;
   }
 }

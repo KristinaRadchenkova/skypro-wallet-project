@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "bd8f9016e8a1075da1fd4341",
+    "login": "misha",
+    "name": "Миша",
+    "salt": "122993e82cb5acf24dfb6ad2e5a2c5a6",
+    "passwordHash": "2afc636e4d6e06219ac4ff049efd3484b92118d7dbc5365ccdb348fb49ec92bc10a4e1b11e4495c74f9ef7f7831eb167b6b695287405b96d2a73692c6e711224",
+    "createdAt": "2026-12-11T17:18:25.778Z"
+  },
+  {
+    "_id": "5fe24e96437c06419ab46e60",
+    "login": "anya",
+    "name": "Аня",
+    "salt": "a1ae9cc87ed23f5e9c344ad69c4b5950",
+    "passwordHash": "cd5aa58bf95036e166d1f7bd6a43d4e4ead794660f120fcc7aa1a1234f404d7929de6f01d2392fd8e9f1a69aab27a75286fbd9869f8fe0572d86a2d535e3db10",
+    "createdAt": "2026-12-11T17:18:25.801Z"
+  }
+]
