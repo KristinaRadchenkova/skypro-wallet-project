@@ -66,5 +66,22 @@
 }
 
 .header-logout:hover {
-  color: #7B2FF2;
+  color: #7b2ff2;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-user-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.header-guest {
+  font-size: 15px;
+  color: #999999;
 }

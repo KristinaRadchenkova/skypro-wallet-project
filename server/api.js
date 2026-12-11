@@ -1,0 +1,308 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { createSessionToken, hashPassword, readSessionToken, verifyPassword } from './auth.js';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const DATA_DIR = path.join(ROOT, 'data');
+const ACCOUNTS_DIR = path.join(DATA_DIR, 'accounts');
+const USERS_FILE = path.join(DATA_DIR, 'users.json');
+const SECRET_FILE = path.join(DATA_DIR, '.secret');
+
+const COOKIE_NAME = 'wallet_session';
+const SESSION_TTL = 7 * 24 * 60 * 60 * 1000;
+const MAX_BODY = 64 * 1024;
+
+const CATEGORIES = ['Еда', 'Транспорт', 'Жильё', 'Развлечения', 'Образование', 'Другое'];
+const LOGIN_RE = /^[a-z0-9_-]{3,20}$/;
+
+function ensureDirs() {
+  fs.mkdirSync(ACCOUNTS_DIR, { recursive: true });
+}
+
+function getSecret() {
+  ensureDirs();
+  if (!fs.existsSync(SECRET_FILE)) {
+    fs.writeFileSync(SECRET_FILE, crypto.randomBytes(32).toString('hex'), 'utf8');
+  }
+  return fs.readFileSync(SECRET_FILE, 'utf8').trim();
+}
+
+function readJson(file, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.tmp`;
+  fs.writeFileSync(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+  fs.renameSync(tmp, file);
+}
+
+function readUsers() {
+  const users = readJson(USERS_FILE, []);
+  return Array.isArray(users) ? users : [];
+}
+
+function saveUsers(users) {
+  writeJson(USERS_FILE, users);
+}
+
+function accountsFile(login) {
+  return path.join(ACCOUNTS_DIR, `${login}.json`);
+}
+
+function readExpenses(login) {
+  const rows = readJson(accountsFile(login), []);
+  return Array.isArray(rows) ? rows : [];
+}
+
+function saveExpenses(login, rows) {
+  writeJson(accountsFile(login), rows);
+}
+
+function sendJson(res, status, payload) {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(payload));
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > MAX_BODY) {
+        reject(new Error('Слишком большой запрос'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => resolve(raw));
+    req.on('error', reject);
+  });
+}
+
+async function readJsonBody(req) {
+  const raw = await readBody(req);
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new Error('Некорректный JSON');
+  }
+}
+
+function parseCookies(header = '') {
+  return header.split(';').reduce((acc, part) => {
+    const index = part.indexOf('=');
+    if (index > 0) {
+      const key = part.slice(0, index).trim();
+      const value = part.slice(index + 1).trim();
+      if (key) acc[key] = decodeURIComponent(value);
+    }
+    return acc;
+  }, {});
+}
+
+function getSessionUser(req) {
+  const token = parseCookies(req.headers.cookie || '')[COOKIE_NAME];
+  const session = readSessionToken(token, getSecret());
+  if (!session) return null;
+
+  return readUsers().find((user) => user.id === session.userId) || null;
+}
+
+function setSessionCookie(res, token) {
+  res.setHeader(
+    'Set-Cookie',
+    `${COOKIE_NAME}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL / 1000)}`
+  );
+}
+
+function clearSessionCookie(res) {
+  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);
+}
+
+function publicUser(user) {
+  return { id: user.id, login: user.login, name: user.name };
+}
+
+function validateExpense(payload) {
+  if (!payload || typeof payload !== 'object') return 'Тело запроса должно быть объектом';
+
+  const description = String(payload.description ?? '').trim();
+  if (!description || description.length > 120) return 'Описание: 1–120 символов';
+  if (!CATEGORIES.includes(payload.category)) return 'Неизвестная категория';
+
+  const date = String(payload.date ?? '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'Дата должна быть в формате YYYY-MM-DD';
+  if (Number.isNaN(new Date(`${date}T00:00:00`).getTime())) return 'Некорректная дата';
+
+  const amount = Number(payload.amount);
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 1_000_000_000) {
+    return 'Сумма должна быть положительным числом';
+  }
+
+  return null;
+}
+
+function validateRegistration(payload) {
+  const login = String(payload.login ?? '')
+    .trim()
+    .toLowerCase();
+  const name = String(payload.name ?? '').trim();
+  const password = String(payload.password ?? '');
+
+  if (!LOGIN_RE.test(login)) return 'Логин: 3–20 символов, латиница, цифры, - и _';
+  if (!name || name.length > 40) return 'Имя: 1–40 символов';
+  if (password.length < 4 || password.length > 100) return 'Пароль: 4–100 символов';
+
+  return null;
+}
+
+async function handleAuth(req, res, pathname) {
+  if (pathname === '/api/auth/me' && req.method === 'GET') {
+    const user = getSessionUser(req);
+    if (!user) return sendJson(res, 401, { error: 'Не авторизован' });
+    return sendJson(res, 200, publicUser(user));
+  }
+
+  if (pathname === '/api/auth/login' && req.method === 'POST') {
+    const payload = await readJsonBody(req);
+    const login = String(payload.login ?? '')
+      .trim()
+      .toLowerCase();
+    const password = String(payload.password ?? '');
+    const user = readUsers().find((item) => item.login === login);
+
+    if (!user || !verifyPassword(password, user.salt, user.passwordHash)) {
+      return sendJson(res, 401, { error: 'Неверный логин или пароль' });
+    }
+
+    const token = createSessionToken(user.id, getSecret(), SESSION_TTL);
+    setSessionCookie(res, token);
+    return sendJson(res, 200, publicUser(user));
+  }
+
+  if (pathname === '/api/auth/register' && req.method === 'POST') {
+    const payload = await readJsonBody(req);
+    const problem = validateRegistration(payload);
+    if (problem) return sendJson(res, 400, { error: problem });
+
+    const login = String(payload.login).trim().toLowerCase();
+    const users = readUsers();
+    if (users.some((item) => item.login === login)) {
+      return sendJson(res, 409, { error: 'Такой логин уже занят' });
+    }
+
+    const { salt, passwordHash } = hashPassword(payload.password);
+    const user = {
+      id: crypto.randomUUID(),
+      login,
+      name: String(payload.name).trim(),
+      salt,
+      passwordHash,
+      createdAt: new Date().toISOString(),
+    };
+
+    saveUsers([...users, user]);
+    saveExpenses(login, []);
+
+    const token = createSessionToken(user.id, getSecret(), SESSION_TTL);
+    setSessionCookie(res, token);
+    return sendJson(res, 201, publicUser(user));
+  }
+
+  if (pathname === '/api/auth/logout' && req.method === 'POST') {
+    clearSessionCookie(res);
+    return sendJson(res, 200, { ok: true });
+  }
+
+  return sendJson(res, 404, { error: 'Такого метода авторизации нет' });
+}
+
+async function handleExpenses(req, res, pathname) {
+  const user = getSessionUser(req);
+  if (!user) return sendJson(res, 401, { error: 'Нужно войти в аккаунт' });
+
+  if (pathname === '/api/expenses' && req.method === 'GET') {
+    return sendJson(res, 200, readExpenses(user.login));
+  }
+
+  if (pathname === '/api/expenses' && req.method === 'POST') {
+    const payload = await readJsonBody(req);
+    const problem = validateExpense(payload);
+    if (problem) return sendJson(res, 400, { error: problem });
+
+    const rows = readExpenses(user.login);
+    const expense = {
+      id: `api-${Date.now().toString(36)}-${rows.length}`,
+      description: String(payload.description).trim(),
+      category: payload.category,
+      date: payload.date,
+      amount: Math.round(Number(payload.amount)),
+    };
+
+    saveExpenses(user.login, [expense, ...rows]);
+    return sendJson(res, 201, expense);
+  }
+
+  if (pathname.startsWith('/api/expenses/') && req.method === 'DELETE') {
+    const id = decodeURIComponent(pathname.replace('/api/expenses/', ''));
+    if (!id) return sendJson(res, 400, { error: 'Не указан id' });
+
+    const rows = readExpenses(user.login);
+    const nextRows = rows.filter((row) => row.id !== id);
+    if (nextRows.length === rows.length) {
+      return sendJson(res, 404, { error: `Запись ${id} не найдена` });
+    }
+
+    saveExpenses(user.login, nextRows);
+    return sendJson(res, 200, { ok: true, id, removed: rows.length - nextRows.length });
+  }
+
+  res.setHeader('Allow', 'GET, POST, DELETE');
+  return sendJson(res, 405, { error: 'Метод не поддерживается' });
+}
+
+// REST-слой: авторизация на подписанной cookie + отдельный JSON-файл на аккаунт.
+export function apiPlugin() {
+  const middleware = async (req, res, next) => {
+    const url = new URL(req.url ?? '/', 'http://localhost');
+    const { pathname } = url;
+
+    if (!pathname.startsWith('/api/')) return next();
+
+    try {
+      if (pathname.startsWith('/api/auth/')) {
+        return await handleAuth(req, res, pathname);
+      }
+
+      if (pathname.startsWith('/api/expenses')) {
+        return await handleExpenses(req, res, pathname);
+      }
+
+      return sendJson(res, 404, { error: 'Неизвестный метод API' });
+    } catch (error) {
+      return sendJson(res, error.message === 'Некорректный JSON' ? 400 : 500, {
+        error: error.message,
+      });
+    }
+  };
+
+  return {
+    name: 'wallet-api',
+    configureServer(server) {
+      server.middlewares.use(middleware);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware);
+    },
+  };
+}

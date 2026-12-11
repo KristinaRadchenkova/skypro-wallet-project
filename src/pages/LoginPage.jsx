@@ -1,27 +1,35 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import Header from '../components/Header';
+import { useAuth } from '../auth/AuthContext';
 import './LoginPage.css';
 
 function LoginPage() {
-  const [email, setEmail] = useState('');
+  const { user, signIn } = useAuth();
+  const location = useLocation();
+  const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(false);
-  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    
-    // Простая валидация: email должен содержать @ и пароль не пустой
-    const emailValid = email.includes('@') && email.includes('.');
-    
-    if (!emailValid || !password) {
-      setError(true);
-      return;
+  const from = location.state?.from || '/';
+
+  if (user) return <Navigate to={from} replace />;
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError('');
+
+    try {
+      await signIn(login.trim(), password);
+    } catch (submitError) {
+      setError(submitError.message);
+    } finally {
+      setSubmitting(false);
     }
-    
-    setError(false);
-    navigate('/');
   };
 
   return (
@@ -33,39 +41,48 @@ function LoginPage() {
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <input
               type="text"
-              className={`auth-input ${error && !email.includes('@') ? 'auth-input--error' : ''} ${email ? 'auth-input--filled' : ''}`}
-              placeholder={error && !email.includes('@') ? 'Эл. почта *' : 'Эл. почта'}
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setError(false);
+              className={`auth-input ${login ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
+              placeholder="Логин"
+              autoComplete="username"
+              value={login}
+              onChange={(event) => {
+                setLogin(event.target.value);
+                setError('');
               }}
             />
             <input
               type="password"
-              className={`auth-input ${error && !password ? 'auth-input--error' : ''} ${password ? 'auth-input--filled' : ''}`}
-              placeholder={error && !password ? 'Пароль *' : 'Пароль'}
+              className={`auth-input ${password ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
+              placeholder="Пароль"
+              autoComplete="current-password"
               value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setError(false);
+              onChange={(event) => {
+                setPassword(event.target.value);
+                setError('');
               }}
             />
-            
+
             {error && (
-              <p className="auth-error-message">
-                Упс! Введенные вами данные некорректны. Введите данные корректно и повторите попытку.
+              <p className="auth-error-message" role="alert">
+                {error}
               </p>
             )}
-            
-            <button 
-              type="submit" 
-              className={`auth-button ${error ? 'auth-button--disabled' : ''}`}
-              disabled={error}
+
+            <button
+              type="submit"
+              className={`auth-button ${submitting || !login || !password ? 'auth-button--disabled' : ''}`}
+              disabled={submitting || !login || !password}
             >
-              Войти
+              {submitting ? 'Проверяем…' : 'Войти'}
             </button>
           </form>
+
+          <div className="auth-hint">
+            <p className="auth-hint-title">Демо-аккаунты</p>
+            <p className="auth-hint-text">misha / misha123 — Миша</p>
+            <p className="auth-hint-text">anya / anya123 — Аня</p>
+          </div>
+
           <div className="auth-footer">
             <p className="auth-footer-text">Нужно зарегистрироваться?</p>
             <Link to="/register" className="auth-footer-link">

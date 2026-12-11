@@ -116,6 +116,30 @@
   margin: 0 0 8px 0;
 }
 
+.auth-hint {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #F5F5F7;
+  text-align: left;
+}
+
+.auth-hint-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B6375;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.auth-hint-text {
+  margin: 0;
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.6;
+}
+
 .auth-footer-link {
   font-size: 14px;
   color: #7B2FF2;

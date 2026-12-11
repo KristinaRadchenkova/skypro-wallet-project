@@ -1,0 +1,7562 @@
+[
+  {
+    "id": "misha-2026-12-29",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-12-31",
+    "amount": 550
+  },
+  {
+    "id": "misha-2026-12-30",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-12-31",
+    "amount": 1050
+  },
+  {
+    "id": "misha-2026-12-31",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-12-31",
+    "amount": 2360
+  },
+  {
+    "id": "misha-2026-12-60",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-12-31",
+    "amount": 3170
+  },
+  {
+    "id": "misha-2026-12-62",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-12-31",
+    "amount": 2510
+  },
+  {
+    "id": "misha-2026-12-28",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-12-30",
+    "amount": 7350
+  },
+  {
+    "id": "misha-2026-12-61",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-12-30",
+    "amount": 1090
+  },
+  {
+    "id": "misha-2026-12-59",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-12-29",
+    "amount": 2560
+  },
+  {
+    "id": "misha-2026-12-89",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-12-29",
+    "amount": 2250
+  },
+  {
+    "id": "misha-2026-12-26",
+    "description": "Газ",
+    "category": "Жильё",
+    "date": "2026-12-28",
+    "amount": 1470
+  },
+  {
+    "id": "misha-2026-12-57",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-12-28",
+    "amount": 49140
+  },
+  {
+    "id": "misha-2026-12-58",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-12-28",
+    "amount": 3210
+  },
+  {
+    "id": "misha-2026-12-88",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-12-28",
+    "amount": 2760
+  },
+  {
+    "id": "misha-2026-12-90",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-12-28",
+    "amount": 1390
+  },
+  {
+    "id": "misha-2026-12-25",
+    "description": "Книги",
+    "category": "Образование",
+    "date": "2026-12-27",
+    "amount": 8140
+  },
+  {
+    "id": "misha-2026-12-27",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-12-27",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-12-24",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-12-26",
+    "amount": 9100
+  },
+  {
+    "id": "misha-2026-12-56",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-12-26",
+    "amount": 10540
+  },
+  {
+    "id": "misha-2026-12-86",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-12-26",
+    "amount": 1620
+  },
+  {
+    "id": "misha-2026-12-87",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-12-26",
+    "amount": 2800
+  },
+  {
+    "id": "misha-2026-12-23",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-12-25",
+    "amount": 3340
+  },
+  {
+    "id": "misha-2026-12-55",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-12-25",
+    "amount": 2730
+  },
+  {
+    "id": "misha-2026-12-85",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-12-25",
+    "amount": 8340
+  },
+  {
+    "id": "misha-2026-12-84",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-12-24",
+    "amount": 2510
+  },
+  {
+    "id": "misha-2026-12-52",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-12-23",
+    "amount": 4330
+  },
+  {
+    "id": "misha-2026-12-53",
+    "description": "Бассейн",
+    "category": "Развлечения",
+    "date": "2026-12-23",
+    "amount": 500
+  },
+  {
+    "id": "misha-2026-12-54",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-12-23",
+    "amount": 890
+  },
+  {
+    "id": "misha-2026-12-22",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-12-22",
+    "amount": 3250
+  },
+  {
+    "id": "misha-2026-12-83",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-12-22",
+    "amount": 2490
+  },
+  {
+    "id": "misha-2026-12-19",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-12-21",
+    "amount": 300
+  },
+  {
+    "id": "misha-2026-12-20",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-12-21",
+    "amount": 1680
+  },
+  {
+    "id": "misha-2026-12-21",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-12-21",
+    "amount": 2570
+  },
+  {
+    "id": "misha-2026-12-50",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-12-21",
+    "amount": 1550
+  },
+  {
+    "id": "misha-2026-12-51",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-12-21",
+    "amount": 2890
+  },
+  {
+    "id": "misha-2026-12-81",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-12-21",
+    "amount": 1870
+  },
+  {
+    "id": "misha-2026-12-49",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-12-20",
+    "amount": 3000
+  },
+  {
+    "id": "misha-2026-12-82",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-12-20",
+    "amount": 2230
+  },
+  {
+    "id": "misha-2026-12-18",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-12-19",
+    "amount": 3320
+  },
+  {
+    "id": "misha-2026-12-80",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-12-19",
+    "amount": 1660
+  },
+  {
+    "id": "misha-2026-12-17",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-12-18",
+    "amount": 2030
+  },
+  {
+    "id": "misha-2026-12-47",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-12-18",
+    "amount": 7290
+  },
+  {
+    "id": "misha-2026-12-48",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-12-18",
+    "amount": 1200
+  },
+  {
+    "id": "misha-2026-12-79",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-12-17",
+    "amount": 3220
+  },
+  {
+    "id": "misha-2026-12-15",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-12-16",
+    "amount": 4740
+  },
+  {
+    "id": "misha-2026-12-16",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-12-16",
+    "amount": 3380
+  },
+  {
+    "id": "misha-2026-12-45",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-12-16",
+    "amount": 3250
+  },
+  {
+    "id": "misha-2026-12-78",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-12-16",
+    "amount": 2520
+  },
+  {
+    "id": "misha-2026-12-13",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-12-15",
+    "amount": 1140
+  },
+  {
+    "id": "misha-2026-12-14",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-12-15",
+    "amount": 910
+  },
+  {
+    "id": "misha-2026-12-46",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-12-15",
+    "amount": 5330
+  },
+  {
+    "id": "misha-2026-12-77",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-12-15",
+    "amount": 1100
+  },
+  {
+    "id": "misha-2026-12-43",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-12-14",
+    "amount": 2300
+  },
+  {
+    "id": "misha-2026-12-76",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-12-14",
+    "amount": 6990
+  },
+  {
+    "id": "misha-2026-12-12",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-12-13",
+    "amount": 1210
+  },
+  {
+    "id": "misha-2026-12-44",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-12-13",
+    "amount": 2090
+  },
+  {
+    "id": "misha-2026-12-73",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-12-13",
+    "amount": 49050
+  },
+  {
+    "id": "misha-2026-12-74",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-12-13",
+    "amount": 2510
+  },
+  {
+    "id": "misha-2026-12-75",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-12-13",
+    "amount": 4640
+  },
+  {
+    "id": "misha-2026-12-11",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-12-11",
+    "amount": 3030
+  },
+  {
+    "id": "misha-2026-12-41",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-12-11",
+    "amount": 2570
+  },
+  {
+    "id": "misha-2026-12-42",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-12-11",
+    "amount": 310
+  },
+  {
+    "id": "misha-2026-12-71",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-12-11",
+    "amount": 570
+  },
+  {
+    "id": "misha-2026-12-09",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-12-10",
+    "amount": 1570
+  },
+  {
+    "id": "misha-2026-12-10",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-12-10",
+    "amount": 980
+  },
+  {
+    "id": "misha-2026-12-72",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-12-10",
+    "amount": 1610
+  },
+  {
+    "id": "misha-2026-12-07",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-12-09",
+    "amount": 400
+  },
+  {
+    "id": "misha-2026-12-08",
+    "description": "Онлайн-курс",
+    "category": "Образование",
+    "date": "2026-12-09",
+    "amount": 9630
+  },
+  {
+    "id": "misha-2026-12-39",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-12-09",
+    "amount": 680
+  },
+  {
+    "id": "misha-2026-12-40",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-12-09",
+    "amount": 3010
+  },
+  {
+    "id": "misha-2026-12-70",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-12-09",
+    "amount": 420
+  },
+  {
+    "id": "misha-2026-12-38",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-12-08",
+    "amount": 640
+  },
+  {
+    "id": "misha-2026-12-68",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-12-08",
+    "amount": 230
+  },
+  {
+    "id": "misha-2026-12-69",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-12-08",
+    "amount": 210
+  },
+  {
+    "id": "misha-2026-12-05",
+    "description": "Kontur.Школа",
+    "category": "Образование",
+    "date": "2026-12-07",
+    "amount": 1280
+  },
+  {
+    "id": "misha-2026-12-06",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-12-07",
+    "amount": 2880
+  },
+  {
+    "id": "misha-2026-12-37",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-12-07",
+    "amount": 2750
+  },
+  {
+    "id": "misha-2026-12-67",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-12-07",
+    "amount": 820
+  },
+  {
+    "id": "misha-2026-12-66",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-12-06",
+    "amount": 500
+  },
+  {
+    "id": "misha-2026-12-34",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-12-05",
+    "amount": 720
+  },
+  {
+    "id": "misha-2026-12-35",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-12-05",
+    "amount": 2630
+  },
+  {
+    "id": "misha-2026-12-36",
+    "description": "Репетитор по английскому",
+    "category": "Образование",
+    "date": "2026-12-05",
+    "amount": 12300
+  },
+  {
+    "id": "misha-2026-12-04",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-12-04",
+    "amount": 1360
+  },
+  {
+    "id": "misha-2026-12-64",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-12-04",
+    "amount": 3190
+  },
+  {
+    "id": "misha-2026-12-03",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-12-03",
+    "amount": 9100
+  },
+  {
+    "id": "misha-2026-12-32",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-12-03",
+    "amount": 470
+  },
+  {
+    "id": "misha-2026-12-33",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-12-03",
+    "amount": 2030
+  },
+  {
+    "id": "misha-2026-12-65",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-12-03",
+    "amount": 7390
+  },
+  {
+    "id": "misha-2026-12-01",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-12-02",
+    "amount": 970
+  },
+  {
+    "id": "misha-2026-12-02",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-12-02",
+    "amount": 830
+  },
+  {
+    "id": "misha-2026-12-63",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-12-01",
+    "amount": 2060
+  },
+  {
+    "id": "misha-2026-11-30",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-11-30",
+    "amount": 840
+  },
+  {
+    "id": "misha-2026-11-88",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-11-30",
+    "amount": 1950
+  },
+  {
+    "id": "misha-2026-11-90",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-11-30",
+    "amount": 1480
+  },
+  {
+    "id": "misha-2026-11-28",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-11-29",
+    "amount": 1020
+  },
+  {
+    "id": "misha-2026-11-29",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-11-29",
+    "amount": 7760
+  },
+  {
+    "id": "misha-2026-11-59",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-11-29",
+    "amount": 3330
+  },
+  {
+    "id": "misha-2026-11-89",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-11-29",
+    "amount": 3220
+  },
+  {
+    "id": "misha-2026-11-58",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-11-28",
+    "amount": 4370
+  },
+  {
+    "id": "misha-2026-11-87",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-11-28",
+    "amount": 1810
+  },
+  {
+    "id": "misha-2026-11-27",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-11-27",
+    "amount": 4700
+  },
+  {
+    "id": "misha-2026-11-55",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-11-27",
+    "amount": 6590
+  },
+  {
+    "id": "misha-2026-11-57",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-11-27",
+    "amount": 3440
+  },
+  {
+    "id": "misha-2026-11-85",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-11-27",
+    "amount": 1290
+  },
+  {
+    "id": "misha-2026-11-86",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-11-27",
+    "amount": 510
+  },
+  {
+    "id": "misha-2026-11-24",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-11-26",
+    "amount": 6640
+  },
+  {
+    "id": "misha-2026-11-25",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-11-26",
+    "amount": 2770
+  },
+  {
+    "id": "misha-2026-11-26",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-11-26",
+    "amount": 5490
+  },
+  {
+    "id": "misha-2026-11-56",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-11-26",
+    "amount": 620
+  },
+  {
+    "id": "misha-2026-11-23",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-11-24",
+    "amount": 1830
+  },
+  {
+    "id": "misha-2026-11-53",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-11-24",
+    "amount": 2970
+  },
+  {
+    "id": "misha-2026-11-54",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-11-24",
+    "amount": 2280
+  },
+  {
+    "id": "misha-2026-11-82",
+    "description": "Skypro",
+    "category": "Образование",
+    "date": "2026-11-24",
+    "amount": 9590
+  },
+  {
+    "id": "misha-2026-11-83",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-11-24",
+    "amount": 4020
+  },
+  {
+    "id": "misha-2026-11-84",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-11-24",
+    "amount": 1650
+  },
+  {
+    "id": "misha-2026-11-22",
+    "description": "Газ",
+    "category": "Жильё",
+    "date": "2026-11-23",
+    "amount": 42760
+  },
+  {
+    "id": "misha-2026-11-52",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-11-23",
+    "amount": 520
+  },
+  {
+    "id": "misha-2026-11-81",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-11-23",
+    "amount": 1890
+  },
+  {
+    "id": "misha-2026-11-50",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-11-22",
+    "amount": 2280
+  },
+  {
+    "id": "misha-2026-11-80",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-11-22",
+    "amount": 2730
+  },
+  {
+    "id": "misha-2026-11-20",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-11-21",
+    "amount": 1560
+  },
+  {
+    "id": "misha-2026-11-21",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-11-21",
+    "amount": 6320
+  },
+  {
+    "id": "misha-2026-11-49",
+    "description": "Электричество",
+    "category": "Жильё",
+    "date": "2026-11-21",
+    "amount": 9800
+  },
+  {
+    "id": "misha-2026-11-51",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-11-21",
+    "amount": 48460
+  },
+  {
+    "id": "misha-2026-11-18",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-11-20",
+    "amount": 5100
+  },
+  {
+    "id": "misha-2026-11-17",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-11-19",
+    "amount": 2900
+  },
+  {
+    "id": "misha-2026-11-19",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-11-19",
+    "amount": 2260
+  },
+  {
+    "id": "misha-2026-11-47",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-11-19",
+    "amount": 2840
+  },
+  {
+    "id": "misha-2026-11-48",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-11-19",
+    "amount": 14400
+  },
+  {
+    "id": "misha-2026-11-78",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-11-19",
+    "amount": 2170
+  },
+  {
+    "id": "misha-2026-11-79",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-11-19",
+    "amount": 420
+  },
+  {
+    "id": "misha-2026-11-16",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-11-18",
+    "amount": 950
+  },
+  {
+    "id": "misha-2026-11-76",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-11-18",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-11-45",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-11-17",
+    "amount": 6650
+  },
+  {
+    "id": "misha-2026-11-46",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-11-17",
+    "amount": 7620
+  },
+  {
+    "id": "misha-2026-11-77",
+    "description": "Библиотека",
+    "category": "Образование",
+    "date": "2026-11-17",
+    "amount": 6760
+  },
+  {
+    "id": "misha-2026-11-14",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-11-16",
+    "amount": 1270
+  },
+  {
+    "id": "misha-2026-11-15",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-11-16",
+    "amount": 4360
+  },
+  {
+    "id": "misha-2026-11-74",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-11-16",
+    "amount": 2340
+  },
+  {
+    "id": "misha-2026-11-44",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-11-15",
+    "amount": 610
+  },
+  {
+    "id": "misha-2026-11-75",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-11-15",
+    "amount": 4630
+  },
+  {
+    "id": "misha-2026-11-43",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-11-14",
+    "amount": 850
+  },
+  {
+    "id": "misha-2026-11-73",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-11-14",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-11-11",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-11-13",
+    "amount": 1610
+  },
+  {
+    "id": "misha-2026-11-13",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-11-13",
+    "amount": 7420
+  },
+  {
+    "id": "misha-2026-11-41",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-11-13",
+    "amount": 8340
+  },
+  {
+    "id": "misha-2026-11-71",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-11-13",
+    "amount": 2180
+  },
+  {
+    "id": "misha-2026-11-12",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-11-12",
+    "amount": 3090
+  },
+  {
+    "id": "misha-2026-11-42",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-11-12",
+    "amount": 1850
+  },
+  {
+    "id": "misha-2026-11-72",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-11-12",
+    "amount": 6210
+  },
+  {
+    "id": "misha-2026-11-09",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-11-11",
+    "amount": 1000
+  },
+  {
+    "id": "misha-2026-11-08",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-11-10",
+    "amount": 1360
+  },
+  {
+    "id": "misha-2026-11-10",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-11-10",
+    "amount": 4400
+  },
+  {
+    "id": "misha-2026-11-40",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-11-10",
+    "amount": 2320
+  },
+  {
+    "id": "misha-2026-11-68",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-11-10",
+    "amount": 5540
+  },
+  {
+    "id": "misha-2026-11-70",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-11-10",
+    "amount": 2300
+  },
+  {
+    "id": "misha-2026-11-38",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-11-09",
+    "amount": 2290
+  },
+  {
+    "id": "misha-2026-11-39",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-11-09",
+    "amount": 1500
+  },
+  {
+    "id": "misha-2026-11-67",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-11-09",
+    "amount": 9760
+  },
+  {
+    "id": "misha-2026-11-69",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-11-09",
+    "amount": 1750
+  },
+  {
+    "id": "misha-2026-11-07",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-11-08",
+    "amount": 2020
+  },
+  {
+    "id": "misha-2026-11-36",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-11-08",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-11-37",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-11-08",
+    "amount": 460
+  },
+  {
+    "id": "misha-2026-11-06",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-11-07",
+    "amount": 1480
+  },
+  {
+    "id": "misha-2026-11-35",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-11-07",
+    "amount": 1810
+  },
+  {
+    "id": "misha-2026-11-65",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-11-07",
+    "amount": 2910
+  },
+  {
+    "id": "misha-2026-11-66",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-11-07",
+    "amount": 9090
+  },
+  {
+    "id": "misha-2026-11-05",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-11-06",
+    "amount": 3160
+  },
+  {
+    "id": "misha-2026-11-34",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-11-06",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-11-02",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-11-04",
+    "amount": 2920
+  },
+  {
+    "id": "misha-2026-11-03",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-11-04",
+    "amount": 220
+  },
+  {
+    "id": "misha-2026-11-04",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-11-04",
+    "amount": 500
+  },
+  {
+    "id": "misha-2026-11-33",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-11-04",
+    "amount": 2060
+  },
+  {
+    "id": "misha-2026-11-62",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-11-04",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-11-64",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-11-04",
+    "amount": 1400
+  },
+  {
+    "id": "misha-2026-11-01",
+    "description": "Steam",
+    "category": "Развлечения",
+    "date": "2026-11-03",
+    "amount": 1020
+  },
+  {
+    "id": "misha-2026-11-63",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-11-03",
+    "amount": 3090
+  },
+  {
+    "id": "misha-2026-11-31",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-11-02",
+    "amount": 2940
+  },
+  {
+    "id": "misha-2026-11-32",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-11-02",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-11-60",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-11-02",
+    "amount": 320
+  },
+  {
+    "id": "misha-2026-11-61",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-11-02",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-10-30",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-10-31",
+    "amount": 2590
+  },
+  {
+    "id": "misha-2026-10-31",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-10-31",
+    "amount": 640
+  },
+  {
+    "id": "misha-2026-10-28",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-10-30",
+    "amount": 2090
+  },
+  {
+    "id": "misha-2026-10-29",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-10-30",
+    "amount": 6850
+  },
+  {
+    "id": "misha-2026-10-61",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-10-30",
+    "amount": 1930
+  },
+  {
+    "id": "misha-2026-10-90",
+    "description": "Бассейн",
+    "category": "Развлечения",
+    "date": "2026-10-30",
+    "amount": 2660
+  },
+  {
+    "id": "misha-2026-10-59",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-10-29",
+    "amount": 2960
+  },
+  {
+    "id": "misha-2026-10-60",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-10-29",
+    "amount": 270
+  },
+  {
+    "id": "misha-2026-10-26",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-10-28",
+    "amount": 1630
+  },
+  {
+    "id": "misha-2026-10-27",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-10-28",
+    "amount": 2970
+  },
+  {
+    "id": "misha-2026-10-57",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-10-28",
+    "amount": 7460
+  },
+  {
+    "id": "misha-2026-10-58",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-10-28",
+    "amount": 7040
+  },
+  {
+    "id": "misha-2026-10-89",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-10-28",
+    "amount": 4470
+  },
+  {
+    "id": "misha-2026-10-25",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-10-27",
+    "amount": 52710
+  },
+  {
+    "id": "misha-2026-10-56",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-10-27",
+    "amount": 1260
+  },
+  {
+    "id": "misha-2026-10-87",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-10-27",
+    "amount": 10060
+  },
+  {
+    "id": "misha-2026-10-88",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-10-27",
+    "amount": 990
+  },
+  {
+    "id": "misha-2026-10-24",
+    "description": "Газ",
+    "category": "Жильё",
+    "date": "2026-10-26",
+    "amount": 5350
+  },
+  {
+    "id": "misha-2026-10-85",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-10-25",
+    "amount": 1080
+  },
+  {
+    "id": "misha-2026-10-54",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-10-24",
+    "amount": 900
+  },
+  {
+    "id": "misha-2026-10-55",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-10-24",
+    "amount": 830
+  },
+  {
+    "id": "misha-2026-10-86",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-10-24",
+    "amount": 2760
+  },
+  {
+    "id": "misha-2026-10-22",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-10-23",
+    "amount": 2220
+  },
+  {
+    "id": "misha-2026-10-23",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-10-23",
+    "amount": 13450
+  },
+  {
+    "id": "misha-2026-10-53",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-10-23",
+    "amount": 2360
+  },
+  {
+    "id": "misha-2026-10-83",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-10-23",
+    "amount": 1090
+  },
+  {
+    "id": "misha-2026-10-84",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-10-23",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-10-82",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-10-22",
+    "amount": 550
+  },
+  {
+    "id": "misha-2026-10-20",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-10-21",
+    "amount": 940
+  },
+  {
+    "id": "misha-2026-10-21",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-10-21",
+    "amount": 1060
+  },
+  {
+    "id": "misha-2026-10-51",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-10-21",
+    "amount": 1180
+  },
+  {
+    "id": "misha-2026-10-52",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-10-21",
+    "amount": 470
+  },
+  {
+    "id": "misha-2026-10-18",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-10-20",
+    "amount": 2080
+  },
+  {
+    "id": "misha-2026-10-19",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-10-20",
+    "amount": 1290
+  },
+  {
+    "id": "misha-2026-10-49",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-10-20",
+    "amount": 3130
+  },
+  {
+    "id": "misha-2026-10-81",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-10-20",
+    "amount": 1740
+  },
+  {
+    "id": "misha-2026-10-17",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-10-19",
+    "amount": 1530
+  },
+  {
+    "id": "misha-2026-10-50",
+    "description": "Stepik",
+    "category": "Образование",
+    "date": "2026-10-19",
+    "amount": 9390
+  },
+  {
+    "id": "misha-2026-10-79",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-10-19",
+    "amount": 1610
+  },
+  {
+    "id": "misha-2026-10-48",
+    "description": "Skypro",
+    "category": "Образование",
+    "date": "2026-10-18",
+    "amount": 15680
+  },
+  {
+    "id": "misha-2026-10-80",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-10-18",
+    "amount": 1950
+  },
+  {
+    "id": "misha-2026-10-15",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-10-17",
+    "amount": 7150
+  },
+  {
+    "id": "misha-2026-10-16",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-10-17",
+    "amount": 3300
+  },
+  {
+    "id": "misha-2026-10-77",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-10-17",
+    "amount": 1310
+  },
+  {
+    "id": "misha-2026-10-78",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-10-17",
+    "amount": 1360
+  },
+  {
+    "id": "misha-2026-10-14",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-10-16",
+    "amount": 1150
+  },
+  {
+    "id": "misha-2026-10-45",
+    "description": "Steam",
+    "category": "Развлечения",
+    "date": "2026-10-16",
+    "amount": 910
+  },
+  {
+    "id": "misha-2026-10-47",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-10-16",
+    "amount": 3370
+  },
+  {
+    "id": "misha-2026-10-44",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-10-15",
+    "amount": 1880
+  },
+  {
+    "id": "misha-2026-10-46",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-10-15",
+    "amount": 820
+  },
+  {
+    "id": "misha-2026-10-13",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-10-14",
+    "amount": 2230
+  },
+  {
+    "id": "misha-2026-10-43",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-10-14",
+    "amount": 1010
+  },
+  {
+    "id": "misha-2026-10-75",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-10-14",
+    "amount": 7040
+  },
+  {
+    "id": "misha-2026-10-76",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-10-14",
+    "amount": 2840
+  },
+  {
+    "id": "misha-2026-10-11",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-10-13",
+    "amount": 2530
+  },
+  {
+    "id": "misha-2026-10-12",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-10-13",
+    "amount": 8180
+  },
+  {
+    "id": "misha-2026-10-74",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-10-13",
+    "amount": 4860
+  },
+  {
+    "id": "misha-2026-10-42",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-10-12",
+    "amount": 2840
+  },
+  {
+    "id": "misha-2026-10-73",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-10-11",
+    "amount": 1450
+  },
+  {
+    "id": "misha-2026-10-10",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-10-10",
+    "amount": 2490
+  },
+  {
+    "id": "misha-2026-10-39",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-10-10",
+    "amount": 430
+  },
+  {
+    "id": "misha-2026-10-40",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-10-10",
+    "amount": 4680
+  },
+  {
+    "id": "misha-2026-10-41",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-10-10",
+    "amount": 1030
+  },
+  {
+    "id": "misha-2026-10-70",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-10-10",
+    "amount": 2790
+  },
+  {
+    "id": "misha-2026-10-71",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-10-10",
+    "amount": 1620
+  },
+  {
+    "id": "misha-2026-10-72",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-10-10",
+    "amount": 6710
+  },
+  {
+    "id": "misha-2026-10-07",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-10-09",
+    "amount": 1840
+  },
+  {
+    "id": "misha-2026-10-09",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-10-09",
+    "amount": 10310
+  },
+  {
+    "id": "misha-2026-10-38",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-10-09",
+    "amount": 3390
+  },
+  {
+    "id": "misha-2026-10-08",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-10-08",
+    "amount": 7270
+  },
+  {
+    "id": "misha-2026-10-68",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-10-07",
+    "amount": 3300
+  },
+  {
+    "id": "misha-2026-10-69",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-10-07",
+    "amount": 920
+  },
+  {
+    "id": "misha-2026-10-06",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-10-06",
+    "amount": 210
+  },
+  {
+    "id": "misha-2026-10-35",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-10-06",
+    "amount": 1860
+  },
+  {
+    "id": "misha-2026-10-36",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-10-06",
+    "amount": 520
+  },
+  {
+    "id": "misha-2026-10-37",
+    "description": "Coursera",
+    "category": "Образование",
+    "date": "2026-10-06",
+    "amount": 9590
+  },
+  {
+    "id": "misha-2026-10-66",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-10-06",
+    "amount": 2430
+  },
+  {
+    "id": "misha-2026-10-04",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-10-05",
+    "amount": 1090
+  },
+  {
+    "id": "misha-2026-10-05",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-10-05",
+    "amount": 3320
+  },
+  {
+    "id": "misha-2026-10-34",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-10-05",
+    "amount": 570
+  },
+  {
+    "id": "misha-2026-10-67",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-10-05",
+    "amount": 700
+  },
+  {
+    "id": "misha-2026-10-02",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-10-04",
+    "amount": 1790
+  },
+  {
+    "id": "misha-2026-10-64",
+    "description": "Концерт",
+    "category": "Развлечения",
+    "date": "2026-10-04",
+    "amount": 2520
+  },
+  {
+    "id": "misha-2026-10-03",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-10-03",
+    "amount": 280
+  },
+  {
+    "id": "misha-2026-10-32",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-10-03",
+    "amount": 9580
+  },
+  {
+    "id": "misha-2026-10-63",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-10-03",
+    "amount": 200
+  },
+  {
+    "id": "misha-2026-10-65",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-10-03",
+    "amount": 7560
+  },
+  {
+    "id": "misha-2026-10-33",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-10-02",
+    "amount": 1800
+  },
+  {
+    "id": "misha-2026-10-62",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-10-02",
+    "amount": 1630
+  },
+  {
+    "id": "misha-2026-10-01",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-10-01",
+    "amount": 490
+  },
+  {
+    "id": "misha-2026-09-30",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-09-30",
+    "amount": 2450
+  },
+  {
+    "id": "misha-2026-09-59",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-09-30",
+    "amount": 2640
+  },
+  {
+    "id": "misha-2026-09-88",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-09-30",
+    "amount": 3210
+  },
+  {
+    "id": "misha-2026-09-90",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-09-30",
+    "amount": 1270
+  },
+  {
+    "id": "misha-2026-09-27",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-09-29",
+    "amount": 2710
+  },
+  {
+    "id": "misha-2026-09-28",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-09-29",
+    "amount": 2790
+  },
+  {
+    "id": "misha-2026-09-57",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-09-28",
+    "amount": 1670
+  },
+  {
+    "id": "misha-2026-09-58",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-09-28",
+    "amount": 3320
+  },
+  {
+    "id": "misha-2026-09-86",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-09-28",
+    "amount": 370
+  },
+  {
+    "id": "misha-2026-09-87",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-09-28",
+    "amount": 1910
+  },
+  {
+    "id": "misha-2026-09-26",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-09-27",
+    "amount": 160
+  },
+  {
+    "id": "misha-2026-09-56",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-09-27",
+    "amount": 8300
+  },
+  {
+    "id": "misha-2026-09-85",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-09-27",
+    "amount": 2850
+  },
+  {
+    "id": "misha-2026-09-24",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-09-26",
+    "amount": 3230
+  },
+  {
+    "id": "misha-2026-09-25",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-09-26",
+    "amount": 2520
+  },
+  {
+    "id": "misha-2026-09-84",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-09-26",
+    "amount": 3080
+  },
+  {
+    "id": "misha-2026-09-54",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-09-25",
+    "amount": 2650
+  },
+  {
+    "id": "misha-2026-09-55",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-09-25",
+    "amount": 1590
+  },
+  {
+    "id": "misha-2026-09-22",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-09-24",
+    "amount": 170
+  },
+  {
+    "id": "misha-2026-09-83",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-09-24",
+    "amount": 3590
+  },
+  {
+    "id": "misha-2026-09-23",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-09-23",
+    "amount": 2900
+  },
+  {
+    "id": "misha-2026-09-51",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-09-23",
+    "amount": 1790
+  },
+  {
+    "id": "misha-2026-09-52",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-09-23",
+    "amount": 7740
+  },
+  {
+    "id": "misha-2026-09-53",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-09-23",
+    "amount": 3780
+  },
+  {
+    "id": "misha-2026-09-20",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-09-22",
+    "amount": 3590
+  },
+  {
+    "id": "misha-2026-09-21",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-09-22",
+    "amount": 1740
+  },
+  {
+    "id": "misha-2026-09-82",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-09-22",
+    "amount": 8320
+  },
+  {
+    "id": "misha-2026-09-19",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-09-21",
+    "amount": 2600
+  },
+  {
+    "id": "misha-2026-09-50",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-09-21",
+    "amount": 2550
+  },
+  {
+    "id": "misha-2026-09-79",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-09-21",
+    "amount": 500
+  },
+  {
+    "id": "misha-2026-09-80",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-09-21",
+    "amount": 2940
+  },
+  {
+    "id": "misha-2026-09-81",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-09-21",
+    "amount": 1380
+  },
+  {
+    "id": "misha-2026-09-48",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-09-20",
+    "amount": 2620
+  },
+  {
+    "id": "misha-2026-09-49",
+    "description": "Kontur.Школа",
+    "category": "Образование",
+    "date": "2026-09-20",
+    "amount": 14660
+  },
+  {
+    "id": "misha-2026-09-78",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-09-20",
+    "amount": 1560
+  },
+  {
+    "id": "misha-2026-09-18",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-09-18",
+    "amount": 5390
+  },
+  {
+    "id": "misha-2026-09-46",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-09-18",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-09-77",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-09-18",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-09-17",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-09-17",
+    "amount": 880
+  },
+  {
+    "id": "misha-2026-09-45",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-09-17",
+    "amount": 40000
+  },
+  {
+    "id": "misha-2026-09-47",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-09-17",
+    "amount": 1360
+  },
+  {
+    "id": "misha-2026-09-76",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-09-17",
+    "amount": 4220
+  },
+  {
+    "id": "misha-2026-09-15",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-09-16",
+    "amount": 2480
+  },
+  {
+    "id": "misha-2026-09-16",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-09-16",
+    "amount": 650
+  },
+  {
+    "id": "misha-2026-09-13",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-09-15",
+    "amount": 1180
+  },
+  {
+    "id": "misha-2026-09-14",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-09-15",
+    "amount": 5250
+  },
+  {
+    "id": "misha-2026-09-44",
+    "description": "Kontur.Школа",
+    "category": "Образование",
+    "date": "2026-09-15",
+    "amount": 12000
+  },
+  {
+    "id": "misha-2026-09-73",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-09-15",
+    "amount": 1170
+  },
+  {
+    "id": "misha-2026-09-74",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-09-15",
+    "amount": 400
+  },
+  {
+    "id": "misha-2026-09-75",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-09-15",
+    "amount": 3160
+  },
+  {
+    "id": "misha-2026-09-43",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-09-14",
+    "amount": 1110
+  },
+  {
+    "id": "misha-2026-09-41",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-09-13",
+    "amount": 3520
+  },
+  {
+    "id": "misha-2026-09-42",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-09-13",
+    "amount": 2280
+  },
+  {
+    "id": "misha-2026-09-72",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-09-13",
+    "amount": 1110
+  },
+  {
+    "id": "misha-2026-09-12",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-09-12",
+    "amount": 340
+  },
+  {
+    "id": "misha-2026-09-09",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-09-11",
+    "amount": 10260
+  },
+  {
+    "id": "misha-2026-09-10",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-09-11",
+    "amount": 3340
+  },
+  {
+    "id": "misha-2026-09-11",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-09-11",
+    "amount": 320
+  },
+  {
+    "id": "misha-2026-09-71",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-09-11",
+    "amount": 1690
+  },
+  {
+    "id": "misha-2026-09-08",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-09-10",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-09-38",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-09-10",
+    "amount": 690
+  },
+  {
+    "id": "misha-2026-09-40",
+    "description": "Книги",
+    "category": "Образование",
+    "date": "2026-09-10",
+    "amount": 4870
+  },
+  {
+    "id": "misha-2026-09-68",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-09-10",
+    "amount": 2770
+  },
+  {
+    "id": "misha-2026-09-70",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-09-10",
+    "amount": 300
+  },
+  {
+    "id": "misha-2026-09-39",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-09-09",
+    "amount": 600
+  },
+  {
+    "id": "misha-2026-09-69",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-09-09",
+    "amount": 880
+  },
+  {
+    "id": "misha-2026-09-06",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-09-08",
+    "amount": 2330
+  },
+  {
+    "id": "misha-2026-09-37",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-09-08",
+    "amount": 2560
+  },
+  {
+    "id": "misha-2026-09-07",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-09-07",
+    "amount": 6570
+  },
+  {
+    "id": "misha-2026-09-35",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-09-07",
+    "amount": 3150
+  },
+  {
+    "id": "misha-2026-09-66",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-09-07",
+    "amount": 9030
+  },
+  {
+    "id": "misha-2026-09-67",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-09-07",
+    "amount": 2440
+  },
+  {
+    "id": "misha-2026-09-05",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-09-06",
+    "amount": 7650
+  },
+  {
+    "id": "misha-2026-09-34",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-09-06",
+    "amount": 850
+  },
+  {
+    "id": "misha-2026-09-36",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-09-06",
+    "amount": 3270
+  },
+  {
+    "id": "misha-2026-09-64",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-09-06",
+    "amount": 9920
+  },
+  {
+    "id": "misha-2026-09-65",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-09-06",
+    "amount": 1930
+  },
+  {
+    "id": "misha-2026-09-03",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-09-05",
+    "amount": 1190
+  },
+  {
+    "id": "misha-2026-09-63",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-09-05",
+    "amount": 4980
+  },
+  {
+    "id": "misha-2026-09-04",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-09-04",
+    "amount": 1120
+  },
+  {
+    "id": "misha-2026-09-62",
+    "description": "Парк развлечений",
+    "category": "Развлечения",
+    "date": "2026-09-04",
+    "amount": 3870
+  },
+  {
+    "id": "misha-2026-09-01",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-09-03",
+    "amount": 1550
+  },
+  {
+    "id": "misha-2026-09-33",
+    "description": "Книги",
+    "category": "Образование",
+    "date": "2026-09-03",
+    "amount": 15260
+  },
+  {
+    "id": "misha-2026-09-02",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-09-02",
+    "amount": 8210
+  },
+  {
+    "id": "misha-2026-09-32",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-09-02",
+    "amount": 3000
+  },
+  {
+    "id": "misha-2026-09-61",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-09-02",
+    "amount": 280
+  },
+  {
+    "id": "misha-2026-09-29",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-09-01",
+    "amount": 590
+  },
+  {
+    "id": "misha-2026-09-31",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-09-01",
+    "amount": 4050
+  },
+  {
+    "id": "misha-2026-09-60",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-09-01",
+    "amount": 820
+  },
+  {
+    "id": "misha-2026-09-89",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-09-01",
+    "amount": 6990
+  },
+  {
+    "id": "misha-2026-08-31",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-08-31",
+    "amount": 3810
+  },
+  {
+    "id": "misha-2026-08-29",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-08-30",
+    "amount": 2290
+  },
+  {
+    "id": "misha-2026-08-30",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-08-30",
+    "amount": 5890
+  },
+  {
+    "id": "misha-2026-08-60",
+    "description": "Парк развлечений",
+    "category": "Развлечения",
+    "date": "2026-08-30",
+    "amount": 3530
+  },
+  {
+    "id": "misha-2026-08-27",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-08-29",
+    "amount": 2290
+  },
+  {
+    "id": "misha-2026-08-28",
+    "description": "Электричество",
+    "category": "Жильё",
+    "date": "2026-08-29",
+    "amount": 9720
+  },
+  {
+    "id": "misha-2026-08-59",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-08-28",
+    "amount": 1380
+  },
+  {
+    "id": "misha-2026-08-88",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-08-28",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-08-89",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-08-28",
+    "amount": 3220
+  },
+  {
+    "id": "misha-2026-08-90",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-08-28",
+    "amount": 8150
+  },
+  {
+    "id": "misha-2026-08-25",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-08-27",
+    "amount": 2380
+  },
+  {
+    "id": "misha-2026-08-26",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-08-27",
+    "amount": 3330
+  },
+  {
+    "id": "misha-2026-08-58",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-08-27",
+    "amount": 930
+  },
+  {
+    "id": "misha-2026-08-87",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-08-27",
+    "amount": 4160
+  },
+  {
+    "id": "misha-2026-08-24",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-08-26",
+    "amount": 10520
+  },
+  {
+    "id": "misha-2026-08-57",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-08-26",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-08-86",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-08-26",
+    "amount": 2790
+  },
+  {
+    "id": "misha-2026-08-56",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-08-25",
+    "amount": 3010
+  },
+  {
+    "id": "misha-2026-08-23",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-08-24",
+    "amount": 8900
+  },
+  {
+    "id": "misha-2026-08-53",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-08-24",
+    "amount": 8730
+  },
+  {
+    "id": "misha-2026-08-54",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-08-24",
+    "amount": 3030
+  },
+  {
+    "id": "misha-2026-08-55",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-08-24",
+    "amount": 360
+  },
+  {
+    "id": "misha-2026-08-85",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-08-24",
+    "amount": 7190
+  },
+  {
+    "id": "misha-2026-08-21",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-08-23",
+    "amount": 4700
+  },
+  {
+    "id": "misha-2026-08-84",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-08-23",
+    "amount": 3100
+  },
+  {
+    "id": "misha-2026-08-22",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-08-22",
+    "amount": 1940
+  },
+  {
+    "id": "misha-2026-08-52",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-08-22",
+    "amount": 3330
+  },
+  {
+    "id": "misha-2026-08-83",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-08-22",
+    "amount": 7440
+  },
+  {
+    "id": "misha-2026-08-20",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-08-21",
+    "amount": 6940
+  },
+  {
+    "id": "misha-2026-08-51",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-08-21",
+    "amount": 2850
+  },
+  {
+    "id": "misha-2026-08-82",
+    "description": "Музей",
+    "category": "Развлечения",
+    "date": "2026-08-21",
+    "amount": 3830
+  },
+  {
+    "id": "misha-2026-08-19",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-08-20",
+    "amount": 2780
+  },
+  {
+    "id": "misha-2026-08-80",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-08-20",
+    "amount": 3930
+  },
+  {
+    "id": "misha-2026-08-81",
+    "description": "Бассейн",
+    "category": "Развлечения",
+    "date": "2026-08-20",
+    "amount": 1080
+  },
+  {
+    "id": "misha-2026-08-17",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-08-19",
+    "amount": 1170
+  },
+  {
+    "id": "misha-2026-08-50",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-08-19",
+    "amount": 2550
+  },
+  {
+    "id": "misha-2026-08-79",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-08-19",
+    "amount": 2380
+  },
+  {
+    "id": "misha-2026-08-18",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-08-18",
+    "amount": 1960
+  },
+  {
+    "id": "misha-2026-08-49",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-08-18",
+    "amount": 6610
+  },
+  {
+    "id": "misha-2026-08-16",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-08-17",
+    "amount": 2330
+  },
+  {
+    "id": "misha-2026-08-47",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-08-17",
+    "amount": 740
+  },
+  {
+    "id": "misha-2026-08-48",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-08-17",
+    "amount": 2750
+  },
+  {
+    "id": "misha-2026-08-14",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-08-16",
+    "amount": 8070
+  },
+  {
+    "id": "misha-2026-08-15",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-08-16",
+    "amount": 2910
+  },
+  {
+    "id": "misha-2026-08-46",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-08-16",
+    "amount": 270
+  },
+  {
+    "id": "misha-2026-08-78",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-08-16",
+    "amount": 4800
+  },
+  {
+    "id": "misha-2026-08-76",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-08-15",
+    "amount": 3060
+  },
+  {
+    "id": "misha-2026-08-77",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-08-15",
+    "amount": 2730
+  },
+  {
+    "id": "misha-2026-08-13",
+    "description": "Stepik",
+    "category": "Образование",
+    "date": "2026-08-14",
+    "amount": 13020
+  },
+  {
+    "id": "misha-2026-08-44",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-08-14",
+    "amount": 1550
+  },
+  {
+    "id": "misha-2026-08-45",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-08-14",
+    "amount": 8970
+  },
+  {
+    "id": "misha-2026-08-74",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-08-14",
+    "amount": 970
+  },
+  {
+    "id": "misha-2026-08-42",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-08-13",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-08-75",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-08-13",
+    "amount": 1560
+  },
+  {
+    "id": "misha-2026-08-12",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-08-12",
+    "amount": 3300
+  },
+  {
+    "id": "misha-2026-08-41",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-08-12",
+    "amount": 2380
+  },
+  {
+    "id": "misha-2026-08-43",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-08-12",
+    "amount": 2880
+  },
+  {
+    "id": "misha-2026-08-10",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-08-11",
+    "amount": 1630
+  },
+  {
+    "id": "misha-2026-08-11",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-08-11",
+    "amount": 2950
+  },
+  {
+    "id": "misha-2026-08-73",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-08-11",
+    "amount": 1020
+  },
+  {
+    "id": "misha-2026-08-09",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-08-10",
+    "amount": 1530
+  },
+  {
+    "id": "misha-2026-08-40",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-08-10",
+    "amount": 6710
+  },
+  {
+    "id": "misha-2026-08-72",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-08-10",
+    "amount": 1940
+  },
+  {
+    "id": "misha-2026-08-07",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-08-09",
+    "amount": 7450
+  },
+  {
+    "id": "misha-2026-08-08",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-08-09",
+    "amount": 2500
+  },
+  {
+    "id": "misha-2026-08-39",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-08-09",
+    "amount": 1840
+  },
+  {
+    "id": "misha-2026-08-70",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-08-09",
+    "amount": 2100
+  },
+  {
+    "id": "misha-2026-08-71",
+    "description": "Репетитор по английскому",
+    "category": "Образование",
+    "date": "2026-08-09",
+    "amount": 9340
+  },
+  {
+    "id": "misha-2026-08-06",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-08-08",
+    "amount": 2440
+  },
+  {
+    "id": "misha-2026-08-68",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-08-08",
+    "amount": 1490
+  },
+  {
+    "id": "misha-2026-08-38",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-08-07",
+    "amount": 2800
+  },
+  {
+    "id": "misha-2026-08-69",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-08-07",
+    "amount": 3290
+  },
+  {
+    "id": "misha-2026-08-05",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-08-06",
+    "amount": 850
+  },
+  {
+    "id": "misha-2026-08-35",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-08-06",
+    "amount": 41150
+  },
+  {
+    "id": "misha-2026-08-36",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-08-06",
+    "amount": 4700
+  },
+  {
+    "id": "misha-2026-08-37",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-08-06",
+    "amount": 1430
+  },
+  {
+    "id": "misha-2026-08-67",
+    "description": "Электричество",
+    "category": "Жильё",
+    "date": "2026-08-06",
+    "amount": 47620
+  },
+  {
+    "id": "misha-2026-08-34",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-08-05",
+    "amount": 1420
+  },
+  {
+    "id": "misha-2026-08-65",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-08-05",
+    "amount": 880
+  },
+  {
+    "id": "misha-2026-08-04",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-08-04",
+    "amount": 1190
+  },
+  {
+    "id": "misha-2026-08-66",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-08-04",
+    "amount": 1890
+  },
+  {
+    "id": "misha-2026-08-01",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-08-03",
+    "amount": 2450
+  },
+  {
+    "id": "misha-2026-08-03",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-08-03",
+    "amount": 2340
+  },
+  {
+    "id": "misha-2026-08-32",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-08-03",
+    "amount": 5690
+  },
+  {
+    "id": "misha-2026-08-63",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-08-03",
+    "amount": 2220
+  },
+  {
+    "id": "misha-2026-08-02",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-08-02",
+    "amount": 580
+  },
+  {
+    "id": "misha-2026-08-33",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-08-02",
+    "amount": 7160
+  },
+  {
+    "id": "misha-2026-08-64",
+    "description": "Онлайн-курс",
+    "category": "Образование",
+    "date": "2026-08-02",
+    "amount": 2200
+  },
+  {
+    "id": "misha-2026-08-61",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-08-01",
+    "amount": 3180
+  },
+  {
+    "id": "misha-2026-08-62",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-08-01",
+    "amount": 3040
+  },
+  {
+    "id": "misha-2026-07-61",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-07-31",
+    "amount": 2610
+  },
+  {
+    "id": "misha-2026-07-62",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-07-31",
+    "amount": 10160
+  },
+  {
+    "id": "misha-2026-07-28",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-07-30",
+    "amount": 2570
+  },
+  {
+    "id": "misha-2026-07-30",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-07-30",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-07-60",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-07-30",
+    "amount": 1830
+  },
+  {
+    "id": "misha-2026-07-29",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-07-29",
+    "amount": 310
+  },
+  {
+    "id": "misha-2026-07-59",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-07-29",
+    "amount": 780
+  },
+  {
+    "id": "misha-2026-07-89",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-07-29",
+    "amount": 2620
+  },
+  {
+    "id": "misha-2026-07-90",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-07-29",
+    "amount": 1300
+  },
+  {
+    "id": "misha-2026-07-27",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-07-28",
+    "amount": 1370
+  },
+  {
+    "id": "misha-2026-07-58",
+    "description": "Концерт",
+    "category": "Развлечения",
+    "date": "2026-07-28",
+    "amount": 3010
+  },
+  {
+    "id": "misha-2026-07-88",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-07-28",
+    "amount": 900
+  },
+  {
+    "id": "misha-2026-07-26",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-07-27",
+    "amount": 4850
+  },
+  {
+    "id": "misha-2026-07-56",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-07-27",
+    "amount": 4760
+  },
+  {
+    "id": "misha-2026-07-57",
+    "description": "Coursera",
+    "category": "Образование",
+    "date": "2026-07-27",
+    "amount": 4400
+  },
+  {
+    "id": "misha-2026-07-24",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-07-26",
+    "amount": 3020
+  },
+  {
+    "id": "misha-2026-07-55",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-07-26",
+    "amount": 2360
+  },
+  {
+    "id": "misha-2026-07-87",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-07-26",
+    "amount": 2810
+  },
+  {
+    "id": "misha-2026-07-23",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-07-25",
+    "amount": 860
+  },
+  {
+    "id": "misha-2026-07-25",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-07-25",
+    "amount": 910
+  },
+  {
+    "id": "misha-2026-07-86",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-07-25",
+    "amount": 1610
+  },
+  {
+    "id": "misha-2026-07-22",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-07-24",
+    "amount": 850
+  },
+  {
+    "id": "misha-2026-07-84",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-07-24",
+    "amount": 1150
+  },
+  {
+    "id": "misha-2026-07-54",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-07-23",
+    "amount": 670
+  },
+  {
+    "id": "misha-2026-07-83",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-07-23",
+    "amount": 3110
+  },
+  {
+    "id": "misha-2026-07-85",
+    "description": "Онлайн-курс",
+    "category": "Образование",
+    "date": "2026-07-23",
+    "amount": 14260
+  },
+  {
+    "id": "misha-2026-07-20",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-07-22",
+    "amount": 1250
+  },
+  {
+    "id": "misha-2026-07-52",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-07-22",
+    "amount": 2170
+  },
+  {
+    "id": "misha-2026-07-53",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-07-22",
+    "amount": 2700
+  },
+  {
+    "id": "misha-2026-07-82",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-07-22",
+    "amount": 4870
+  },
+  {
+    "id": "misha-2026-07-21",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-07-21",
+    "amount": 1770
+  },
+  {
+    "id": "misha-2026-07-51",
+    "description": "Музей",
+    "category": "Развлечения",
+    "date": "2026-07-21",
+    "amount": 400
+  },
+  {
+    "id": "misha-2026-07-17",
+    "description": "Steam",
+    "category": "Развлечения",
+    "date": "2026-07-19",
+    "amount": 2910
+  },
+  {
+    "id": "misha-2026-07-18",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-07-19",
+    "amount": 1670
+  },
+  {
+    "id": "misha-2026-07-19",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-07-19",
+    "amount": 8140
+  },
+  {
+    "id": "misha-2026-07-48",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-07-19",
+    "amount": 2460
+  },
+  {
+    "id": "misha-2026-07-50",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-07-19",
+    "amount": 2000
+  },
+  {
+    "id": "misha-2026-07-80",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-07-19",
+    "amount": 5610
+  },
+  {
+    "id": "misha-2026-07-81",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-07-19",
+    "amount": 2460
+  },
+  {
+    "id": "misha-2026-07-16",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-07-18",
+    "amount": 1310
+  },
+  {
+    "id": "misha-2026-07-47",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-07-18",
+    "amount": 2440
+  },
+  {
+    "id": "misha-2026-07-49",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-07-18",
+    "amount": 2090
+  },
+  {
+    "id": "misha-2026-07-15",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-07-17",
+    "amount": 10130
+  },
+  {
+    "id": "misha-2026-07-46",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-07-17",
+    "amount": 1510
+  },
+  {
+    "id": "misha-2026-07-78",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-07-17",
+    "amount": 2200
+  },
+  {
+    "id": "misha-2026-07-79",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-07-17",
+    "amount": 590
+  },
+  {
+    "id": "misha-2026-07-45",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-07-16",
+    "amount": 2470
+  },
+  {
+    "id": "misha-2026-07-13",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-07-15",
+    "amount": 2220
+  },
+  {
+    "id": "misha-2026-07-14",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-07-15",
+    "amount": 2100
+  },
+  {
+    "id": "misha-2026-07-76",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-07-15",
+    "amount": 5100
+  },
+  {
+    "id": "misha-2026-07-77",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-07-15",
+    "amount": 6930
+  },
+  {
+    "id": "misha-2026-07-43",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-07-14",
+    "amount": 1840
+  },
+  {
+    "id": "misha-2026-07-44",
+    "description": "Библиотека",
+    "category": "Образование",
+    "date": "2026-07-14",
+    "amount": 11580
+  },
+  {
+    "id": "misha-2026-07-74",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-07-14",
+    "amount": 1070
+  },
+  {
+    "id": "misha-2026-07-75",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-07-14",
+    "amount": 7820
+  },
+  {
+    "id": "misha-2026-07-11",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-07-13",
+    "amount": 1940
+  },
+  {
+    "id": "misha-2026-07-12",
+    "description": "Концерт",
+    "category": "Развлечения",
+    "date": "2026-07-13",
+    "amount": 1860
+  },
+  {
+    "id": "misha-2026-07-73",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-07-13",
+    "amount": 1720
+  },
+  {
+    "id": "misha-2026-07-41",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-07-12",
+    "amount": 2410
+  },
+  {
+    "id": "misha-2026-07-42",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-07-12",
+    "amount": 1110
+  },
+  {
+    "id": "misha-2026-07-09",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-07-11",
+    "amount": 3580
+  },
+  {
+    "id": "misha-2026-07-71",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-07-11",
+    "amount": 4990
+  },
+  {
+    "id": "misha-2026-07-08",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-07-10",
+    "amount": 460
+  },
+  {
+    "id": "misha-2026-07-10",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-07-10",
+    "amount": 3040
+  },
+  {
+    "id": "misha-2026-07-72",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-07-10",
+    "amount": 440
+  },
+  {
+    "id": "misha-2026-07-40",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-07-09",
+    "amount": 3350
+  },
+  {
+    "id": "misha-2026-07-70",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-07-09",
+    "amount": 790
+  },
+  {
+    "id": "misha-2026-07-07",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-07-08",
+    "amount": 3530
+  },
+  {
+    "id": "misha-2026-07-39",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-07-08",
+    "amount": 3270
+  },
+  {
+    "id": "misha-2026-07-38",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-07-07",
+    "amount": 930
+  },
+  {
+    "id": "misha-2026-07-69",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-07-07",
+    "amount": 2590
+  },
+  {
+    "id": "misha-2026-07-04",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-07-06",
+    "amount": 1670
+  },
+  {
+    "id": "misha-2026-07-06",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-07-06",
+    "amount": 9290
+  },
+  {
+    "id": "misha-2026-07-37",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-07-06",
+    "amount": 2360
+  },
+  {
+    "id": "misha-2026-07-68",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-07-06",
+    "amount": 3160
+  },
+  {
+    "id": "misha-2026-07-05",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-07-05",
+    "amount": 5550
+  },
+  {
+    "id": "misha-2026-07-34",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-07-05",
+    "amount": 2840
+  },
+  {
+    "id": "misha-2026-07-36",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-07-05",
+    "amount": 5670
+  },
+  {
+    "id": "misha-2026-07-67",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-07-05",
+    "amount": 2920
+  },
+  {
+    "id": "misha-2026-07-02",
+    "description": "Coursera",
+    "category": "Образование",
+    "date": "2026-07-04",
+    "amount": 14980
+  },
+  {
+    "id": "misha-2026-07-03",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-07-04",
+    "amount": 300
+  },
+  {
+    "id": "misha-2026-07-35",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-07-04",
+    "amount": 1030
+  },
+  {
+    "id": "misha-2026-07-66",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-07-04",
+    "amount": 750
+  },
+  {
+    "id": "misha-2026-07-01",
+    "description": "Музей",
+    "category": "Развлечения",
+    "date": "2026-07-03",
+    "amount": 4410
+  },
+  {
+    "id": "misha-2026-07-33",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-07-03",
+    "amount": 2140
+  },
+  {
+    "id": "misha-2026-07-63",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-07-03",
+    "amount": 2500
+  },
+  {
+    "id": "misha-2026-07-65",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-07-03",
+    "amount": 1270
+  },
+  {
+    "id": "misha-2026-07-64",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-07-02",
+    "amount": 340
+  },
+  {
+    "id": "misha-2026-07-31",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-07-01",
+    "amount": 2560
+  },
+  {
+    "id": "misha-2026-07-32",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-07-01",
+    "amount": 3390
+  },
+  {
+    "id": "misha-2026-06-30",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-06-30",
+    "amount": 2650
+  },
+  {
+    "id": "misha-2026-06-59",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-06-30",
+    "amount": 2360
+  },
+  {
+    "id": "misha-2026-06-60",
+    "description": "Онлайн-курс",
+    "category": "Образование",
+    "date": "2026-06-30",
+    "amount": 6960
+  },
+  {
+    "id": "misha-2026-06-87",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-06-29",
+    "amount": 45840
+  },
+  {
+    "id": "misha-2026-06-89",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-06-29",
+    "amount": 7570
+  },
+  {
+    "id": "misha-2026-06-28",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-06-28",
+    "amount": 5210
+  },
+  {
+    "id": "misha-2026-06-57",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-06-28",
+    "amount": 1060
+  },
+  {
+    "id": "misha-2026-06-58",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-06-28",
+    "amount": 2420
+  },
+  {
+    "id": "misha-2026-06-88",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-06-28",
+    "amount": 3150
+  },
+  {
+    "id": "misha-2026-06-25",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-06-27",
+    "amount": 1460
+  },
+  {
+    "id": "misha-2026-06-26",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-06-27",
+    "amount": 2750
+  },
+  {
+    "id": "misha-2026-06-27",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-06-27",
+    "amount": 4120
+  },
+  {
+    "id": "misha-2026-06-56",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-06-26",
+    "amount": 7080
+  },
+  {
+    "id": "misha-2026-06-84",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-06-26",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-06-85",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-06-26",
+    "amount": 3080
+  },
+  {
+    "id": "misha-2026-06-86",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-06-26",
+    "amount": 1280
+  },
+  {
+    "id": "misha-2026-06-54",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-06-25",
+    "amount": 2570
+  },
+  {
+    "id": "misha-2026-06-55",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-06-25",
+    "amount": 1000
+  },
+  {
+    "id": "misha-2026-06-22",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-06-24",
+    "amount": 1260
+  },
+  {
+    "id": "misha-2026-06-23",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-06-24",
+    "amount": 1020
+  },
+  {
+    "id": "misha-2026-06-24",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-06-24",
+    "amount": 3400
+  },
+  {
+    "id": "misha-2026-06-53",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-06-24",
+    "amount": 1680
+  },
+  {
+    "id": "misha-2026-06-83",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-06-23",
+    "amount": 420
+  },
+  {
+    "id": "misha-2026-06-50",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-06-22",
+    "amount": 3040
+  },
+  {
+    "id": "misha-2026-06-51",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-06-22",
+    "amount": 2110
+  },
+  {
+    "id": "misha-2026-06-52",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-06-22",
+    "amount": 7960
+  },
+  {
+    "id": "misha-2026-06-80",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-06-22",
+    "amount": 2900
+  },
+  {
+    "id": "misha-2026-06-81",
+    "description": "Steam",
+    "category": "Развлечения",
+    "date": "2026-06-22",
+    "amount": 2970
+  },
+  {
+    "id": "misha-2026-06-82",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-06-22",
+    "amount": 1280
+  },
+  {
+    "id": "misha-2026-06-21",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-06-21",
+    "amount": 1600
+  },
+  {
+    "id": "misha-2026-06-49",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-06-21",
+    "amount": 2260
+  },
+  {
+    "id": "misha-2026-06-79",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-06-21",
+    "amount": 5460
+  },
+  {
+    "id": "misha-2026-06-19",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-06-20",
+    "amount": 1560
+  },
+  {
+    "id": "misha-2026-06-20",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-06-20",
+    "amount": 3320
+  },
+  {
+    "id": "misha-2026-06-48",
+    "description": "Книги",
+    "category": "Образование",
+    "date": "2026-06-20",
+    "amount": 7270
+  },
+  {
+    "id": "misha-2026-06-16",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-06-18",
+    "amount": 6740
+  },
+  {
+    "id": "misha-2026-06-17",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-06-18",
+    "amount": 1590
+  },
+  {
+    "id": "misha-2026-06-18",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-06-18",
+    "amount": 2980
+  },
+  {
+    "id": "misha-2026-06-47",
+    "description": "Музей",
+    "category": "Развлечения",
+    "date": "2026-06-18",
+    "amount": 700
+  },
+  {
+    "id": "misha-2026-06-78",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-06-18",
+    "amount": 1210
+  },
+  {
+    "id": "misha-2026-06-15",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-06-17",
+    "amount": 3380
+  },
+  {
+    "id": "misha-2026-06-77",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-06-17",
+    "amount": 4620
+  },
+  {
+    "id": "misha-2026-06-14",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-06-16",
+    "amount": 3160
+  },
+  {
+    "id": "misha-2026-06-45",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-06-16",
+    "amount": 1310
+  },
+  {
+    "id": "misha-2026-06-46",
+    "description": "Skypro",
+    "category": "Образование",
+    "date": "2026-06-16",
+    "amount": 1570
+  },
+  {
+    "id": "misha-2026-06-74",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-06-16",
+    "amount": 5470
+  },
+  {
+    "id": "misha-2026-06-75",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-06-16",
+    "amount": 640
+  },
+  {
+    "id": "misha-2026-06-76",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-06-16",
+    "amount": 530
+  },
+  {
+    "id": "misha-2026-06-13",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-06-14",
+    "amount": 2120
+  },
+  {
+    "id": "misha-2026-06-43",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-06-14",
+    "amount": 2880
+  },
+  {
+    "id": "misha-2026-06-44",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-06-14",
+    "amount": 1510
+  },
+  {
+    "id": "misha-2026-06-73",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-06-14",
+    "amount": 2050
+  },
+  {
+    "id": "misha-2026-06-11",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-06-13",
+    "amount": 1050
+  },
+  {
+    "id": "misha-2026-06-12",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-06-13",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-06-71",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-06-13",
+    "amount": 1790
+  },
+  {
+    "id": "misha-2026-06-42",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-06-12",
+    "amount": 49980
+  },
+  {
+    "id": "misha-2026-06-70",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-06-12",
+    "amount": 790
+  },
+  {
+    "id": "misha-2026-06-72",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-06-12",
+    "amount": 7600
+  },
+  {
+    "id": "misha-2026-06-09",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-06-11",
+    "amount": 1200
+  },
+  {
+    "id": "misha-2026-06-10",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-06-11",
+    "amount": 2780
+  },
+  {
+    "id": "misha-2026-06-40",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-06-11",
+    "amount": 1510
+  },
+  {
+    "id": "misha-2026-06-41",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-06-11",
+    "amount": 39630
+  },
+  {
+    "id": "misha-2026-06-39",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-06-10",
+    "amount": 980
+  },
+  {
+    "id": "misha-2026-06-07",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-06-09",
+    "amount": 1410
+  },
+  {
+    "id": "misha-2026-06-37",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-06-09",
+    "amount": 6960
+  },
+  {
+    "id": "misha-2026-06-68",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-06-09",
+    "amount": 2440
+  },
+  {
+    "id": "misha-2026-06-69",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-06-09",
+    "amount": 820
+  },
+  {
+    "id": "misha-2026-06-06",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-06-08",
+    "amount": 2380
+  },
+  {
+    "id": "misha-2026-06-08",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-06-08",
+    "amount": 2080
+  },
+  {
+    "id": "misha-2026-06-38",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-06-08",
+    "amount": 1670
+  },
+  {
+    "id": "misha-2026-06-66",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-06-08",
+    "amount": 38440
+  },
+  {
+    "id": "misha-2026-06-67",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-06-08",
+    "amount": 2940
+  },
+  {
+    "id": "misha-2026-06-35",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-06-07",
+    "amount": 1920
+  },
+  {
+    "id": "misha-2026-06-36",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-06-07",
+    "amount": 990
+  },
+  {
+    "id": "misha-2026-06-05",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-06-06",
+    "amount": 4180
+  },
+  {
+    "id": "misha-2026-06-34",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-06-06",
+    "amount": 2230
+  },
+  {
+    "id": "misha-2026-06-33",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-06-05",
+    "amount": 510
+  },
+  {
+    "id": "misha-2026-06-65",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-06-05",
+    "amount": 630
+  },
+  {
+    "id": "misha-2026-06-02",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-06-04",
+    "amount": 1190
+  },
+  {
+    "id": "misha-2026-06-04",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-06-04",
+    "amount": 3120
+  },
+  {
+    "id": "misha-2026-06-32",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-06-04",
+    "amount": 1430
+  },
+  {
+    "id": "misha-2026-06-64",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-06-04",
+    "amount": 6830
+  },
+  {
+    "id": "misha-2026-06-03",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-06-03",
+    "amount": 3090
+  },
+  {
+    "id": "misha-2026-06-61",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-06-03",
+    "amount": 3340
+  },
+  {
+    "id": "misha-2026-06-62",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-06-03",
+    "amount": 2030
+  },
+  {
+    "id": "misha-2026-06-63",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-06-03",
+    "amount": 2310
+  },
+  {
+    "id": "misha-2026-06-01",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-06-02",
+    "amount": 1060
+  },
+  {
+    "id": "misha-2026-06-90",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-06-02",
+    "amount": 3200
+  },
+  {
+    "id": "misha-2026-06-29",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-06-01",
+    "amount": 2760
+  },
+  {
+    "id": "misha-2026-06-31",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-06-01",
+    "amount": 300
+  },
+  {
+    "id": "misha-2026-05-29",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-05-31",
+    "amount": 840
+  },
+  {
+    "id": "misha-2026-05-30",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-05-31",
+    "amount": 300
+  },
+  {
+    "id": "misha-2026-05-60",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-05-31",
+    "amount": 8350
+  },
+  {
+    "id": "misha-2026-05-62",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-05-31",
+    "amount": 1830
+  },
+  {
+    "id": "misha-2026-05-61",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-05-30",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-05-90",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-05-30",
+    "amount": 240
+  },
+  {
+    "id": "misha-2026-05-28",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-05-29",
+    "amount": 1050
+  },
+  {
+    "id": "misha-2026-05-58",
+    "description": "Репетитор по английскому",
+    "category": "Образование",
+    "date": "2026-05-29",
+    "amount": 7130
+  },
+  {
+    "id": "misha-2026-05-59",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-05-29",
+    "amount": 1400
+  },
+  {
+    "id": "misha-2026-05-26",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-05-28",
+    "amount": 1530
+  },
+  {
+    "id": "misha-2026-05-27",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-05-28",
+    "amount": 3890
+  },
+  {
+    "id": "misha-2026-05-57",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-05-28",
+    "amount": 4550
+  },
+  {
+    "id": "misha-2026-05-87",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-05-27",
+    "amount": 3260
+  },
+  {
+    "id": "misha-2026-05-88",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-05-27",
+    "amount": 2550
+  },
+  {
+    "id": "misha-2026-05-89",
+    "description": "Электричество",
+    "category": "Жильё",
+    "date": "2026-05-27",
+    "amount": 8830
+  },
+  {
+    "id": "misha-2026-05-25",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-05-26",
+    "amount": 320
+  },
+  {
+    "id": "misha-2026-05-86",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-05-26",
+    "amount": 1590
+  },
+  {
+    "id": "misha-2026-05-23",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-05-25",
+    "amount": 3680
+  },
+  {
+    "id": "misha-2026-05-54",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-05-25",
+    "amount": 5310
+  },
+  {
+    "id": "misha-2026-05-56",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-05-25",
+    "amount": 2970
+  },
+  {
+    "id": "misha-2026-05-22",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-05-24",
+    "amount": 770
+  },
+  {
+    "id": "misha-2026-05-24",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-05-24",
+    "amount": 2190
+  },
+  {
+    "id": "misha-2026-05-55",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-05-24",
+    "amount": 450
+  },
+  {
+    "id": "misha-2026-05-85",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-05-24",
+    "amount": 560
+  },
+  {
+    "id": "misha-2026-05-21",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-05-23",
+    "amount": 2010
+  },
+  {
+    "id": "misha-2026-05-83",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-05-23",
+    "amount": 2080
+  },
+  {
+    "id": "misha-2026-05-84",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-05-23",
+    "amount": 7080
+  },
+  {
+    "id": "misha-2026-05-20",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-05-22",
+    "amount": 490
+  },
+  {
+    "id": "misha-2026-05-51",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-05-22",
+    "amount": 1770
+  },
+  {
+    "id": "misha-2026-05-53",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-05-22",
+    "amount": 600
+  },
+  {
+    "id": "misha-2026-05-50",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-05-21",
+    "amount": 560
+  },
+  {
+    "id": "misha-2026-05-52",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-05-21",
+    "amount": 1310
+  },
+  {
+    "id": "misha-2026-05-82",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-05-21",
+    "amount": 2540
+  },
+  {
+    "id": "misha-2026-05-49",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-05-20",
+    "amount": 2620
+  },
+  {
+    "id": "misha-2026-05-81",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-05-20",
+    "amount": 1970
+  },
+  {
+    "id": "misha-2026-05-17",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-05-19",
+    "amount": 4710
+  },
+  {
+    "id": "misha-2026-05-18",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-05-19",
+    "amount": 6760
+  },
+  {
+    "id": "misha-2026-05-19",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-05-19",
+    "amount": 530
+  },
+  {
+    "id": "misha-2026-05-80",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-05-19",
+    "amount": 1400
+  },
+  {
+    "id": "misha-2026-05-16",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-05-18",
+    "amount": 1380
+  },
+  {
+    "id": "misha-2026-05-48",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-05-18",
+    "amount": 1990
+  },
+  {
+    "id": "misha-2026-05-46",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-05-17",
+    "amount": 2940
+  },
+  {
+    "id": "misha-2026-05-78",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-05-17",
+    "amount": 2770
+  },
+  {
+    "id": "misha-2026-05-79",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-05-17",
+    "amount": 1420
+  },
+  {
+    "id": "misha-2026-05-47",
+    "description": "Библиотека",
+    "category": "Образование",
+    "date": "2026-05-16",
+    "amount": 8680
+  },
+  {
+    "id": "misha-2026-05-15",
+    "description": "Бассейн",
+    "category": "Развлечения",
+    "date": "2026-05-15",
+    "amount": 2510
+  },
+  {
+    "id": "misha-2026-05-76",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-05-15",
+    "amount": 1770
+  },
+  {
+    "id": "misha-2026-05-77",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-05-15",
+    "amount": 5660
+  },
+  {
+    "id": "misha-2026-05-12",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-05-14",
+    "amount": 2770
+  },
+  {
+    "id": "misha-2026-05-14",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-05-14",
+    "amount": 700
+  },
+  {
+    "id": "misha-2026-05-43",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-05-14",
+    "amount": 840
+  },
+  {
+    "id": "misha-2026-05-45",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-05-14",
+    "amount": 8090
+  },
+  {
+    "id": "misha-2026-05-75",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-05-14",
+    "amount": 1990
+  },
+  {
+    "id": "misha-2026-05-13",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-05-13",
+    "amount": 2670
+  },
+  {
+    "id": "misha-2026-05-44",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-05-13",
+    "amount": 720
+  },
+  {
+    "id": "misha-2026-05-74",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-05-13",
+    "amount": 5840
+  },
+  {
+    "id": "misha-2026-05-42",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-05-12",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-05-73",
+    "description": "Coursera",
+    "category": "Образование",
+    "date": "2026-05-12",
+    "amount": 16160
+  },
+  {
+    "id": "misha-2026-05-10",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-05-11",
+    "amount": 2800
+  },
+  {
+    "id": "misha-2026-05-11",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-05-11",
+    "amount": 1580
+  },
+  {
+    "id": "misha-2026-05-41",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-05-11",
+    "amount": 2460
+  },
+  {
+    "id": "misha-2026-05-72",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-05-11",
+    "amount": 2090
+  },
+  {
+    "id": "misha-2026-05-09",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-05-10",
+    "amount": 2390
+  },
+  {
+    "id": "misha-2026-05-39",
+    "description": "Библиотека",
+    "category": "Образование",
+    "date": "2026-05-10",
+    "amount": 13840
+  },
+  {
+    "id": "misha-2026-05-07",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-05-09",
+    "amount": 3720
+  },
+  {
+    "id": "misha-2026-05-40",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-05-09",
+    "amount": 2400
+  },
+  {
+    "id": "misha-2026-05-70",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-05-09",
+    "amount": 2840
+  },
+  {
+    "id": "misha-2026-05-71",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-05-09",
+    "amount": 1830
+  },
+  {
+    "id": "misha-2026-05-08",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-05-08",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-05-38",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-05-08",
+    "amount": 48350
+  },
+  {
+    "id": "misha-2026-05-69",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-05-07",
+    "amount": 2190
+  },
+  {
+    "id": "misha-2026-05-04",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-05-06",
+    "amount": 7130
+  },
+  {
+    "id": "misha-2026-05-06",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-05-06",
+    "amount": 2880
+  },
+  {
+    "id": "misha-2026-05-37",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-05-06",
+    "amount": 2300
+  },
+  {
+    "id": "misha-2026-05-68",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-05-06",
+    "amount": 3620
+  },
+  {
+    "id": "misha-2026-05-05",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-05-05",
+    "amount": 1950
+  },
+  {
+    "id": "misha-2026-05-35",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-05-05",
+    "amount": 8600
+  },
+  {
+    "id": "misha-2026-05-36",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-05-05",
+    "amount": 5650
+  },
+  {
+    "id": "misha-2026-05-67",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-05-05",
+    "amount": 900
+  },
+  {
+    "id": "misha-2026-05-02",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-05-04",
+    "amount": 2470
+  },
+  {
+    "id": "misha-2026-05-03",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-05-04",
+    "amount": 3110
+  },
+  {
+    "id": "misha-2026-05-34",
+    "description": "Концерт",
+    "category": "Развлечения",
+    "date": "2026-05-04",
+    "amount": 1070
+  },
+  {
+    "id": "misha-2026-05-64",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-05-04",
+    "amount": 560
+  },
+  {
+    "id": "misha-2026-05-65",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-05-04",
+    "amount": 2450
+  },
+  {
+    "id": "misha-2026-05-66",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-05-04",
+    "amount": 2680
+  },
+  {
+    "id": "misha-2026-05-01",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-05-03",
+    "amount": 2820
+  },
+  {
+    "id": "misha-2026-05-32",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-05-03",
+    "amount": 5830
+  },
+  {
+    "id": "misha-2026-05-33",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-05-03",
+    "amount": 1590
+  },
+  {
+    "id": "misha-2026-05-31",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-05-01",
+    "amount": 2540
+  },
+  {
+    "id": "misha-2026-05-63",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-05-01",
+    "amount": 190
+  },
+  {
+    "id": "misha-2026-04-29",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-04-30",
+    "amount": 1810
+  },
+  {
+    "id": "misha-2026-04-30",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-04-30",
+    "amount": 41790
+  },
+  {
+    "id": "misha-2026-04-27",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-04-29",
+    "amount": 7420
+  },
+  {
+    "id": "misha-2026-04-28",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-04-29",
+    "amount": 1550
+  },
+  {
+    "id": "misha-2026-04-88",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-04-29",
+    "amount": 3040
+  },
+  {
+    "id": "misha-2026-04-89",
+    "description": "Бассейн",
+    "category": "Развлечения",
+    "date": "2026-04-29",
+    "amount": 2190
+  },
+  {
+    "id": "misha-2026-04-57",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-04-28",
+    "amount": 610
+  },
+  {
+    "id": "misha-2026-04-58",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-04-28",
+    "amount": 3200
+  },
+  {
+    "id": "misha-2026-04-86",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-04-28",
+    "amount": 2660
+  },
+  {
+    "id": "misha-2026-04-26",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-04-27",
+    "amount": 2230
+  },
+  {
+    "id": "misha-2026-04-87",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-04-27",
+    "amount": 1340
+  },
+  {
+    "id": "misha-2026-04-25",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-04-26",
+    "amount": 350
+  },
+  {
+    "id": "misha-2026-04-56",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-04-26",
+    "amount": 16180
+  },
+  {
+    "id": "misha-2026-04-84",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-04-26",
+    "amount": 420
+  },
+  {
+    "id": "misha-2026-04-23",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-04-25",
+    "amount": 2730
+  },
+  {
+    "id": "misha-2026-04-53",
+    "description": "Stepik",
+    "category": "Образование",
+    "date": "2026-04-25",
+    "amount": 15130
+  },
+  {
+    "id": "misha-2026-04-54",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-04-25",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-04-55",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-04-25",
+    "amount": 540
+  },
+  {
+    "id": "misha-2026-04-83",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-04-25",
+    "amount": 2320
+  },
+  {
+    "id": "misha-2026-04-85",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-04-25",
+    "amount": 6190
+  },
+  {
+    "id": "misha-2026-04-24",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-04-24",
+    "amount": 4050
+  },
+  {
+    "id": "misha-2026-04-21",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-04-23",
+    "amount": 1750
+  },
+  {
+    "id": "misha-2026-04-22",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-04-23",
+    "amount": 2890
+  },
+  {
+    "id": "misha-2026-04-81",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-04-23",
+    "amount": 2770
+  },
+  {
+    "id": "misha-2026-04-52",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-04-22",
+    "amount": 8620
+  },
+  {
+    "id": "misha-2026-04-82",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-04-22",
+    "amount": 2980
+  },
+  {
+    "id": "misha-2026-04-19",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-04-21",
+    "amount": 2660
+  },
+  {
+    "id": "misha-2026-04-20",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-04-21",
+    "amount": 2710
+  },
+  {
+    "id": "misha-2026-04-51",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-04-21",
+    "amount": 580
+  },
+  {
+    "id": "misha-2026-04-79",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-04-21",
+    "amount": 1530
+  },
+  {
+    "id": "misha-2026-04-49",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-04-20",
+    "amount": 3250
+  },
+  {
+    "id": "misha-2026-04-50",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-04-20",
+    "amount": 1550
+  },
+  {
+    "id": "misha-2026-04-80",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-04-20",
+    "amount": 1070
+  },
+  {
+    "id": "misha-2026-04-77",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-04-19",
+    "amount": 1380
+  },
+  {
+    "id": "misha-2026-04-18",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-04-18",
+    "amount": 7540
+  },
+  {
+    "id": "misha-2026-04-48",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-04-18",
+    "amount": 930
+  },
+  {
+    "id": "misha-2026-04-78",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-04-18",
+    "amount": 1710
+  },
+  {
+    "id": "misha-2026-04-17",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-04-17",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-04-46",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-04-17",
+    "amount": 1970
+  },
+  {
+    "id": "misha-2026-04-47",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-04-17",
+    "amount": 510
+  },
+  {
+    "id": "misha-2026-04-75",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-04-17",
+    "amount": 1840
+  },
+  {
+    "id": "misha-2026-04-76",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-04-17",
+    "amount": 2300
+  },
+  {
+    "id": "misha-2026-04-16",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-04-16",
+    "amount": 5690
+  },
+  {
+    "id": "misha-2026-04-74",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-04-16",
+    "amount": 1620
+  },
+  {
+    "id": "misha-2026-04-14",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-04-15",
+    "amount": 2820
+  },
+  {
+    "id": "misha-2026-04-15",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-04-15",
+    "amount": 6190
+  },
+  {
+    "id": "misha-2026-04-44",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-04-15",
+    "amount": 1110
+  },
+  {
+    "id": "misha-2026-04-45",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-04-15",
+    "amount": 4520
+  },
+  {
+    "id": "misha-2026-04-12",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-04-14",
+    "amount": 1670
+  },
+  {
+    "id": "misha-2026-04-13",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-04-14",
+    "amount": 460
+  },
+  {
+    "id": "misha-2026-04-72",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-04-14",
+    "amount": 4130
+  },
+  {
+    "id": "misha-2026-04-73",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-04-14",
+    "amount": 2430
+  },
+  {
+    "id": "misha-2026-04-11",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-04-13",
+    "amount": 1680
+  },
+  {
+    "id": "misha-2026-04-42",
+    "description": "Электричество",
+    "category": "Жильё",
+    "date": "2026-04-13",
+    "amount": 10140
+  },
+  {
+    "id": "misha-2026-04-43",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-04-13",
+    "amount": 42330
+  },
+  {
+    "id": "misha-2026-04-71",
+    "description": "Stepik",
+    "category": "Образование",
+    "date": "2026-04-13",
+    "amount": 8280
+  },
+  {
+    "id": "misha-2026-04-40",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-04-12",
+    "amount": 5680
+  },
+  {
+    "id": "misha-2026-04-41",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-04-12",
+    "amount": 4060
+  },
+  {
+    "id": "misha-2026-04-70",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-04-12",
+    "amount": 1090
+  },
+  {
+    "id": "misha-2026-04-10",
+    "description": "Электричество",
+    "category": "Жильё",
+    "date": "2026-04-11",
+    "amount": 5660
+  },
+  {
+    "id": "misha-2026-04-08",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-04-10",
+    "amount": 780
+  },
+  {
+    "id": "misha-2026-04-68",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-04-10",
+    "amount": 1300
+  },
+  {
+    "id": "misha-2026-04-09",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-04-09",
+    "amount": 3170
+  },
+  {
+    "id": "misha-2026-04-37",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-04-09",
+    "amount": 6790
+  },
+  {
+    "id": "misha-2026-04-38",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-04-09",
+    "amount": 8960
+  },
+  {
+    "id": "misha-2026-04-39",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-04-09",
+    "amount": 250
+  },
+  {
+    "id": "misha-2026-04-67",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-04-09",
+    "amount": 1510
+  },
+  {
+    "id": "misha-2026-04-69",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-04-09",
+    "amount": 2900
+  },
+  {
+    "id": "misha-2026-04-06",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-04-08",
+    "amount": 1290
+  },
+  {
+    "id": "misha-2026-04-07",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-04-08",
+    "amount": 330
+  },
+  {
+    "id": "misha-2026-04-66",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-04-08",
+    "amount": 2770
+  },
+  {
+    "id": "misha-2026-04-35",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-04-07",
+    "amount": 1040
+  },
+  {
+    "id": "misha-2026-04-36",
+    "description": "Stepik",
+    "category": "Образование",
+    "date": "2026-04-07",
+    "amount": 14800
+  },
+  {
+    "id": "misha-2026-04-65",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-04-07",
+    "amount": 2400
+  },
+  {
+    "id": "misha-2026-04-64",
+    "description": "Бассейн",
+    "category": "Развлечения",
+    "date": "2026-04-06",
+    "amount": 810
+  },
+  {
+    "id": "misha-2026-04-04",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-04-05",
+    "amount": 1980
+  },
+  {
+    "id": "misha-2026-04-05",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-04-05",
+    "amount": 2080
+  },
+  {
+    "id": "misha-2026-04-63",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-04-05",
+    "amount": 4330
+  },
+  {
+    "id": "misha-2026-04-02",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-04-04",
+    "amount": 3610
+  },
+  {
+    "id": "misha-2026-04-33",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-04-04",
+    "amount": 2600
+  },
+  {
+    "id": "misha-2026-04-34",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-04-04",
+    "amount": 350
+  },
+  {
+    "id": "misha-2026-04-62",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-04-04",
+    "amount": 1050
+  },
+  {
+    "id": "misha-2026-04-03",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-04-03",
+    "amount": 520
+  },
+  {
+    "id": "misha-2026-04-32",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-04-03",
+    "amount": 280
+  },
+  {
+    "id": "misha-2026-04-60",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-04-02",
+    "amount": 2090
+  },
+  {
+    "id": "misha-2026-04-61",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-04-02",
+    "amount": 3230
+  },
+  {
+    "id": "misha-2026-04-01",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-04-01",
+    "amount": 1490
+  },
+  {
+    "id": "misha-2026-04-31",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-04-01",
+    "amount": 3230
+  },
+  {
+    "id": "misha-2026-04-59",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-04-01",
+    "amount": 530
+  },
+  {
+    "id": "misha-2026-04-90",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-04-01",
+    "amount": 2170
+  },
+  {
+    "id": "misha-2026-03-29",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-03-31",
+    "amount": 2810
+  },
+  {
+    "id": "misha-2026-03-62",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-03-31",
+    "amount": 3110
+  },
+  {
+    "id": "misha-2026-03-30",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-03-30",
+    "amount": 3040
+  },
+  {
+    "id": "misha-2026-03-59",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-03-30",
+    "amount": 3080
+  },
+  {
+    "id": "misha-2026-03-60",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-03-30",
+    "amount": 3070
+  },
+  {
+    "id": "misha-2026-03-90",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-03-30",
+    "amount": 4230
+  },
+  {
+    "id": "misha-2026-03-28",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-03-29",
+    "amount": 3430
+  },
+  {
+    "id": "misha-2026-03-27",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-03-28",
+    "amount": 3420
+  },
+  {
+    "id": "misha-2026-03-89",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-03-28",
+    "amount": 2700
+  },
+  {
+    "id": "misha-2026-03-56",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-03-27",
+    "amount": 2850
+  },
+  {
+    "id": "misha-2026-03-58",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-03-27",
+    "amount": 480
+  },
+  {
+    "id": "misha-2026-03-87",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-03-27",
+    "amount": 1840
+  },
+  {
+    "id": "misha-2026-03-88",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-03-27",
+    "amount": 2740
+  },
+  {
+    "id": "misha-2026-03-26",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-03-26",
+    "amount": 3760
+  },
+  {
+    "id": "misha-2026-03-57",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-03-26",
+    "amount": 1970
+  },
+  {
+    "id": "misha-2026-03-25",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-03-25",
+    "amount": 9090
+  },
+  {
+    "id": "misha-2026-03-55",
+    "description": "Бассейн",
+    "category": "Развлечения",
+    "date": "2026-03-25",
+    "amount": 2790
+  },
+  {
+    "id": "misha-2026-03-86",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-03-25",
+    "amount": 370
+  },
+  {
+    "id": "misha-2026-03-22",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-03-24",
+    "amount": 7250
+  },
+  {
+    "id": "misha-2026-03-24",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-03-24",
+    "amount": 800
+  },
+  {
+    "id": "misha-2026-03-23",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-03-23",
+    "amount": 730
+  },
+  {
+    "id": "misha-2026-03-53",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-03-23",
+    "amount": 2110
+  },
+  {
+    "id": "misha-2026-03-54",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-03-23",
+    "amount": 280
+  },
+  {
+    "id": "misha-2026-03-85",
+    "description": "Skypro",
+    "category": "Образование",
+    "date": "2026-03-23",
+    "amount": 2340
+  },
+  {
+    "id": "misha-2026-03-20",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-03-22",
+    "amount": 3710
+  },
+  {
+    "id": "misha-2026-03-83",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-03-22",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-03-84",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-03-22",
+    "amount": 1220
+  },
+  {
+    "id": "misha-2026-03-21",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-03-21",
+    "amount": 2460
+  },
+  {
+    "id": "misha-2026-03-51",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-03-21",
+    "amount": 780
+  },
+  {
+    "id": "misha-2026-03-52",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-03-21",
+    "amount": 3110
+  },
+  {
+    "id": "misha-2026-03-50",
+    "description": "Steam",
+    "category": "Развлечения",
+    "date": "2026-03-20",
+    "amount": 1480
+  },
+  {
+    "id": "misha-2026-03-80",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-03-20",
+    "amount": 1830
+  },
+  {
+    "id": "misha-2026-03-82",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-03-20",
+    "amount": 510
+  },
+  {
+    "id": "misha-2026-03-17",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-03-19",
+    "amount": 6110
+  },
+  {
+    "id": "misha-2026-03-19",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-03-19",
+    "amount": 700
+  },
+  {
+    "id": "misha-2026-03-49",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-03-19",
+    "amount": 47650
+  },
+  {
+    "id": "misha-2026-03-79",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-03-19",
+    "amount": 5850
+  },
+  {
+    "id": "misha-2026-03-81",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-03-19",
+    "amount": 3020
+  },
+  {
+    "id": "misha-2026-03-18",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-03-18",
+    "amount": 950
+  },
+  {
+    "id": "misha-2026-03-48",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-03-18",
+    "amount": 8750
+  },
+  {
+    "id": "misha-2026-03-15",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-03-17",
+    "amount": 2260
+  },
+  {
+    "id": "misha-2026-03-16",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-03-17",
+    "amount": 2730
+  },
+  {
+    "id": "misha-2026-03-46",
+    "description": "Концерт",
+    "category": "Развлечения",
+    "date": "2026-03-17",
+    "amount": 3640
+  },
+  {
+    "id": "misha-2026-03-47",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-03-17",
+    "amount": 2690
+  },
+  {
+    "id": "misha-2026-03-77",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-03-17",
+    "amount": 3030
+  },
+  {
+    "id": "misha-2026-03-45",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-03-16",
+    "amount": 2010
+  },
+  {
+    "id": "misha-2026-03-78",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-03-16",
+    "amount": 1500
+  },
+  {
+    "id": "misha-2026-03-14",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-03-15",
+    "amount": 2760
+  },
+  {
+    "id": "misha-2026-03-13",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-03-14",
+    "amount": 430
+  },
+  {
+    "id": "misha-2026-03-76",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-03-14",
+    "amount": 1470
+  },
+  {
+    "id": "misha-2026-03-43",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-03-13",
+    "amount": 2910
+  },
+  {
+    "id": "misha-2026-03-44",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-03-13",
+    "amount": 3130
+  },
+  {
+    "id": "misha-2026-03-75",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-03-13",
+    "amount": 8030
+  },
+  {
+    "id": "misha-2026-03-10",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-03-12",
+    "amount": 5710
+  },
+  {
+    "id": "misha-2026-03-12",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-03-12",
+    "amount": 1990
+  },
+  {
+    "id": "misha-2026-03-42",
+    "description": "Летуаль",
+    "category": "Другое",
+    "date": "2026-03-12",
+    "amount": 6410
+  },
+  {
+    "id": "misha-2026-03-73",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-03-12",
+    "amount": 560
+  },
+  {
+    "id": "misha-2026-03-74",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-03-12",
+    "amount": 1160
+  },
+  {
+    "id": "misha-2026-03-11",
+    "description": "Фермерский рынок",
+    "category": "Еда",
+    "date": "2026-03-11",
+    "amount": 970
+  },
+  {
+    "id": "misha-2026-03-71",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-03-11",
+    "amount": 2100
+  },
+  {
+    "id": "misha-2026-03-72",
+    "description": "Coursera",
+    "category": "Образование",
+    "date": "2026-03-11",
+    "amount": 13460
+  },
+  {
+    "id": "misha-2026-03-08",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-03-10",
+    "amount": 2800
+  },
+  {
+    "id": "misha-2026-03-40",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-03-10",
+    "amount": 3200
+  },
+  {
+    "id": "misha-2026-03-41",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-03-10",
+    "amount": 1350
+  },
+  {
+    "id": "misha-2026-03-09",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-03-09",
+    "amount": 8840
+  },
+  {
+    "id": "misha-2026-03-38",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-03-09",
+    "amount": 2380
+  },
+  {
+    "id": "misha-2026-03-39",
+    "description": "Настольные игры",
+    "category": "Развлечения",
+    "date": "2026-03-09",
+    "amount": 460
+  },
+  {
+    "id": "misha-2026-03-70",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-03-09",
+    "amount": 46880
+  },
+  {
+    "id": "misha-2026-03-06",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-03-08",
+    "amount": 2010
+  },
+  {
+    "id": "misha-2026-03-07",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-03-08",
+    "amount": 1240
+  },
+  {
+    "id": "misha-2026-03-37",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-03-08",
+    "amount": 270
+  },
+  {
+    "id": "misha-2026-03-68",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-03-08",
+    "amount": 1490
+  },
+  {
+    "id": "misha-2026-03-36",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-03-07",
+    "amount": 480
+  },
+  {
+    "id": "misha-2026-03-69",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-03-07",
+    "amount": 1670
+  },
+  {
+    "id": "misha-2026-03-04",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-03-05",
+    "amount": 520
+  },
+  {
+    "id": "misha-2026-03-05",
+    "description": "Хлеб и Молоко",
+    "category": "Еда",
+    "date": "2026-03-05",
+    "amount": 500
+  },
+  {
+    "id": "misha-2026-03-67",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-03-05",
+    "amount": 590
+  },
+  {
+    "id": "misha-2026-03-03",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-03-04",
+    "amount": 1420
+  },
+  {
+    "id": "misha-2026-03-35",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-03-04",
+    "amount": 730
+  },
+  {
+    "id": "misha-2026-03-66",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-03-04",
+    "amount": 2200
+  },
+  {
+    "id": "misha-2026-03-33",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-03-03",
+    "amount": 2090
+  },
+  {
+    "id": "misha-2026-03-34",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-03-03",
+    "amount": 3400
+  },
+  {
+    "id": "misha-2026-03-65",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-03-03",
+    "amount": 1180
+  },
+  {
+    "id": "misha-2026-03-02",
+    "description": "Суши Wok",
+    "category": "Еда",
+    "date": "2026-03-02",
+    "amount": 670
+  },
+  {
+    "id": "misha-2026-03-32",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-03-02",
+    "amount": 1670
+  },
+  {
+    "id": "misha-2026-03-63",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-03-02",
+    "amount": 1080
+  },
+  {
+    "id": "misha-2026-03-64",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-03-02",
+    "amount": 470
+  },
+  {
+    "id": "misha-2026-03-01",
+    "description": "Автобус №12",
+    "category": "Транспорт",
+    "date": "2026-03-01",
+    "amount": 2330
+  },
+  {
+    "id": "misha-2026-03-31",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-03-01",
+    "amount": 3310
+  },
+  {
+    "id": "misha-2026-03-61",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-03-01",
+    "amount": 840
+  },
+  {
+    "id": "misha-2026-02-26",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-02-26",
+    "amount": 2660
+  },
+  {
+    "id": "misha-2026-02-54",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-02-26",
+    "amount": 1620
+  },
+  {
+    "id": "misha-2026-02-80",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-02-26",
+    "amount": 5550
+  },
+  {
+    "id": "misha-2026-02-81",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-02-26",
+    "amount": 2050
+  },
+  {
+    "id": "misha-2026-02-82",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-02-26",
+    "amount": 1900
+  },
+  {
+    "id": "misha-2026-02-23",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-02-25",
+    "amount": 3050
+  },
+  {
+    "id": "misha-2026-02-24",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-02-25",
+    "amount": 8450
+  },
+  {
+    "id": "misha-2026-02-25",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-02-25",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-02-51",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-02-25",
+    "amount": 1240
+  },
+  {
+    "id": "misha-2026-02-53",
+    "description": "Мебель",
+    "category": "Жильё",
+    "date": "2026-02-25",
+    "amount": 44160
+  },
+  {
+    "id": "misha-2026-02-79",
+    "description": "Подписка",
+    "category": "Другое",
+    "date": "2026-02-25",
+    "amount": 6360
+  },
+  {
+    "id": "misha-2026-02-22",
+    "description": "Интернет",
+    "category": "Жильё",
+    "date": "2026-02-24",
+    "amount": 48890
+  },
+  {
+    "id": "misha-2026-02-52",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-02-24",
+    "amount": 280
+  },
+  {
+    "id": "misha-2026-02-49",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-02-23",
+    "amount": 45350
+  },
+  {
+    "id": "misha-2026-02-77",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-02-23",
+    "amount": 870
+  },
+  {
+    "id": "misha-2026-02-78",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-02-23",
+    "amount": 1860
+  },
+  {
+    "id": "misha-2026-02-20",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-02-22",
+    "amount": 2930
+  },
+  {
+    "id": "misha-2026-02-50",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-02-22",
+    "amount": 1350
+  },
+  {
+    "id": "misha-2026-02-76",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-02-22",
+    "amount": 1580
+  },
+  {
+    "id": "misha-2026-02-21",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-02-21",
+    "amount": 7770
+  },
+  {
+    "id": "misha-2026-02-48",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-02-21",
+    "amount": 900
+  },
+  {
+    "id": "misha-2026-02-19",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-02-20",
+    "amount": 2720
+  },
+  {
+    "id": "misha-2026-02-46",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-02-20",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-02-47",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-02-20",
+    "amount": 290
+  },
+  {
+    "id": "misha-2026-02-18",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-02-19",
+    "amount": 1680
+  },
+  {
+    "id": "misha-2026-02-73",
+    "description": "Химчистка",
+    "category": "Другое",
+    "date": "2026-02-19",
+    "amount": 7770
+  },
+  {
+    "id": "misha-2026-02-74",
+    "description": "Парк развлечений",
+    "category": "Развлечения",
+    "date": "2026-02-19",
+    "amount": 3320
+  },
+  {
+    "id": "misha-2026-02-75",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-02-19",
+    "amount": 9460
+  },
+  {
+    "id": "misha-2026-02-17",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-02-18",
+    "amount": 2920
+  },
+  {
+    "id": "misha-2026-02-44",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-02-18",
+    "amount": 1620
+  },
+  {
+    "id": "misha-2026-02-72",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-02-18",
+    "amount": 3330
+  },
+  {
+    "id": "misha-2026-02-45",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-02-17",
+    "amount": 3320
+  },
+  {
+    "id": "misha-2026-02-71",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-02-17",
+    "amount": 380
+  },
+  {
+    "id": "misha-2026-02-16",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-02-16",
+    "amount": 2430
+  },
+  {
+    "id": "misha-2026-02-42",
+    "description": "Концерт",
+    "category": "Развлечения",
+    "date": "2026-02-16",
+    "amount": 2630
+  },
+  {
+    "id": "misha-2026-02-70",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-02-16",
+    "amount": 620
+  },
+  {
+    "id": "misha-2026-02-15",
+    "description": "Парк развлечений",
+    "category": "Развлечения",
+    "date": "2026-02-15",
+    "amount": 390
+  },
+  {
+    "id": "misha-2026-02-41",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-02-15",
+    "amount": 2400
+  },
+  {
+    "id": "misha-2026-02-43",
+    "description": "Каток",
+    "category": "Развлечения",
+    "date": "2026-02-15",
+    "amount": 4470
+  },
+  {
+    "id": "misha-2026-02-12",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-02-14",
+    "amount": 1090
+  },
+  {
+    "id": "misha-2026-02-14",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-02-14",
+    "amount": 850
+  },
+  {
+    "id": "misha-2026-02-40",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-02-14",
+    "amount": 7820
+  },
+  {
+    "id": "misha-2026-02-68",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-02-14",
+    "amount": 1930
+  },
+  {
+    "id": "misha-2026-02-13",
+    "description": "Концерт",
+    "category": "Развлечения",
+    "date": "2026-02-13",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-02-69",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-02-13",
+    "amount": 850
+  },
+  {
+    "id": "misha-2026-02-10",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-02-12",
+    "amount": 1720
+  },
+  {
+    "id": "misha-2026-02-38",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-02-12",
+    "amount": 310
+  },
+  {
+    "id": "misha-2026-02-39",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-02-12",
+    "amount": 1080
+  },
+  {
+    "id": "misha-2026-02-66",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-02-12",
+    "amount": 260
+  },
+  {
+    "id": "misha-2026-02-11",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-02-11",
+    "amount": 1000
+  },
+  {
+    "id": "misha-2026-02-37",
+    "description": "Кино Октябрь",
+    "category": "Развлечения",
+    "date": "2026-02-11",
+    "amount": 2760
+  },
+  {
+    "id": "misha-2026-02-65",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-02-11",
+    "amount": 3260
+  },
+  {
+    "id": "misha-2026-02-67",
+    "description": "Stepik",
+    "category": "Образование",
+    "date": "2026-02-11",
+    "amount": 4790
+  },
+  {
+    "id": "misha-2026-02-36",
+    "description": "Kontur.Школа",
+    "category": "Образование",
+    "date": "2026-02-10",
+    "amount": 7360
+  },
+  {
+    "id": "misha-2026-02-64",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-02-10",
+    "amount": 1940
+  },
+  {
+    "id": "misha-2026-02-08",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-02-09",
+    "amount": 330
+  },
+  {
+    "id": "misha-2026-02-09",
+    "description": "Лента",
+    "category": "Еда",
+    "date": "2026-02-09",
+    "amount": 820
+  },
+  {
+    "id": "misha-2026-02-63",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-02-09",
+    "amount": 2980
+  },
+  {
+    "id": "misha-2026-02-06",
+    "description": "Онлайн-курс",
+    "category": "Образование",
+    "date": "2026-02-08",
+    "amount": 6920
+  },
+  {
+    "id": "misha-2026-02-07",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-02-08",
+    "amount": 1970
+  },
+  {
+    "id": "misha-2026-02-33",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-02-07",
+    "amount": 480
+  },
+  {
+    "id": "misha-2026-02-35",
+    "description": "Теремок",
+    "category": "Еда",
+    "date": "2026-02-07",
+    "amount": 780
+  },
+  {
+    "id": "misha-2026-02-62",
+    "description": "Кофейня №1",
+    "category": "Еда",
+    "date": "2026-02-07",
+    "amount": 1220
+  },
+  {
+    "id": "misha-2026-02-34",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-02-06",
+    "amount": 640
+  },
+  {
+    "id": "misha-2026-02-61",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-02-06",
+    "amount": 1980
+  },
+  {
+    "id": "misha-2026-02-90",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-02-06",
+    "amount": 8470
+  },
+  {
+    "id": "misha-2026-02-04",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-02-05",
+    "amount": 9170
+  },
+  {
+    "id": "misha-2026-02-05",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-02-05",
+    "amount": 950
+  },
+  {
+    "id": "misha-2026-02-60",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-02-05",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-02-89",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-02-05",
+    "amount": 1060
+  },
+  {
+    "id": "misha-2026-02-03",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-02-04",
+    "amount": 840
+  },
+  {
+    "id": "misha-2026-02-31",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-02-04",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-02-32",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-02-04",
+    "amount": 1310
+  },
+  {
+    "id": "misha-2026-02-59",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-02-04",
+    "amount": 700
+  },
+  {
+    "id": "misha-2026-02-88",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-02-04",
+    "amount": 1210
+  },
+  {
+    "id": "misha-2026-02-58",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-02-03",
+    "amount": 1500
+  },
+  {
+    "id": "misha-2026-02-86",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-02-03",
+    "amount": 830
+  },
+  {
+    "id": "misha-2026-02-87",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-02-03",
+    "amount": 170
+  },
+  {
+    "id": "misha-2026-02-02",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-02-02",
+    "amount": 2400
+  },
+  {
+    "id": "misha-2026-02-30",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-02-02",
+    "amount": 3420
+  },
+  {
+    "id": "misha-2026-02-57",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-02-02",
+    "amount": 1540
+  },
+  {
+    "id": "misha-2026-02-85",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-02-02",
+    "amount": 2610
+  },
+  {
+    "id": "misha-2026-02-01",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-02-01",
+    "amount": 6180
+  },
+  {
+    "id": "misha-2026-02-27",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-02-01",
+    "amount": 10390
+  },
+  {
+    "id": "misha-2026-02-28",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-02-01",
+    "amount": 2800
+  },
+  {
+    "id": "misha-2026-02-29",
+    "description": "Делимобиль",
+    "category": "Транспорт",
+    "date": "2026-02-01",
+    "amount": 950
+  },
+  {
+    "id": "misha-2026-02-55",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-02-01",
+    "amount": 860
+  },
+  {
+    "id": "misha-2026-02-56",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-02-01",
+    "amount": 1790
+  },
+  {
+    "id": "misha-2026-02-83",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-02-01",
+    "amount": 3950
+  },
+  {
+    "id": "misha-2026-02-84",
+    "description": "Пятёрочка",
+    "category": "Еда",
+    "date": "2026-02-01",
+    "amount": 980
+  },
+  {
+    "id": "misha-2026-01-29",
+    "description": "Coursera",
+    "category": "Образование",
+    "date": "2026-01-31",
+    "amount": 12370
+  },
+  {
+    "id": "misha-2026-01-61",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-01-31",
+    "amount": 1280
+  },
+  {
+    "id": "misha-2026-01-59",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-01-30",
+    "amount": 3220
+  },
+  {
+    "id": "misha-2026-01-27",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-01-29",
+    "amount": 2380
+  },
+  {
+    "id": "misha-2026-01-28",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-01-29",
+    "amount": 3280
+  },
+  {
+    "id": "misha-2026-01-60",
+    "description": "Яндекс Маркет",
+    "category": "Другое",
+    "date": "2026-01-29",
+    "amount": 1960
+  },
+  {
+    "id": "misha-2026-01-90",
+    "description": "Самокат",
+    "category": "Еда",
+    "date": "2026-01-29",
+    "amount": 2490
+  },
+  {
+    "id": "misha-2026-01-26",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-01-28",
+    "amount": 1450
+  },
+  {
+    "id": "misha-2026-01-56",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-01-27",
+    "amount": 3190
+  },
+  {
+    "id": "misha-2026-01-58",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-01-27",
+    "amount": 2680
+  },
+  {
+    "id": "misha-2026-01-88",
+    "description": "Театр",
+    "category": "Развлечения",
+    "date": "2026-01-27",
+    "amount": 2590
+  },
+  {
+    "id": "misha-2026-01-89",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-01-27",
+    "amount": 3950
+  },
+  {
+    "id": "misha-2026-01-25",
+    "description": "ЖКХ",
+    "category": "Жильё",
+    "date": "2026-01-26",
+    "amount": 9030
+  },
+  {
+    "id": "misha-2026-01-57",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-01-26",
+    "amount": 710
+  },
+  {
+    "id": "misha-2026-01-87",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-01-26",
+    "amount": 230
+  },
+  {
+    "id": "misha-2026-01-23",
+    "description": "Книги",
+    "category": "Образование",
+    "date": "2026-01-25",
+    "amount": 2380
+  },
+  {
+    "id": "misha-2026-01-24",
+    "description": "Метро",
+    "category": "Транспорт",
+    "date": "2026-01-25",
+    "amount": 1480
+  },
+  {
+    "id": "misha-2026-01-86",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-01-25",
+    "amount": 340
+  },
+  {
+    "id": "misha-2026-01-55",
+    "description": "Аренда квартиры",
+    "category": "Жильё",
+    "date": "2026-01-24",
+    "amount": 7100
+  },
+  {
+    "id": "misha-2026-01-84",
+    "description": "ВкусВилл",
+    "category": "Еда",
+    "date": "2026-01-24",
+    "amount": 2860
+  },
+  {
+    "id": "misha-2026-01-21",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-01-23",
+    "amount": 1360
+  },
+  {
+    "id": "misha-2026-01-22",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-01-23",
+    "amount": 1880
+  },
+  {
+    "id": "misha-2026-01-53",
+    "description": "Фитнес",
+    "category": "Развлечения",
+    "date": "2026-01-23",
+    "amount": 1300
+  },
+  {
+    "id": "misha-2026-01-54",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-01-23",
+    "amount": 2960
+  },
+  {
+    "id": "misha-2026-01-83",
+    "description": "Деливери",
+    "category": "Еда",
+    "date": "2026-01-23",
+    "amount": 260
+  },
+  {
+    "id": "misha-2026-01-85",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-01-23",
+    "amount": 2860
+  },
+  {
+    "id": "misha-2026-01-19",
+    "description": "Тройка",
+    "category": "Транспорт",
+    "date": "2026-01-21",
+    "amount": 1440
+  },
+  {
+    "id": "misha-2026-01-50",
+    "description": "Шоколадница",
+    "category": "Еда",
+    "date": "2026-01-21",
+    "amount": 2750
+  },
+  {
+    "id": "misha-2026-01-51",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-01-21",
+    "amount": 6460
+  },
+  {
+    "id": "misha-2026-01-52",
+    "description": "Ozon",
+    "category": "Другое",
+    "date": "2026-01-21",
+    "amount": 7900
+  },
+  {
+    "id": "misha-2026-01-82",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-01-21",
+    "amount": 4140
+  },
+  {
+    "id": "misha-2026-01-20",
+    "description": "Ремонт сантехники",
+    "category": "Жильё",
+    "date": "2026-01-20",
+    "amount": 7020
+  },
+  {
+    "id": "misha-2026-01-49",
+    "description": "Музей",
+    "category": "Развлечения",
+    "date": "2026-01-20",
+    "amount": 2400
+  },
+  {
+    "id": "misha-2026-01-81",
+    "description": "Купер",
+    "category": "Еда",
+    "date": "2026-01-19",
+    "amount": 320
+  },
+  {
+    "id": "misha-2026-01-16",
+    "description": "Магнит",
+    "category": "Еда",
+    "date": "2026-01-18",
+    "amount": 660
+  },
+  {
+    "id": "misha-2026-01-18",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-01-18",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-01-78",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-01-18",
+    "amount": 1110
+  },
+  {
+    "id": "misha-2026-01-79",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-01-18",
+    "amount": 1100
+  },
+  {
+    "id": "misha-2026-01-80",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-01-18",
+    "amount": 3000
+  },
+  {
+    "id": "misha-2026-01-15",
+    "description": "Ситидрайв",
+    "category": "Транспорт",
+    "date": "2026-01-17",
+    "amount": 1880
+  },
+  {
+    "id": "misha-2026-01-17",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-01-17",
+    "amount": 5230
+  },
+  {
+    "id": "misha-2026-01-46",
+    "description": "Газ",
+    "category": "Жильё",
+    "date": "2026-01-17",
+    "amount": 2190
+  },
+  {
+    "id": "misha-2026-01-48",
+    "description": "Медцентр",
+    "category": "Другое",
+    "date": "2026-01-17",
+    "amount": 3530
+  },
+  {
+    "id": "misha-2026-01-77",
+    "description": "Ашан",
+    "category": "Еда",
+    "date": "2026-01-17",
+    "amount": 2960
+  },
+  {
+    "id": "misha-2026-01-45",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-01-16",
+    "amount": 1870
+  },
+  {
+    "id": "misha-2026-01-47",
+    "description": "Зоомагазин",
+    "category": "Другое",
+    "date": "2026-01-16",
+    "amount": 1330
+  },
+  {
+    "id": "misha-2026-01-76",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-01-16",
+    "amount": 2200
+  },
+  {
+    "id": "misha-2026-01-14",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-01-15",
+    "amount": 2390
+  },
+  {
+    "id": "misha-2026-01-44",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-01-15",
+    "amount": 1580
+  },
+  {
+    "id": "misha-2026-01-13",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-01-14",
+    "amount": 2600
+  },
+  {
+    "id": "misha-2026-01-11",
+    "description": "BlaBlaCar",
+    "category": "Транспорт",
+    "date": "2026-01-13",
+    "amount": 2980
+  },
+  {
+    "id": "misha-2026-01-12",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-01-13",
+    "amount": 2830
+  },
+  {
+    "id": "misha-2026-01-73",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-01-13",
+    "amount": 2360
+  },
+  {
+    "id": "misha-2026-01-75",
+    "description": "Дикси",
+    "category": "Еда",
+    "date": "2026-01-13",
+    "amount": 2790
+  },
+  {
+    "id": "misha-2026-01-43",
+    "description": "Такси Максим",
+    "category": "Транспорт",
+    "date": "2026-01-12",
+    "amount": 1940
+  },
+  {
+    "id": "misha-2026-01-74",
+    "description": "Парковка",
+    "category": "Транспорт",
+    "date": "2026-01-12",
+    "amount": 1490
+  },
+  {
+    "id": "misha-2026-01-10",
+    "description": "Салон красоты",
+    "category": "Другое",
+    "date": "2026-01-11",
+    "amount": 1400
+  },
+  {
+    "id": "misha-2026-01-42",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-01-11",
+    "amount": 2670
+  },
+  {
+    "id": "misha-2026-01-72",
+    "description": "Аэрофлот",
+    "category": "Транспорт",
+    "date": "2026-01-11",
+    "amount": 2650
+  },
+  {
+    "id": "misha-2026-01-09",
+    "description": "Водоснабжение",
+    "category": "Жильё",
+    "date": "2026-01-10",
+    "amount": 48460
+  },
+  {
+    "id": "misha-2026-01-39",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-01-10",
+    "amount": 2990
+  },
+  {
+    "id": "misha-2026-01-40",
+    "description": "Учебники",
+    "category": "Образование",
+    "date": "2026-01-10",
+    "amount": 5290
+  },
+  {
+    "id": "misha-2026-01-41",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-01-10",
+    "amount": 1560
+  },
+  {
+    "id": "misha-2026-01-07",
+    "description": "Wildberries",
+    "category": "Другое",
+    "date": "2026-01-09",
+    "amount": 3990
+  },
+  {
+    "id": "misha-2026-01-70",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-01-09",
+    "amount": 2660
+  },
+  {
+    "id": "misha-2026-01-71",
+    "description": "Додо Пицца",
+    "category": "Еда",
+    "date": "2026-01-09",
+    "amount": 1960
+  },
+  {
+    "id": "misha-2026-01-06",
+    "description": "Яндекс Такси",
+    "category": "Транспорт",
+    "date": "2026-01-08",
+    "amount": 1800
+  },
+  {
+    "id": "misha-2026-01-08",
+    "description": "Барбершоп",
+    "category": "Другое",
+    "date": "2026-01-08",
+    "amount": 4670
+  },
+  {
+    "id": "misha-2026-01-37",
+    "description": "Боулинг",
+    "category": "Развлечения",
+    "date": "2026-01-08",
+    "amount": 1160
+  },
+  {
+    "id": "misha-2026-01-38",
+    "description": "Цветы",
+    "category": "Другое",
+    "date": "2026-01-08",
+    "amount": 4430
+  },
+  {
+    "id": "misha-2026-01-68",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-01-08",
+    "amount": 510
+  },
+  {
+    "id": "misha-2026-01-05",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-01-07",
+    "amount": 1590
+  },
+  {
+    "id": "misha-2026-01-69",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-01-07",
+    "amount": 8840
+  },
+  {
+    "id": "misha-2026-01-36",
+    "description": "Лукойл",
+    "category": "Транспорт",
+    "date": "2026-01-06",
+    "amount": 1230
+  },
+  {
+    "id": "misha-2026-01-67",
+    "description": "Клининг",
+    "category": "Жильё",
+    "date": "2026-01-06",
+    "amount": 10410
+  },
+  {
+    "id": "misha-2026-01-03",
+    "description": "Музей",
+    "category": "Развлечения",
+    "date": "2026-01-05",
+    "amount": 4290
+  },
+  {
+    "id": "misha-2026-01-35",
+    "description": "Столовая №1",
+    "category": "Еда",
+    "date": "2026-01-05",
+    "amount": 1740
+  },
+  {
+    "id": "misha-2026-01-66",
+    "description": "Стоматология",
+    "category": "Другое",
+    "date": "2026-01-05",
+    "amount": 7870
+  },
+  {
+    "id": "misha-2026-01-02",
+    "description": "S7 Airlines",
+    "category": "Транспорт",
+    "date": "2026-01-04",
+    "amount": 1600
+  },
+  {
+    "id": "misha-2026-01-04",
+    "description": "Бургер Кинг",
+    "category": "Еда",
+    "date": "2026-01-04",
+    "amount": 2130
+  },
+  {
+    "id": "misha-2026-01-34",
+    "description": "Парк развлечений",
+    "category": "Развлечения",
+    "date": "2026-01-04",
+    "amount": 2070
+  },
+  {
+    "id": "misha-2026-01-65",
+    "description": "РЖД",
+    "category": "Транспорт",
+    "date": "2026-01-04",
+    "amount": 150
+  },
+  {
+    "id": "misha-2026-01-01",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-01-03",
+    "amount": 2360
+  },
+  {
+    "id": "misha-2026-01-33",
+    "description": "Аптека Вита",
+    "category": "Другое",
+    "date": "2026-01-03",
+    "amount": 3180
+  },
+  {
+    "id": "misha-2026-01-63",
+    "description": "Перекрёсток",
+    "category": "Еда",
+    "date": "2026-01-03",
+    "amount": 1610
+  },
+  {
+    "id": "misha-2026-01-64",
+    "description": "Кинопоиск",
+    "category": "Развлечения",
+    "date": "2026-01-03",
+    "amount": 3140
+  },
+  {
+    "id": "misha-2026-01-62",
+    "description": "Вкусно — и точка",
+    "category": "Еда",
+    "date": "2026-01-02",
+    "amount": 3410
+  },
+  {
+    "id": "misha-2026-01-30",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-01-01",
+    "amount": 2850
+  },
+  {
+    "id": "misha-2026-01-31",
+    "description": "Управляющая компания",
+    "category": "Жильё",
+    "date": "2026-01-01",
+    "amount": 9320
+  },
+  {
+    "id": "misha-2026-01-32",
+    "description": "Газпромнефть",
+    "category": "Транспорт",
+    "date": "2026-01-01",
+    "amount": 2770
+  }
+]

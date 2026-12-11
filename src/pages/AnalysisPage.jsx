@@ -1,47 +1,206 @@
 import { useEffect, useMemo, useState } from 'react';
 import Header from '../components/Header';
+import DatePicker from '../components/DatePicker';
 import { fetchExpenses } from '../api/expenses';
-import {
-  CATEGORIES,
-  MONTHS,
-  MONTHS_GENITIVE,
-  WEEKDAYS,
-  formatAmount,
-  getCategoryTotals,
-  getDaysInMonth,
-  getFirstWeekdayOffset,
-  toISO,
-} from '../data/expenses';
+import { CATEGORIES, MONTHS_SHORT, formatAmount, formatDate, toISO } from '../data/expenses';
 import './AnalysisPage.css';
 
-function getLatestCursor(rows) {
-  const latest = rows[0];
-  const [year, month] = latest.date.split('-').map(Number);
-  return { year, month: month - 1 };
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const parseISO = (iso) => {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day);
+};
+const dumpISO = (date) => toISO(date.getFullYear(), date.getMonth(), date.getDate());
+const addDays = (iso, days) => {
+  const date = parseISO(iso);
+  date.setDate(date.getDate() + days);
+  return dumpISO(date);
+};
+const diffDays = (from, to) => Math.round((parseISO(to) - parseISO(from)) / DAY_MS);
+const startOfMonth = (iso) => `${iso.slice(0, 7)}-01`;
+const endOfMonth = (iso) => {
+  const date = parseISO(iso);
+  return dumpISO(new Date(date.getFullYear(), date.getMonth() + 1, 0));
+};
+const startOfMonthShifted = (iso, delta) => {
+  const date = parseISO(iso);
+  return dumpISO(new Date(date.getFullYear(), date.getMonth() + delta, 1));
+};
+
+const monthKeysBetween = (from, to) => {
+  const keys = [];
+  let year = Number(from.slice(0, 4));
+  let month = Number(from.slice(5, 7));
+  const lastKey = to.slice(0, 7);
+
+  for (;;) {
+    const key = `${year}-${String(month).padStart(2, '0')}`;
+    keys.push(key);
+    if (key >= lastKey) break;
+
+    month += 1;
+    if (month > 12) {
+      month = 1;
+      year += 1;
+    }
+  }
+
+  return keys;
+};
+
+function niceMax(value) {
+  if (value <= 0) return 1;
+  const power = 10 ** Math.floor(Math.log10(value));
+  const normalized = value / power;
+  const steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  const factor = steps.find((step) => normalized <= step) ?? 10;
+  return Math.round(factor * power);
 }
 
-// День с максимальными тратами — чтобы при открытии диаграмма была показательной.
-function getBusiestDay(rows, year, month) {
-  const monthKey = toISO(year, month, 1).slice(0, 7);
-  const totals = new Map();
+const compactAmount = (value) => {
+  if (value >= 1_000_000) return `${Math.round(value / 100_000) / 10} млн`;
+  if (value >= 10_000) return `${Math.round(value / 1000)} тыс`;
+  if (value >= 1000) return `${Math.round(value / 100) / 10} тыс`;
+  return String(Math.round(value));
+};
 
-  rows
-    .filter((expense) => expense.date.startsWith(monthKey))
-    .forEach((expense) => {
-      const day = Number(expense.date.slice(8));
-      totals.set(day, (totals.get(day) || 0) + expense.amount);
-    });
+function SpendChart({ buckets, chartType }) {
+  const width = 820;
+  const height = 300;
+  const padding = { top: 20, right: 16, bottom: 36, left: 72 };
+  const innerWidth = width - padding.left - padding.right;
+  const innerHeight = height - padding.top - padding.bottom;
+  const maxValue = niceMax(Math.max(...buckets.map((bucket) => bucket.total), 1));
+  const baseY = padding.top + innerHeight;
+  const slot = innerWidth / Math.max(buckets.length, 1);
+  const barWidth = Math.max(3, Math.min(26, slot * 0.62));
+  const xCenter = (index) => padding.left + slot * index + slot / 2;
+  const yOf = (value) => baseY - (value / maxValue) * innerHeight;
+  const labelStep = Math.ceil(buckets.length / 10) || 1;
 
-  if (totals.size === 0) return 1;
-  return [...totals.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  const points = buckets.map((bucket, index) => [xCenter(index), yOf(bucket.total)]);
+  const linePath = points.map(([x, y], index) => `${index === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
+  const areaPath = points.length
+    ? `${linePath} L ${points[points.length - 1][0]} ${baseY} L ${points[0][0]} ${baseY} Z`
+    : '';
+
+  const ticks = Array.from({ length: 5 }, (_, index) => (maxValue / 4) * index);
+
+  return (
+    <svg
+      className="spend-chart"
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="График расходов за выбранный период"
+    >
+      <defs>
+        <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#9F6BFF" />
+          <stop offset="100%" stopColor="#7B2FF2" />
+        </linearGradient>
+        <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(123, 47, 242, 0.28)" />
+          <stop offset="100%" stopColor="rgba(123, 47, 242, 0.02)" />
+        </linearGradient>
+      </defs>
+
+      {ticks.map((value) => (
+        <g key={`tick-${value}`}>
+          <line
+            x1={padding.left}
+            x2={width - padding.right}
+            y1={yOf(value)}
+            y2={yOf(value)}
+            stroke="#EEEEF2"
+            strokeWidth="1"
+          />
+          <text x={padding.left - 12} y={yOf(value) + 4} textAnchor="end" className="chart-axis">
+            {compactAmount(value)}
+          </text>
+        </g>
+      ))}
+
+      {chartType === 'bar' ? (
+        buckets.map((bucket, index) => {
+          const top = yOf(bucket.total);
+          const barHeight = Math.max(baseY - top, bucket.total > 0 ? 2 : 0);
+
+          return (
+            <rect
+              key={bucket.key}
+              x={xCenter(index) - barWidth / 2}
+              y={baseY - barHeight}
+              width={barWidth}
+              height={barHeight}
+              rx="5"
+              fill="url(#barFill)"
+            >
+              <title>{`${bucket.label}: ${formatAmount(bucket.total)} ₽`}</title>
+            </rect>
+          );
+        })
+      ) : (
+        <>
+          <path d={areaPath} fill="url(#areaFill)" />
+          <path
+            d={linePath}
+            fill="none"
+            stroke="#7B2FF2"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          {points.map(([x, y], index) => (
+            <circle
+              key={buckets[index].key}
+              cx={x}
+              cy={y}
+              r="3.5"
+              fill="#FFFFFF"
+              stroke="#7B2FF2"
+              strokeWidth="2"
+            >
+              <title>{`${buckets[index].label}: ${formatAmount(buckets[index].total)} ₽`}</title>
+            </circle>
+          ))}
+        </>
+      )}
+
+      <line
+        x1={padding.left}
+        x2={width - padding.right}
+        y1={baseY}
+        y2={baseY}
+        stroke="#D9D9E0"
+        strokeWidth="1.5"
+      />
+
+      {buckets.map((bucket, index) => {
+        if (index % labelStep !== 0 && index !== buckets.length - 1) return null;
+
+        return (
+          <text
+            key={`label-${bucket.key}`}
+            x={xCenter(index)}
+            y={baseY + 22}
+            textAnchor="middle"
+            className="chart-axis"
+          >
+            {bucket.label}
+          </text>
+        );
+      })}
+    </svg>
+  );
 }
 
 function AnalysisPage() {
   const [expenses, setExpenses] = useState([]);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
-  const [cursor, setCursor] = useState(null);
-  const [selectedDay, setSelectedDay] = useState(1);
+  const [range, setRange] = useState({ from: '', to: '' });
+  const [categories, setCategories] = useState([]);
+  const [chartType, setChartType] = useState('bar');
 
   useEffect(() => {
     let active = true;
@@ -49,16 +208,17 @@ function AnalysisPage() {
     fetchExpenses()
       .then((rows) => {
         if (!active) return;
+
         setExpenses(rows);
         setStatus('ready');
 
         if (rows.length > 0) {
-          const latest = getLatestCursor(rows);
-          setCursor(latest);
-          setSelectedDay(getBusiestDay(rows, latest.year, latest.month));
+          const latest = rows.reduce((max, row) => (row.date > max ? row.date : max), rows[0].date);
+          setRange({ from: startOfMonth(latest), to: endOfMonth(latest) });
         } else {
           const now = new Date();
-          setCursor({ year: now.getFullYear(), month: now.getMonth() });
+          const iso = dumpISO(now);
+          setRange({ from: startOfMonth(iso), to: endOfMonth(iso) });
         }
       })
       .catch((loadError) => {
@@ -72,44 +232,142 @@ function AnalysisPage() {
     };
   }, []);
 
-  const monthKey = cursor ? toISO(cursor.year, cursor.month, 1).slice(0, 7) : '';
-  const daysInMonth = cursor ? getDaysInMonth(cursor.year, cursor.month) : 0;
-  const offset = cursor ? getFirstWeekdayOffset(cursor.year, cursor.month) : 0;
-  const days = Array.from({ length: daysInMonth }, (_, index) => index + 1);
+  const dataBounds = useMemo(() => {
+    if (expenses.length === 0) return null;
 
-  const monthExpenses = useMemo(
-    () => (monthKey ? expenses.filter((expense) => expense.date.startsWith(monthKey)) : []),
-    [expenses, monthKey]
+    return expenses.reduce(
+      (acc, expense) => ({
+        min: expense.date < acc.min ? expense.date : acc.min,
+        max: expense.date > acc.max ? expense.date : acc.max,
+      }),
+      { min: expenses[0].date, max: expenses[0].date }
+    );
+  }, [expenses]);
+
+  const filtered = useMemo(
+    () =>
+      expenses.filter(
+        (expense) =>
+          expense.date >= range.from &&
+          expense.date <= range.to &&
+          (categories.length === 0 || categories.includes(expense.category))
+      ),
+    [expenses, range, categories]
   );
 
-  const daysWithExpenses = useMemo(
-    () => new Set(monthExpenses.map((expense) => Number(expense.date.slice(8)))),
-    [monthExpenses]
+  const spanDays = range.from && range.to ? diffDays(range.from, range.to) + 1 : 0;
+  const mode = spanDays <= 62 ? 'day' : 'month';
+
+  const buckets = useMemo(() => {
+    if (!range.from || !range.to || spanDays < 1) return [];
+
+    const map = new Map();
+
+    if (mode === 'day') {
+      for (let index = 0; index < spanDays; index += 1) {
+        const date = addDays(range.from, index);
+        map.set(date, {
+          key: date,
+          label: `${date.slice(8)}.${date.slice(5, 7)}`,
+          total: 0,
+          count: 0,
+        });
+      }
+    } else {
+      monthKeysBetween(range.from, range.to).forEach((key) => {
+        const month = Number(key.slice(5, 7)) - 1;
+        map.set(key, {
+          key,
+          label: `${MONTHS_SHORT[month]} ${key.slice(2, 4)}`,
+          total: 0,
+          count: 0,
+        });
+      });
+    }
+
+    filtered.forEach((expense) => {
+      const key = mode === 'day' ? expense.date : expense.date.slice(0, 7);
+      const bucket = map.get(key);
+      if (bucket) {
+        bucket.total += expense.amount;
+        bucket.count += 1;
+      }
+    });
+
+    return Array.from(map.values());
+  }, [filtered, range, spanDays, mode]);
+
+  const total = useMemo(
+    () => filtered.reduce((sum, expense) => sum + expense.amount, 0),
+    [filtered]
   );
 
-  const monthTotal = useMemo(
-    () => monthExpenses.reduce((sum, expense) => sum + expense.amount, 0),
-    [monthExpenses]
+  const categoryBreakdown = useMemo(
+    () =>
+      CATEGORIES.map((category) => {
+        const rows = filtered.filter((expense) => expense.category === category.name);
+        return {
+          ...category,
+          total: rows.reduce((sum, expense) => sum + expense.amount, 0),
+          count: rows.length,
+        };
+      })
+        .filter((category) => category.total > 0)
+        .sort((a, b) => b.total - a.total),
+    [filtered]
   );
 
-  const dayExpenses = useMemo(
-    () => monthExpenses.filter((expense) => Number(expense.date.slice(8)) === selectedDay),
-    [monthExpenses, selectedDay]
-  );
+  const toggleCategory = (name) => {
+    setCategories((prev) =>
+      prev.includes(name) ? prev.filter((item) => item !== name) : [...prev, name]
+    );
+  };
 
-  const categoryTotals = useMemo(() => getCategoryTotals(dayExpenses), [dayExpenses]);
-  const dayTotal = useMemo(
-    () => dayExpenses.reduce((sum, expense) => sum + expense.amount, 0),
-    [dayExpenses]
-  );
-  const maxCategoryAmount = Math.max(...CATEGORIES.map((cat) => categoryTotals[cat.name] || 0), 1);
+  const applyPreset = (preset) => {
+    if (!dataBounds) return;
 
-  const shiftMonth = (delta) => {
-    if (!cursor) return;
-    const next = new Date(cursor.year, cursor.month + delta, 1);
+    if (preset === 'all') {
+      setRange({ from: dataBounds.min, to: dataBounds.max });
+      return;
+    }
 
-    setCursor({ year: next.getFullYear(), month: next.getMonth() });
-    setSelectedDay(getBusiestDay(expenses, next.getFullYear(), next.getMonth()));
+    const anchor = range.to || dataBounds.max;
+
+    if (preset === 'month') {
+      setRange({ from: startOfMonth(anchor), to: endOfMonth(anchor) });
+    }
+
+    if (preset === 'quarter') {
+      setRange({ from: startOfMonthShifted(anchor, -2), to: endOfMonth(anchor) });
+    }
+
+    if (preset === 'year') {
+      const year = anchor.slice(0, 4);
+      setRange({ from: `${year}-01-01`, to: `${year}-12-31` });
+    }
+  };
+
+  const isPresetActive = (preset) => {
+    if (!range.from || !range.to) return false;
+
+    const { from, to } = range;
+    if (preset === 'month') return from === startOfMonth(to) && to === endOfMonth(to);
+    if (preset === 'quarter') return from === startOfMonthShifted(to, -2) && to === endOfMonth(to);
+    if (preset === 'year') {
+      return from === `${to.slice(0, 4)}-01-01` && to === `${to.slice(0, 4)}-12-31`;
+    }
+    if (preset === 'all') {
+      return Boolean(dataBounds) && from === dataBounds.min && to === dataBounds.max;
+    }
+    return false;
+  };
+
+  const handleFromChange = (value) => {
+    setRange((prev) => ({ from: value, to: value > prev.to ? value : prev.to }));
+  };
+
+  const handleToChange = (value) => {
+    setRange((prev) => ({ from: value < prev.from ? value : prev.from, to: value }));
   };
 
   return (
@@ -121,108 +379,158 @@ function AnalysisPage() {
         {status === 'loading' && <p className="analysis-state">Загружаем данные…</p>}
         {status === 'error' && <p className="analysis-state analysis-state--error">{error}</p>}
 
-        {status === 'ready' && cursor && (
-          <div className="analysis-content">
-            {/* Календарь */}
-            <div className="calendar-card">
-              <h2 className="calendar-title">Период</h2>
-
-              <div className="calendar-nav">
-                <button
-                  type="button"
-                  className="calendar-nav__button"
-                  onClick={() => shiftMonth(-1)}
-                  aria-label="Предыдущий месяц"
-                >
-                  ‹
-                </button>
-                <span className="calendar-nav__label">
-                  {MONTHS[cursor.month]} {cursor.year}
-                </span>
-                <button
-                  type="button"
-                  className="calendar-nav__button"
-                  onClick={() => shiftMonth(1)}
-                  aria-label="Следующий месяц"
-                >
-                  ›
-                </button>
-              </div>
-
-              <div className="calendar-header" aria-hidden="true">
-                {WEEKDAYS.map((weekday) => (
-                  <span key={weekday}>{weekday}</span>
-                ))}
-              </div>
-
-              <div className="calendar-grid">
-                {Array.from({ length: offset }, (_, index) => (
-                  <span key={`empty-${index}`} className="calendar-day-empty" />
-                ))}
-
-                {days.map((day) => (
+        {status === 'ready' && (
+          <>
+            <div className="analysis-filters">
+              <div className="filter-group">
+                <span className="filter-label">Диапазон дат</span>
+                <div className="filter-dates">
+                  <div className="filter-date">
+                    <span className="filter-date-label">с</span>
+                    <DatePicker value={range.from} onChange={handleFromChange} />
+                  </div>
+                  <div className="filter-date">
+                    <span className="filter-date-label">по</span>
+                    <DatePicker value={range.to} onChange={handleToChange} />
+                  </div>
+                </div>
+                <div className="filter-presets">
                   <button
-                    key={day}
                     type="button"
-                    className={[
-                      'calendar-day',
-                      daysWithExpenses.has(day) ? 'calendar-day--filled' : 'calendar-day--empty',
-                      selectedDay === day ? 'calendar-day--active' : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    onClick={() => setSelectedDay(day)}
-                    aria-pressed={selectedDay === day}
-                    aria-label={`${day} ${MONTHS_GENITIVE[cursor.month]} ${cursor.year}`}
+                    className={isPresetActive('month') ? 'is-active' : ''}
+                    onClick={() => applyPreset('month')}
                   >
-                    {day}
+                    Месяц
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    className={isPresetActive('quarter') ? 'is-active' : ''}
+                    onClick={() => applyPreset('quarter')}
+                  >
+                    3 месяца
+                  </button>
+                  <button
+                    type="button"
+                    className={isPresetActive('year') ? 'is-active' : ''}
+                    onClick={() => applyPreset('year')}
+                  >
+                    Год
+                  </button>
+                  <button
+                    type="button"
+                    className={isPresetActive('all') ? 'is-active' : ''}
+                    onClick={() => applyPreset('all')}
+                  >
+                    Всё время
+                  </button>
+                </div>
               </div>
 
-              <p className="calendar-note">
-                За {MONTHS[cursor.month].toLowerCase()} {cursor.year}: {formatAmount(monthTotal)} ₽
-              </p>
+              <div className="filter-group">
+                <span className="filter-label">Категории</span>
+                <div className="filter-chips">
+                  <button
+                    type="button"
+                    className={`filter-chip ${categories.length === 0 ? 'filter-chip--active' : ''}`}
+                    onClick={() => setCategories([])}
+                  >
+                    Все
+                  </button>
+                  {CATEGORIES.map((category) => (
+                    <button
+                      key={category.id}
+                      type="button"
+                      className={`filter-chip ${
+                        categories.includes(category.name) ? 'filter-chip--active' : ''
+                      }`}
+                      onClick={() => toggleCategory(category.name)}
+                      aria-pressed={categories.includes(category.name)}
+                    >
+                      {category.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Диаграмма */}
-            <div className="chart-card">
-              <div className="chart-header">
-                <h2 className="chart-total">{formatAmount(dayTotal)} ₽</h2>
-                <p className="chart-period">
-                  Расходы за {selectedDay} {MONTHS_GENITIVE[cursor.month]} {cursor.year}
-                </p>
+            <div className="analysis-card">
+              <div className="chart-toolbar">
+                <div>
+                  <p className="chart-range">
+                    {formatDate(range.from)} — {formatDate(range.to)}
+                    {categories.length > 0 ? ` · ${categories.join(', ')}` : ' · все категории'}
+                  </p>
+                  <h2 className="chart-total">{formatAmount(total)} ₽</h2>
+                </div>
+
+                <div className="view-switch" role="group" aria-label="Вид диаграммы">
+                  <button
+                    type="button"
+                    className={`view-switch__button ${chartType === 'bar' ? 'view-switch__button--active' : ''}`}
+                    onClick={() => setChartType('bar')}
+                    aria-pressed={chartType === 'bar'}
+                  >
+                    Столбцы
+                  </button>
+                  <button
+                    type="button"
+                    className={`view-switch__button ${chartType === 'line' ? 'view-switch__button--active' : ''}`}
+                    onClick={() => setChartType('line')}
+                    aria-pressed={chartType === 'line'}
+                  >
+                    График
+                  </button>
+                </div>
               </div>
 
-              {dayTotal > 0 ? (
-                <div className="chart-container">
-                  {CATEGORIES.map((category) => {
-                    const amount = categoryTotals[category.name] || 0;
-                    return (
-                      <div key={category.id} className="chart-bar-wrapper">
-                        <div
-                          className="chart-bar"
-                          style={{
-                            backgroundColor: amount > 0 ? category.color : 'transparent',
-                            height:
-                              amount > 0
-                                ? `${Math.max((amount / maxCategoryAmount) * 300, 10)}px`
-                                : '0px',
-                          }}
-                        />
-                        <div className="chart-label">
-                          <span className="chart-amount">{formatAmount(amount)} ₽</span>
-                          <span className="chart-category">{category.name}</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+              {filtered.length > 0 ? (
+                <>
+                  <SpendChart buckets={buckets} chartType={chartType} />
+                  <p className="chart-caption">
+                    {mode === 'day' ? 'По дням' : 'По месяцам'} · {filtered.length} записей ·
+                    средний чек {formatAmount(Math.round(total / filtered.length))} ₽ ·{' '}
+                    {formatAmount(Math.round(total / Math.max(spanDays, 1)))} ₽ в день
+                  </p>
+                </>
               ) : (
-                <p className="chart-empty">В этот день расходов нет — выберите другую дату.</p>
+                <p className="analysis-state">
+                  За выбранный период и категории расходов нет — измените диапазон дат.
+                </p>
               )}
             </div>
-          </div>
+
+            {categoryBreakdown.length > 0 && (
+              <div className="analysis-card">
+                <h2 className="breakdown-title">По категориям</h2>
+                <ul className="breakdown-list">
+                  {categoryBreakdown.map((category) => (
+                    <li key={category.id} className="breakdown-item">
+                      <span
+                        className="breakdown-dot"
+                        style={{ backgroundColor: category.color }}
+                        aria-hidden="true"
+                      />
+                      <span className="breakdown-name">{category.name}</span>
+                      <span className="breakdown-count">{category.count} записей</span>
+                      <span className="breakdown-bar">
+                        <span
+                          className="breakdown-bar-fill"
+                          style={{
+                            width: `${Math.round((category.total / total) * 100)}%`,
+                            backgroundColor: category.color,
+                          }}
+                        />
+                      </span>
+                      <span className="breakdown-sum">{formatAmount(category.total)} ₽</span>
+                      <span className="breakdown-share">
+                        {Math.round((category.total / total) * 100)}%
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

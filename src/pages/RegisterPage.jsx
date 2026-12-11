@@ -1,28 +1,36 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import Header from '../components/Header';
+import { useAuth } from '../auth/AuthContext';
 import './RegisterPage.css';
 
 function RegisterPage() {
+  const { user, signUp } = useAuth();
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(false);
-  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    
-    const emailValid = email.includes('@') && email.includes('.');
-    
-    if (!name || !emailValid || !password) {
-      setError(true);
-      return;
+  if (user) return <Navigate to="/" replace />;
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError('');
+
+    try {
+      await signUp({ name: name.trim(), login: login.trim(), password });
+    } catch (submitError) {
+      setError(submitError.message);
+    } finally {
+      setSubmitting(false);
     }
-    
-    setError(false);
-    navigate('/');
   };
+
+  const isEmpty = !name.trim() || !login.trim() || !password;
 
   return (
     <div className="auth-page">
@@ -33,49 +41,53 @@ function RegisterPage() {
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <input
               type="text"
-              className={'auth-input' + (error && !name ? ' auth-input--error' : '') + (name ? ' auth-input--filled' : '')}
-              placeholder={error && !name ? 'Имя *' : 'Имя'}
+              className={`auth-input ${name ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
+              placeholder="Имя"
+              autoComplete="name"
               value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setError(false);
+              onChange={(event) => {
+                setName(event.target.value);
+                setError('');
               }}
             />
             <input
               type="text"
-              className={'auth-input' + (error && !email.includes('@') ? ' auth-input--error' : '') + (email ? ' auth-input--filled' : '')}
-              placeholder={error && !email.includes('@') ? 'Эл. почта *' : 'Эл. почта'}
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setError(false);
+              className={`auth-input ${login ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
+              placeholder="Логин (латиница, 3–20 символов)"
+              autoComplete="username"
+              value={login}
+              onChange={(event) => {
+                setLogin(event.target.value);
+                setError('');
               }}
             />
             <input
               type="password"
-              className={'auth-input' + (error && !password ? ' auth-input--error' : '') + (password ? ' auth-input--filled' : '')}
-              placeholder={error && !password ? 'Пароль *' : 'Пароль'}
+              className={`auth-input ${password ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
+              placeholder="Пароль (от 4 символов)"
+              autoComplete="new-password"
               value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setError(false);
+              onChange={(event) => {
+                setPassword(event.target.value);
+                setError('');
               }}
             />
-            
+
             {error && (
-              <p className="auth-error-message">
-                Упс! Введенные вами данные некорректны. Введите данные корректно и повторите попытку.
+              <p className="auth-error-message" role="alert">
+                {error}
               </p>
             )}
-            
-            <button 
-              type="submit" 
-              className={'auth-button' + (error ? ' auth-button--disabled' : '')}
-              disabled={error}
+
+            <button
+              type="submit"
+              className={`auth-button ${submitting || isEmpty ? 'auth-button--disabled' : ''}`}
+              disabled={submitting || isEmpty}
             >
-              Зарегистрироваться
+              {submitting ? 'Создаём…' : 'Зарегистрироваться'}
             </button>
           </form>
+
           <div className="auth-footer">
             <p className="auth-footer-text">Уже есть аккаунт?</p>
             <Link to="/login" className="auth-footer-link">
