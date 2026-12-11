@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import Header from '../components/Header';
 import DatePicker from '../components/DatePicker';
 import { createExpense, deleteExpense, fetchExpenses } from '../api/expenses';
-import { CATEGORIES, formatAmount, formatDate, groupExpenses } from '../data/expenses';
+import { CATEGORIES, formatAmount, formatDate, groupExpenses, recordsWord } from '../data/expenses';
 import './HomePage.css';
 
 // По умолчанию раскрыт только самый свежий месяц, остальные месяцы свёрнуты.
@@ -178,7 +178,7 @@ function HomePage() {
                 <p className="table-summary">
                   {isLoading
                     ? 'Загрузка данных…'
-                    : `${summary.count.toLocaleString('ru-RU')} записей · ${summary.months} мес · ${formatAmount(summary.total)} ₽`}
+                    : `${recordsWord(summary.count)} · ${summary.months} мес · ${formatAmount(summary.total)} ₽`}
                 </p>
               </div>
               <button
@@ -251,8 +251,7 @@ function HomePage() {
                               </span>
                               <span className="group-name">{yearGroup.year} год</span>
                               <span className="group-meta">
-                                {yearGroup.months.length} мес ·{' '}
-                                {yearGroup.count.toLocaleString('ru-RU')} записей ·{' '}
+                                {yearGroup.months.length} мес · {recordsWord(yearGroup.count)} ·{' '}
                                 {formatAmount(yearGroup.total)} ₽
                               </span>
                             </button>
@@ -282,7 +281,7 @@ function HomePage() {
                                       {monthGroup.label} {yearGroup.year}
                                     </span>
                                     <span className="group-meta">
-                                      {monthGroup.count.toLocaleString('ru-RU')} записей ·{' '}
+                                      {recordsWord(monthGroup.count)} ·{' '}
                                       {formatAmount(monthGroup.total)} ₽
                                     </span>
                                   </button>

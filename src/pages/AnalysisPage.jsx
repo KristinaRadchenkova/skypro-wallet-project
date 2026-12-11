@@ -2,7 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import Header from '../components/Header';
 import DatePicker from '../components/DatePicker';
 import { fetchExpenses } from '../api/expenses';
-import { CATEGORIES, MONTHS_SHORT, formatAmount, formatDate, toISO } from '../data/expenses';
+import {
+  CATEGORIES,
+  MONTHS_SHORT,
+  formatAmount,
+  formatDate,
+  recordsWord,
+  toISO,
+} from '../data/expenses';
 import './AnalysisPage.css';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -487,7 +494,7 @@ function AnalysisPage() {
                 <>
                   <SpendChart buckets={buckets} chartType={chartType} />
                   <p className="chart-caption">
-                    {mode === 'day' ? 'По дням' : 'По месяцам'} · {filtered.length} записей ·
+                    {mode === 'day' ? 'По дням' : 'По месяцам'} · {recordsWord(filtered.length)} ·
                     средний чек {formatAmount(Math.round(total / filtered.length))} ₽ ·{' '}
                     {formatAmount(Math.round(total / Math.max(spanDays, 1)))} ₽ в день
                   </p>
@@ -511,7 +518,7 @@ function AnalysisPage() {
                         aria-hidden="true"
                       />
                       <span className="breakdown-name">{category.name}</span>
-                      <span className="breakdown-count">{category.count} записей</span>
+                      <span className="breakdown-count">{recordsWord(category.count)}</span>
                       <span className="breakdown-bar">
                         <span
                           className="breakdown-bar-fill"
