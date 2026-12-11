@@ -1,18 +1,18 @@
 [
   {
-    "id": "user-misha",
+    "_id": "bd8f9016e8a1075da1fd4341",
     "login": "misha",
     "name": "Миша",
-    "salt": "7737f30bf6f1296a729dd622cedab62a",
-    "passwordHash": "931114b7973836f77a02c59bb26187336ada68a29f18ac0c0aeb1586494432cbf41b13e6ce2fa11d74d8ca365347b4a8902dcf1753d23f1bf006c2f7c4d5ca14",
-    "createdAt": "2026-12-11T14:57:17.306Z"
+    "salt": "e55ca00943f0be2846115b853531955a",
+    "passwordHash": "98e3262b72ba9eb522b071cc5f8b8e81b5b34d2332275ad3e1c679e59c65d0a12d04cdfc32c9f47351e4bc6d7cac1c2449bb5c31e85ce331d73e846002126af9",
+    "createdAt": "2026-12-11T17:12:06.667Z"
   },
   {
-    "id": "user-anya",
+    "_id": "5fe24e96437c06419ab46e60",
     "login": "anya",
     "name": "Аня",
-    "salt": "846b08d8ae6f490c33be82699a6af4c7",
-    "passwordHash": "096b98d8c29c290cb9150f546a8d554ebf5ee462c2b4b2ac73fa031bb0c39a50c9cc5275c041e7483c139487f55e9b6e2ec5b1c97e3787d639abfce33304ec43",
-    "createdAt": "2026-12-11T14:57:17.330Z"
+    "salt": "cc20b089a200b184dcf5cdc140b15501",
+    "passwordHash": "30c2c9999f50b1a4b62d86af35059c8edf6f962dc06322299178bdf90422a4ed3b90304258c9f7c97209ecbbb655b5dbeb38a228b7f37b3212878bf522e16f8a",
+    "createdAt": "2026-12-11T17:12:06.691Z"
   }
 ]

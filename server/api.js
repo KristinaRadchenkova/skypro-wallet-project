@@ -14,7 +14,8 @@ const COOKIE_NAME = 'wallet_session';
 const SESSION_TTL = 7 * 24 * 60 * 60 * 1000;
 const MAX_BODY = 64 * 1024;
 
-const CATEGORIES = ['Еда', 'Транспорт', 'Жильё', 'Развлечения', 'Образование', 'Другое'];
+// Категории хранятся слагами (как в образце: food, joy, ...), подписи — на клиенте.
+const CATEGORIES = ['food', 'transport', 'housing', 'joy', 'education', 'other'];
 const LOGIN_RE = /^[a-z0-9_-]{3,20}$/;
 
 function ensureDirs() {
@@ -66,6 +67,14 @@ function saveExpenses(login, rows) {
   writeJson(accountsFile(login), rows);
 }
 
+// 24-символьный hex, как ObjectId в Mongo: 8 символов времени + 16 случайных.
+function objectId() {
+  const timestamp = Math.floor(Date.now() / 1000)
+    .toString(16)
+    .padStart(8, '0');
+  return `${timestamp}${crypto.randomBytes(8).toString('hex')}`;
+}
+
 function sendJson(res, status, payload) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -115,7 +124,7 @@ function getSessionUser(req) {
   const session = readSessionToken(token, getSecret());
   if (!session) return null;
 
-  return readUsers().find((user) => user.id === session.userId) || null;
+  return readUsers().find((user) => user._id === session.userId) || null;
 }
 
 function setSessionCookie(res, token) {
@@ -130,7 +139,23 @@ function clearSessionCookie(res) {
 }
 
 function publicUser(user) {
-  return { id: user.id, login: user.login, name: user.name };
+  return { _id: user._id, login: user.login, name: user.name };
+}
+
+// Дата хранится как ISO-строка UTC: полночь понедельника по местному времени → предыдущий день 21:00Z.
+function normalizeDate(value) {
+  const raw = String(value ?? '').trim();
+  if (!raw) return null;
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    const [year, month, day] = raw.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    if (Number.isNaN(date.getTime())) return null;
+    return date.toISOString();
+  }
+
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
 function validateExpense(payload) {
@@ -138,15 +163,15 @@ function validateExpense(payload) {
 
   const description = String(payload.description ?? '').trim();
   if (!description || description.length > 120) return 'Описание: 1–120 символов';
-  if (!CATEGORIES.includes(payload.category)) return 'Неизвестная категория';
+  if (!CATEGORIES.includes(payload.category)) {
+    return `Категория должна быть одной из: ${CATEGORIES.join(', ')}`;
+  }
 
-  const date = String(payload.date ?? '');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'Дата должна быть в формате YYYY-MM-DD';
-  if (Number.isNaN(new Date(`${date}T00:00:00`).getTime())) return 'Некорректная дата';
+  if (!normalizeDate(payload.date)) return 'Дата должна быть ISO-строкой или YYYY-MM-DD';
 
-  const amount = Number(payload.amount);
-  if (!Number.isFinite(amount) || amount <= 0 || amount > 1_000_000_000) {
-    return 'Сумма должна быть положительным числом';
+  const sum = Number(payload.sum);
+  if (!Number.isFinite(sum) || sum <= 0 || sum > 1_000_000_000) {
+    return 'Поле sum должно быть положительным числом';
   }
 
   return null;
@@ -185,7 +210,7 @@ async function handleAuth(req, res, pathname) {
       return sendJson(res, 401, { error: 'Неверный логин или пароль' });
     }
 
-    const token = createSessionToken(user.id, getSecret(), SESSION_TTL);
+    const token = createSessionToken(user._id, getSecret(), SESSION_TTL);
     setSessionCookie(res, token);
     return sendJson(res, 200, publicUser(user));
   }
@@ -203,7 +228,7 @@ async function handleAuth(req, res, pathname) {
 
     const { salt, passwordHash } = hashPassword(payload.password);
     const user = {
-      id: crypto.randomUUID(),
+      _id: objectId(),
       login,
       name: String(payload.name).trim(),
       salt,
@@ -214,7 +239,7 @@ async function handleAuth(req, res, pathname) {
     saveUsers([...users, user]);
     saveExpenses(login, []);
 
-    const token = createSessionToken(user.id, getSecret(), SESSION_TTL);
+    const token = createSessionToken(user._id, getSecret(), SESSION_TTL);
     setSessionCookie(res, token);
     return sendJson(res, 201, publicUser(user));
   }
@@ -242,11 +267,12 @@ async function handleExpenses(req, res, pathname) {
 
     const rows = readExpenses(user.login);
     const expense = {
-      id: `api-${Date.now().toString(36)}-${rows.length}`,
+      _id: objectId(),
+      userId: user._id,
       description: String(payload.description).trim(),
       category: payload.category,
-      date: payload.date,
-      amount: Math.round(Number(payload.amount)),
+      date: normalizeDate(payload.date),
+      sum: Math.round(Number(payload.sum)),
     };
 
     saveExpenses(user.login, [expense, ...rows]);
@@ -255,16 +281,16 @@ async function handleExpenses(req, res, pathname) {
 
   if (pathname.startsWith('/api/expenses/') && req.method === 'DELETE') {
     const id = decodeURIComponent(pathname.replace('/api/expenses/', ''));
-    if (!id) return sendJson(res, 400, { error: 'Не указан id' });
+    if (!id) return sendJson(res, 400, { error: 'Не указан _id' });
 
     const rows = readExpenses(user.login);
-    const nextRows = rows.filter((row) => row.id !== id);
+    const nextRows = rows.filter((row) => row._id !== id);
     if (nextRows.length === rows.length) {
       return sendJson(res, 404, { error: `Запись ${id} не найдена` });
     }
 
     saveExpenses(user.login, nextRows);
-    return sendJson(res, 200, { ok: true, id, removed: rows.length - nextRows.length });
+    return sendJson(res, 200, { ok: true, _id: id, removed: rows.length - nextRows.length });
   }
 
   res.setHeader('Allow', 'GET, POST, DELETE');

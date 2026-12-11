@@ -1,16 +1,31 @@
 // Справочники и хелперы для работы с расходами.
-// Сами данные лежат в data/expenses.json и отдаются через /api/expenses (см. vite.config.js).
+//
+// Запись хранится в data/accounts/<login>.json в таком виде:
+// { "_id": "67e4688c8d573f845a6083f3",
+//   "userId": "67e2cba0d743f2b960865bcb",
+//   "description": "test1",
+//   "category": "joy",
+//   "date": "2025-12-11T21:00:00.000Z",
+//   "sum": 1 }
 
 export const CATEGORIES = [
   { id: 'food', name: 'Еда', icon: '🍔', color: '#C8B5FF' },
   { id: 'transport', name: 'Транспорт', icon: '', color: '#FFB84D' },
   { id: 'housing', name: 'Жильё', icon: '', color: '#97E7FF' },
-  { id: 'entertainment', name: 'Развлечения', icon: '🎬', color: '#9F9FFF' },
+  { id: 'joy', name: 'Развлечения', icon: '🎬', color: '#9F9FFF' },
   { id: 'education', name: 'Образование', icon: '', color: '#A5FF8F' },
   { id: 'other', name: 'Другое', icon: '', color: '#FFB8B8' },
 ];
 
-export const CATEGORY_NAMES = CATEGORIES.map((category) => category.name);
+export const CATEGORY_IDS = CATEGORIES.map((category) => category.id);
+
+export function categoryName(slug) {
+  return CATEGORIES.find((category) => category.id === slug)?.name ?? slug;
+}
+
+export function categoryColor(slug) {
+  return CATEGORIES.find((category) => category.id === slug)?.color ?? '#D1D1D1';
+}
 
 export const MONTHS = [
   'Январь',
@@ -42,8 +57,6 @@ export const MONTHS_GENITIVE = [
   'декабря',
 ];
 
-export const WEEKDAYS = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
-
 export const MONTHS_SHORT = [
   'янв',
   'фев',
@@ -59,15 +72,31 @@ export const MONTHS_SHORT = [
   'дек',
 ];
 
+export const WEEKDAYS = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+
 const pad = (value) => String(value).padStart(2, '0');
 
 export function toISO(year, month, day) {
   return `${year}-${pad(month + 1)}-${pad(day)}`;
 }
 
-export function formatDate(iso) {
-  if (!iso) return '';
-  const [year, month, day] = iso.split('-');
+// Дата записи приходит ISO-строкой UTC; в интерфейсе показываем локальный день.
+export function dateKey(value) {
+  if (!value) return '';
+
+  const raw = String(value);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+  const date = new Date(raw);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return toISO(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+export function formatDate(value) {
+  const key = dateKey(value);
+  if (!key) return '';
+  const [year, month, day] = key.split('-');
   return `${day}.${month}.${year}`;
 }
 
@@ -103,15 +132,22 @@ export function getFirstWeekdayOffset(year, month) {
   return (new Date(year, month, 1).getDay() + 6) % 7;
 }
 
-const compareDesc = (a, b) => Number(b) - Number(a);
+const byDateDesc = (a, b) => {
+  const left = dateKey(a.date);
+  const right = dateKey(b.date);
+  if (left === right) return String(b.date).localeCompare(String(a.date));
+  return right.localeCompare(left);
+};
 
 export function groupExpenses(expenses) {
   const years = new Map();
 
   expenses.forEach((expense) => {
-    const [yearKey, monthKey] = expense.date.split('-');
-    const year = Number(yearKey);
-    const month = Number(monthKey) - 1;
+    const key = dateKey(expense.date);
+    if (!key) return;
+
+    const year = Number(key.slice(0, 4));
+    const month = Number(key.slice(5, 7)) - 1;
 
     if (!years.has(year)) {
       years.set(year, { year, count: 0, total: 0, months: new Map() });
@@ -131,30 +167,20 @@ export function groupExpenses(expenses) {
     const monthGroup = yearGroup.months.get(month);
     monthGroup.items.push(expense);
     monthGroup.count += 1;
-    monthGroup.total += expense.amount;
+    monthGroup.total += expense.sum;
     yearGroup.count += 1;
-    yearGroup.total += expense.amount;
+    yearGroup.total += expense.sum;
   });
 
   return Array.from(years.values())
-    .sort((a, b) => compareDesc(a.year, b.year))
+    .sort((a, b) => b.year - a.year)
     .map((yearGroup) => ({
       ...yearGroup,
       months: Array.from(yearGroup.months.values())
-        .sort((a, b) => compareDesc(a.month, b.month))
+        .sort((a, b) => b.month - a.month)
         .map((monthGroup) => ({
           ...monthGroup,
-          items: [...monthGroup.items].sort((a, b) =>
-            a.date < b.date ? 1 : a.date > b.date ? -1 : 0
-          ),
+          items: [...monthGroup.items].sort(byDateDesc),
         })),
     }));
-}
-
-export function getCategoryTotals(expenses) {
-  const totals = Object.fromEntries(CATEGORY_NAMES.map((name) => [name, 0]));
-  expenses.forEach((expense) => {
-    totals[expense.category] = (totals[expense.category] || 0) + expense.amount;
-  });
-  return totals;
 }

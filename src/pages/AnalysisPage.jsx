@@ -5,6 +5,8 @@ import { fetchExpenses } from '../api/expenses';
 import {
   CATEGORIES,
   MONTHS_SHORT,
+  categoryName,
+  dateKey,
   formatAmount,
   formatDate,
   recordsWord,
@@ -220,11 +222,13 @@ function AnalysisPage() {
         setStatus('ready');
 
         if (rows.length > 0) {
-          const latest = rows.reduce((max, row) => (row.date > max ? row.date : max), rows[0].date);
+          const latest = rows.reduce(
+            (max, row) => (dateKey(row.date) > max ? dateKey(row.date) : max),
+            dateKey(rows[0].date)
+          );
           setRange({ from: startOfMonth(latest), to: endOfMonth(latest) });
         } else {
-          const now = new Date();
-          const iso = dumpISO(now);
+          const iso = dumpISO(new Date());
           setRange({ from: startOfMonth(iso), to: endOfMonth(iso) });
         }
       })
@@ -243,22 +247,27 @@ function AnalysisPage() {
     if (expenses.length === 0) return null;
 
     return expenses.reduce(
-      (acc, expense) => ({
-        min: expense.date < acc.min ? expense.date : acc.min,
-        max: expense.date > acc.max ? expense.date : acc.max,
-      }),
-      { min: expenses[0].date, max: expenses[0].date }
+      (acc, expense) => {
+        const key = dateKey(expense.date);
+        return {
+          min: key < acc.min ? key : acc.min,
+          max: key > acc.max ? key : acc.max,
+        };
+      },
+      { min: dateKey(expenses[0].date), max: dateKey(expenses[0].date) }
     );
   }, [expenses]);
 
   const filtered = useMemo(
     () =>
-      expenses.filter(
-        (expense) =>
-          expense.date >= range.from &&
-          expense.date <= range.to &&
+      expenses.filter((expense) => {
+        const key = dateKey(expense.date);
+        return (
+          key >= range.from &&
+          key <= range.to &&
           (categories.length === 0 || categories.includes(expense.category))
-      ),
+        );
+      }),
     [expenses, range, categories]
   );
 
@@ -293,10 +302,10 @@ function AnalysisPage() {
     }
 
     filtered.forEach((expense) => {
-      const key = mode === 'day' ? expense.date : expense.date.slice(0, 7);
+      const key = mode === 'day' ? dateKey(expense.date) : dateKey(expense.date).slice(0, 7);
       const bucket = map.get(key);
       if (bucket) {
-        bucket.total += expense.amount;
+        bucket.total += expense.sum;
         bucket.count += 1;
       }
     });
@@ -304,18 +313,15 @@ function AnalysisPage() {
     return Array.from(map.values());
   }, [filtered, range, spanDays, mode]);
 
-  const total = useMemo(
-    () => filtered.reduce((sum, expense) => sum + expense.amount, 0),
-    [filtered]
-  );
+  const total = useMemo(() => filtered.reduce((sum, expense) => sum + expense.sum, 0), [filtered]);
 
   const categoryBreakdown = useMemo(
     () =>
       CATEGORIES.map((category) => {
-        const rows = filtered.filter((expense) => expense.category === category.name);
+        const rows = filtered.filter((expense) => expense.category === category.id);
         return {
           ...category,
-          total: rows.reduce((sum, expense) => sum + expense.amount, 0),
+          total: rows.reduce((sum, expense) => sum + expense.sum, 0),
           count: rows.length,
         };
       })
@@ -324,9 +330,9 @@ function AnalysisPage() {
     [filtered]
   );
 
-  const toggleCategory = (name) => {
+  const toggleCategory = (id) => {
     setCategories((prev) =>
-      prev.includes(name) ? prev.filter((item) => item !== name) : [...prev, name]
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
@@ -448,10 +454,10 @@ function AnalysisPage() {
                       key={category.id}
                       type="button"
                       className={`filter-chip ${
-                        categories.includes(category.name) ? 'filter-chip--active' : ''
+                        categories.includes(category.id) ? 'filter-chip--active' : ''
                       }`}
-                      onClick={() => toggleCategory(category.name)}
-                      aria-pressed={categories.includes(category.name)}
+                      onClick={() => toggleCategory(category.id)}
+                      aria-pressed={categories.includes(category.id)}
                     >
                       {category.name}
                     </button>
@@ -465,7 +471,9 @@ function AnalysisPage() {
                 <div>
                   <p className="chart-range">
                     {formatDate(range.from)} — {formatDate(range.to)}
-                    {categories.length > 0 ? ` · ${categories.join(', ')}` : ' · все категории'}
+                    {categories.length > 0
+                      ? ` · ${categories.map(categoryName).join(', ')}`
+                      : ' · все категории'}
                   </p>
                   <h2 className="chart-total">{formatAmount(total)} ₽</h2>
                 </div>

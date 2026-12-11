@@ -3,6 +3,11 @@
 //
 // Миша (misha / misha123) — больше транспорта и жилья.
 // Аня  (anya  / anya123)  — больше еды, развлечений и образования.
+//
+// Формат записи (как в образце):
+// { "_id": "67e4688c8d573f845a6083f3", "userId": "67e2cba0d743f2b960865bcb",
+//   "description": "test1", "category": "joy", "date": "2025-12-11T21:00:00.000Z", "sum": 1 }
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,21 +28,14 @@ const ACCOUNTS = [
     password: 'misha123',
     seed: 1701,
     plan: [
-      ['Еда', 30],
-      ['Транспорт', 24],
-      ['Жильё', 8],
-      ['Развлечения', 8],
-      ['Образование', 4],
-      ['Другое', 16],
+      ['food', 30],
+      ['transport', 24],
+      ['housing', 8],
+      ['joy', 8],
+      ['education', 4],
+      ['other', 16],
     ],
-    multipliers: {
-      Еда: 0.9,
-      Транспорт: 1.4,
-      Жильё: 1.2,
-      Развлечения: 0.8,
-      Образование: 1,
-      Другое: 1.1,
-    },
+    multipliers: { food: 0.9, transport: 1.4, housing: 1.2, joy: 0.8, education: 1, other: 1.1 },
   },
   {
     login: 'anya',
@@ -45,26 +43,19 @@ const ACCOUNTS = [
     password: 'anya123',
     seed: 2402,
     plan: [
-      ['Еда', 38],
-      ['Транспорт', 14],
-      ['Жильё', 5],
-      ['Развлечения', 14],
-      ['Образование', 7],
-      ['Другое', 12],
+      ['food', 38],
+      ['transport', 14],
+      ['housing', 5],
+      ['joy', 14],
+      ['education', 7],
+      ['other', 12],
     ],
-    multipliers: {
-      Еда: 1.15,
-      Транспорт: 0.85,
-      Жильё: 1,
-      Развлечения: 1.3,
-      Образование: 1.4,
-      Другое: 0.95,
-    },
+    multipliers: { food: 1.15, transport: 0.85, housing: 1, joy: 1.3, education: 1.4, other: 0.95 },
   },
 ];
 
 const DESCRIPTIONS = {
-  Еда: [
+  food: [
     'Пятёрочка',
     'Магнит',
     'ВкусВилл',
@@ -86,7 +77,7 @@ const DESCRIPTIONS = {
     'Хлеб и Молоко',
     'Суши Wok',
   ],
-  Транспорт: [
+  transport: [
     'Яндекс Такси',
     'Ситидрайв',
     'Метро',
@@ -102,7 +93,7 @@ const DESCRIPTIONS = {
     'S7 Airlines',
     'BlaBlaCar',
   ],
-  Жильё: [
+  housing: [
     'Аренда квартиры',
     'ЖКХ',
     'Электричество',
@@ -114,7 +105,7 @@ const DESCRIPTIONS = {
     'Мебель',
     'Клининг',
   ],
-  Развлечения: [
+  joy: [
     'Кино Октябрь',
     'Театр',
     'Концерт',
@@ -128,7 +119,7 @@ const DESCRIPTIONS = {
     'Фитнес',
     'Настольные игры',
   ],
-  Образование: [
+  education: [
     'Skypro',
     'Stepik',
     'Coursera',
@@ -139,7 +130,7 @@ const DESCRIPTIONS = {
     'Библиотека',
     'Kontur.Школа',
   ],
-  Другое: [
+  other: [
     'Аптека Вита',
     'Стоматология',
     'Летуаль',
@@ -157,12 +148,12 @@ const DESCRIPTIONS = {
 };
 
 const AMOUNT_RANGES = {
-  Еда: [180, 3900],
-  Транспорт: [90, 2400],
-  Жильё: [700, 9000],
-  Развлечения: [300, 6000],
-  Образование: [500, 17000],
-  Другое: [150, 8500],
+  food: [180, 3900],
+  transport: [90, 2400],
+  housing: [700, 9000],
+  joy: [300, 6000],
+  education: [500, 17000],
+  other: [150, 8500],
 };
 
 function mulberry32(seed) {
@@ -177,6 +168,11 @@ function mulberry32(seed) {
 
 const pad = (value) => String(value).padStart(2, '0');
 const daysInMonth = (year, month) => new Date(year, month + 1, 0).getDate();
+
+// 24 hex-символа: детерминированно, чтобы пересид давал те же _id.
+function makeId(...parts) {
+  return crypto.createHash('md5').update(parts.join(':')).digest('hex').slice(0, 24);
+}
 
 function buildMonth(year, month, account) {
   const random = mulberry32(account.seed + year * 100 + month + 1);
@@ -198,7 +194,7 @@ function buildMonth(year, month, account) {
     const multiplier = account.multipliers[category] ?? 1;
     let amount = (min + random() * (max - min)) * multiplier;
 
-    if (category === 'Жильё' && random() < 0.25) {
+    if (category === 'housing' && random() < 0.25) {
       amount = (32000 + random() * 12000) * multiplier;
     }
 
@@ -206,11 +202,12 @@ function buildMonth(year, month, account) {
     const description = pool[Math.floor(random() * pool.length)];
 
     return {
-      id: `${account.login}-${year}-${pad(month + 1)}-${pad(index + 1)}`,
+      _id: makeId(account.login, year, month + 1, index + 1),
+      userId: account.userId,
       description,
       category,
-      date: `${year}-${pad(month + 1)}-${pad(day)}`,
-      amount: Math.round(amount / 10) * 10,
+      date: new Date(year, month, day).toISOString(),
+      sum: Math.round(amount / 10) * 10,
     };
   });
 }
@@ -229,7 +226,7 @@ const users = ACCOUNTS.map((account) => {
   const { salt, passwordHash } = hashPassword(account.password);
 
   return {
-    id: `user-${account.login}`,
+    _id: makeId('user', account.login),
     login: account.login,
     name: account.name,
     salt,
@@ -243,16 +240,17 @@ fs.writeFileSync(USERS_FILE, `${JSON.stringify(users, null, 2)}\n`, 'utf8');
 const legacy = path.join(DATA_DIR, 'expenses.json');
 if (fs.existsSync(legacy)) fs.unlinkSync(legacy);
 
-ACCOUNTS.forEach((account) => {
-  const expenses = buildYear(account);
+ACCOUNTS.forEach((account, index) => {
+  const user = users[index];
+  const expenses = buildYear({ ...account, userId: user._id });
   const file = path.join(ACCOUNTS_DIR, `${account.login}.json`);
   fs.writeFileSync(file, `${JSON.stringify(expenses, null, 2)}\n`, 'utf8');
 
-  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const total = expenses.reduce((sum, expense) => sum + expense.sum, 0);
   console.log(
-    `${account.name} (${account.login} / ${account.password}): ${expenses.length} записей, ${total.toLocaleString('ru-RU')} ₽, файл ${path.relative(ROOT, file)}`
+    `${user.name} (${account.login} / ${account.password}): ${expenses.length} записей, ${total.toLocaleString('ru-RU')} ₽, userId ${user._id}`
   );
 });
 
-console.log(`Пользователи: ${users.map((user) => `${user.name} (${user.login})`).join(', ')}`);
 console.log(`Ровно ${PER_MONTH} записей в месяц, ${YEAR} год.`);
+console.log('Поля записи: _id, userId, description, category, date, sum.');

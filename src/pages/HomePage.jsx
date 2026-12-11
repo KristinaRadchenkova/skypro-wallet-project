@@ -2,7 +2,14 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import Header from '../components/Header';
 import DatePicker from '../components/DatePicker';
 import { createExpense, deleteExpense, fetchExpenses } from '../api/expenses';
-import { CATEGORIES, formatAmount, formatDate, groupExpenses, recordsWord } from '../data/expenses';
+import {
+  CATEGORIES,
+  categoryName,
+  formatAmount,
+  formatDate,
+  groupExpenses,
+  recordsWord,
+} from '../data/expenses';
 import './HomePage.css';
 
 // По умолчанию раскрыт только самый свежий месяц, остальные месяцы свёрнуты.
@@ -35,7 +42,7 @@ function HomePage() {
     description: '',
     category: '',
     date: '',
-    amount: '',
+    sum: '',
   });
 
   useEffect(() => {
@@ -107,7 +114,7 @@ function HomePage() {
 
     try {
       await deleteExpense(id);
-      setExpenses((prev) => prev.filter((expense) => expense.id !== id));
+      setExpenses((prev) => prev.filter((expense) => expense._id !== id));
     } catch (deleteError) {
       setError(deleteError.message);
     }
@@ -118,20 +125,16 @@ function HomePage() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleCategorySelect = (categoryName) => {
-    setFormData((prev) => ({ ...prev, category: categoryName }));
-  };
-
   const handleDateChange = (iso) => {
     setFormData((prev) => ({ ...prev, date: iso }));
   };
 
-  const parsedAmount = Number(String(formData.amount).replace(/[^\d]/g, ''));
+  const parsedSum = Number(String(formData.sum).replace(/[^\d]/g, ''));
   const isFormValid =
     Boolean(formData.description.trim()) &&
     Boolean(formData.category) &&
     Boolean(formData.date) &&
-    parsedAmount > 0;
+    parsedSum > 0;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -145,17 +148,17 @@ function HomePage() {
         description: formData.description.trim(),
         category: formData.category,
         date: formData.date,
-        amount: parsedAmount,
+        sum: parsedSum,
       });
 
-      const [year, month] = created.date.split('-').map(Number);
+      const [year, month] = created.date.split('-');
       setExpenses((prev) => [created, ...prev]);
       setCollapsed((prev) => ({
         ...prev,
         [`y-${year}`]: false,
-        [`m-${year}-${month - 1}`]: false,
+        [`m-${year}-${Number(month) - 1}`]: false,
       }));
-      setFormData({ description: '', category: '', date: '', amount: '' });
+      setFormData({ description: '', category: '', date: '', sum: '' });
     } catch (submitError) {
       setError(submitError.message);
     } finally {
@@ -211,108 +214,108 @@ function HomePage() {
                     <th aria-label="Действия"></th>
                   </tr>
                 </thead>
-                {isLoading && (
-                  <tbody>
+                <tbody>
+                  {isLoading && (
                     <tr>
                       <td colSpan={5} className="table-empty">
                         Загружаем расходы…
                       </td>
                     </tr>
-                  </tbody>
-                )}
+                  )}
 
-                {!isLoading && groups.length === 0 && (
-                  <tbody>
+                  {!isLoading && groups.length === 0 && (
                     <tr>
                       <td colSpan={5} className="table-empty">
                         Расходов пока нет
                       </td>
                     </tr>
-                  </tbody>
-                )}
+                  )}
 
-                {groups.map((yearGroup) => {
-                  const yearKey = `y-${yearGroup.year}`;
-                  const yearCollapsed = Boolean(collapsed[yearKey]);
+                  {groups.map((yearGroup) => {
+                    const yearKey = `y-${yearGroup.year}`;
+                    const yearCollapsed = Boolean(collapsed[yearKey]);
 
-                  return (
-                    <Fragment key={yearKey}>
-                      <tbody>
-                        <tr className="group-row group-row--year">
-                          <td colSpan={5}>
-                            <button
-                              type="button"
-                              className="group-toggle"
-                              onClick={() => toggleGroup(yearKey)}
-                              aria-expanded={!yearCollapsed}
-                            >
-                              <span className="group-caret" aria-hidden="true">
-                                {yearCollapsed ? '▸' : '▾'}
-                              </span>
-                              <span className="group-name">{yearGroup.year} год</span>
-                              <span className="group-meta">
-                                {yearGroup.months.length} мес · {recordsWord(yearGroup.count)} ·{' '}
-                                {formatAmount(yearGroup.total)} ₽
-                              </span>
-                            </button>
-                          </td>
-                        </tr>
-                      </tbody>
+                    return (
+                      <Fragment key={yearKey}>
+                        <tbody>
+                          <tr className="group-row group-row--year">
+                            <td colSpan={5}>
+                              <button
+                                type="button"
+                                className="group-toggle"
+                                onClick={() => toggleGroup(yearKey)}
+                                aria-expanded={!yearCollapsed}
+                              >
+                                <span className="group-caret" aria-hidden="true">
+                                  {yearCollapsed ? '▸' : '▾'}
+                                </span>
+                                <span className="group-name">{yearGroup.year} год</span>
+                                <span className="group-meta">
+                                  {yearGroup.months.length} мес · {recordsWord(yearGroup.count)} ·{' '}
+                                  {formatAmount(yearGroup.total)} ₽
+                                </span>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
 
-                      {!yearCollapsed &&
-                        yearGroup.months.map((monthGroup) => {
-                          const monthKey = `m-${yearGroup.year}-${monthGroup.month}`;
-                          const monthCollapsed = Boolean(collapsed[monthKey]);
+                        {!yearCollapsed &&
+                          yearGroup.months.map((monthGroup) => {
+                            const monthKey = `m-${yearGroup.year}-${monthGroup.month}`;
+                            const monthCollapsed = Boolean(collapsed[monthKey]);
 
-                          return (
-                            <tbody key={monthKey}>
-                              <tr className="group-row group-row--month">
-                                <td colSpan={5}>
-                                  <button
-                                    type="button"
-                                    className="group-toggle group-toggle--month"
-                                    onClick={() => toggleGroup(monthKey)}
-                                    aria-expanded={!monthCollapsed}
-                                  >
-                                    <span className="group-caret" aria-hidden="true">
-                                      {monthCollapsed ? '▸' : '▾'}
-                                    </span>
-                                    <span className="group-name">
-                                      {monthGroup.label} {yearGroup.year}
-                                    </span>
-                                    <span className="group-meta">
-                                      {recordsWord(monthGroup.count)} ·{' '}
-                                      {formatAmount(monthGroup.total)} ₽
-                                    </span>
-                                  </button>
-                                </td>
-                              </tr>
+                            return (
+                              <tbody key={monthKey}>
+                                <tr className="group-row group-row--month">
+                                  <td colSpan={5}>
+                                    <button
+                                      type="button"
+                                      className="group-toggle group-toggle--month"
+                                      onClick={() => toggleGroup(monthKey)}
+                                      aria-expanded={!monthCollapsed}
+                                    >
+                                      <span className="group-caret" aria-hidden="true">
+                                        {monthCollapsed ? '▸' : '▾'}
+                                      </span>
+                                      <span className="group-name">
+                                        {monthGroup.label} {yearGroup.year}
+                                      </span>
+                                      <span className="group-meta">
+                                        {recordsWord(monthGroup.count)} ·{' '}
+                                        {formatAmount(monthGroup.total)} ₽
+                                      </span>
+                                    </button>
+                                  </td>
+                                </tr>
 
-                              {!monthCollapsed &&
-                                monthGroup.items.map((exp) => (
-                                  <tr key={exp.id} className="expense-row">
-                                    <td className="cell-description">{exp.description}</td>
-                                    <td className="cell-category">{exp.category}</td>
-                                    <td className="cell-date">{formatDate(exp.date)}</td>
-                                    <td className="cell-amount">{formatAmount(exp.amount)} ₽</td>
-                                    <td className="cell-actions">
-                                      <button
-                                        type="button"
-                                        className="delete-btn"
-                                        onClick={() => handleDelete(exp.id)}
-                                        aria-label={`Удалить расход ${exp.description}`}
-                                      >
-                                        🗑
-                                      </button>
-                                    </td>
-                                  </tr>
-                                ))}
-                            </tbody>
-                          );
-                        })}
-                    </Fragment>
-                  );
-                })}
+                                {!monthCollapsed &&
+                                  monthGroup.items.map((expense) => (
+                                    <tr key={expense._id} className="expense-row">
+                                      <td className="cell-description">{expense.description}</td>
+                                      <td className="cell-category">
+                                        {categoryName(expense.category)}
+                                      </td>
+                                      <td className="cell-date">{formatDate(expense.date)}</td>
+                                      <td className="cell-amount">{formatAmount(expense.sum)} ₽</td>
+                                      <td className="cell-actions">
+                                        <button
+                                          type="button"
+                                          className="delete-btn"
+                                          onClick={() => handleDelete(expense._id)}
+                                          aria-label={`Удалить расход ${expense.description}`}
+                                        >
+                                          🗑
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  ))}
+                              </tbody>
+                            );
+                          })}
+                      </Fragment>
+                    );
+                  })}
+                </tbody>
               </table>
             </div>
           </div>
@@ -345,10 +348,10 @@ function HomePage() {
                       key={cat.id}
                       type="button"
                       className={`category-chip ${
-                        formData.category === cat.name ? 'category-chip--active' : ''
+                        formData.category === cat.id ? 'category-chip--active' : ''
                       }`}
-                      onClick={() => handleCategorySelect(cat.name)}
-                      aria-pressed={formData.category === cat.name}
+                      onClick={() => setFormData((prev) => ({ ...prev, category: cat.id }))}
+                      aria-pressed={formData.category === cat.id}
                     >
                       <span className="category-icon">{cat.icon}</span>
                       {cat.name}
@@ -365,17 +368,17 @@ function HomePage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="expense-amount">
+                <label className="form-label" htmlFor="expense-sum">
                   Сумма <span className="required">*</span>
                 </label>
                 <input
                   type="text"
-                  id="expense-amount"
-                  name="amount"
+                  id="expense-sum"
+                  name="sum"
                   inputMode="numeric"
-                  className={`form-input ${formData.amount ? 'form-input--filled' : ''}`}
+                  className={`form-input ${formData.sum ? 'form-input--filled' : ''}`}
                   placeholder="3 500"
-                  value={formData.amount}
+                  value={formData.sum}
                   onChange={handleChange}
                 />
               </div>
