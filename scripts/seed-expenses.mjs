@@ -1,5 +1,5 @@
-// Тестовые аккаунты и расходы для них.
-// Запуск: npm run seed  →  перезаписывает data/users.json и data/accounts/*.json
+// Тестовые аккаунты и общая коллекция расходов.
+// Запуск: npm run seed  →  перезаписывает data/users.json и data/expenses.json
 //
 // Миша (misha / misha123) — больше транспорта и жилья.
 // Аня  (anya  / anya123)  — больше еды, развлечений и образования.
@@ -15,8 +15,8 @@ import { hashPassword } from '../server/auth.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DATA_DIR = path.join(ROOT, 'data');
-const ACCOUNTS_DIR = path.join(DATA_DIR, 'accounts');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
+const EXPENSES_FILE = path.join(DATA_DIR, 'expenses.json');
 
 const YEAR = 2026;
 const PER_MONTH = 90;
@@ -220,7 +220,7 @@ function buildYear(account) {
   return expenses.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
-fs.mkdirSync(ACCOUNTS_DIR, { recursive: true });
+fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const users = ACCOUNTS.map((account) => {
   const { salt, passwordHash } = hashPassword(account.password);
@@ -237,14 +237,13 @@ const users = ACCOUNTS.map((account) => {
 
 fs.writeFileSync(USERS_FILE, `${JSON.stringify(users, null, 2)}\n`, 'utf8');
 
-const legacy = path.join(DATA_DIR, 'expenses.json');
-if (fs.existsSync(legacy)) fs.unlinkSync(legacy);
+// Одна общая коллекция: записи обоих аккаунтов в одном массиве, различаются userId.
+const collection = [];
 
 ACCOUNTS.forEach((account, index) => {
   const user = users[index];
   const expenses = buildYear({ ...account, userId: user._id });
-  const file = path.join(ACCOUNTS_DIR, `${account.login}.json`);
-  fs.writeFileSync(file, `${JSON.stringify(expenses, null, 2)}\n`, 'utf8');
+  collection.push(...expenses);
 
   const total = expenses.reduce((sum, expense) => sum + expense.sum, 0);
   console.log(
@@ -252,5 +251,13 @@ ACCOUNTS.forEach((account, index) => {
   );
 });
 
-console.log(`Ровно ${PER_MONTH} записей в месяц, ${YEAR} год.`);
+collection.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+fs.writeFileSync(EXPENSES_FILE, `${JSON.stringify(collection, null, 2)}\n`, 'utf8');
+
+// Старый формат с файлом на аккаунт больше не нужен.
+const legacyDir = path.join(DATA_DIR, 'accounts');
+if (fs.existsSync(legacyDir)) fs.rmSync(legacyDir, { recursive: true, force: true });
+
+console.log(`Всего в data/expenses.json: ${collection.length} записей.`);
+console.log(`Ровно ${PER_MONTH} записей в месяц на аккаунт, ${YEAR} год.`);
 console.log('Поля записи: _id, userId, description, category, date, sum.');

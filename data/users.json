@@ -3,16 +3,16 @@
     "_id": "bd8f9016e8a1075da1fd4341",
     "login": "misha",
     "name": "Миша",
-    "salt": "e55ca00943f0be2846115b853531955a",
-    "passwordHash": "98e3262b72ba9eb522b071cc5f8b8e81b5b34d2332275ad3e1c679e59c65d0a12d04cdfc32c9f47351e4bc6d7cac1c2449bb5c31e85ce331d73e846002126af9",
-    "createdAt": "2026-12-11T17:12:06.667Z"
+    "salt": "122993e82cb5acf24dfb6ad2e5a2c5a6",
+    "passwordHash": "2afc636e4d6e06219ac4ff049efd3484b92118d7dbc5365ccdb348fb49ec92bc10a4e1b11e4495c74f9ef7f7831eb167b6b695287405b96d2a73692c6e711224",
+    "createdAt": "2026-12-11T17:18:25.778Z"
   },
   {
     "_id": "5fe24e96437c06419ab46e60",
     "login": "anya",
     "name": "Аня",
-    "salt": "cc20b089a200b184dcf5cdc140b15501",
-    "passwordHash": "30c2c9999f50b1a4b62d86af35059c8edf6f962dc06322299178bdf90422a4ed3b90304258c9f7c97209ecbbb655b5dbeb38a228b7f37b3212878bf522e16f8a",
-    "createdAt": "2026-12-11T17:12:06.691Z"
+    "salt": "a1ae9cc87ed23f5e9c344ad69c4b5950",
+    "passwordHash": "cd5aa58bf95036e166d1f7bd6a43d4e4ead794660f120fcc7aa1a1234f404d7929de6f01d2392fd8e9f1a69aab27a75286fbd9869f8fe0572d86a2d535e3db10",
+    "createdAt": "2026-12-11T17:18:25.801Z"
   }
 ]

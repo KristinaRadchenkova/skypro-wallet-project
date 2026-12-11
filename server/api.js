@@ -6,8 +6,8 @@ import { createSessionToken, hashPassword, readSessionToken, verifyPassword } fr
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DATA_DIR = path.join(ROOT, 'data');
-const ACCOUNTS_DIR = path.join(DATA_DIR, 'accounts');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
+const EXPENSES_FILE = path.join(DATA_DIR, 'expenses.json');
 const SECRET_FILE = path.join(DATA_DIR, '.secret');
 
 const COOKIE_NAME = 'wallet_session';
@@ -19,7 +19,7 @@ const CATEGORIES = ['food', 'transport', 'housing', 'joy', 'education', 'other']
 const LOGIN_RE = /^[a-z0-9_-]{3,20}$/;
 
 function ensureDirs() {
-  fs.mkdirSync(ACCOUNTS_DIR, { recursive: true });
+  fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
 function getSecret() {
@@ -54,17 +54,14 @@ function saveUsers(users) {
   writeJson(USERS_FILE, users);
 }
 
-function accountsFile(login) {
-  return path.join(ACCOUNTS_DIR, `${login}.json`);
-}
-
-function readExpenses(login) {
-  const rows = readJson(accountsFile(login), []);
+// Одна общая коллекция: записи всех аккаунтов различаются полем userId.
+function readExpenses() {
+  const rows = readJson(EXPENSES_FILE, []);
   return Array.isArray(rows) ? rows : [];
 }
 
-function saveExpenses(login, rows) {
-  writeJson(accountsFile(login), rows);
+function saveExpenses(rows) {
+  writeJson(EXPENSES_FILE, rows);
 }
 
 // 24-символьный hex, как ObjectId в Mongo: 8 символов времени + 16 случайных.
@@ -237,7 +234,6 @@ async function handleAuth(req, res, pathname) {
     };
 
     saveUsers([...users, user]);
-    saveExpenses(login, []);
 
     const token = createSessionToken(user._id, getSecret(), SESSION_TTL);
     setSessionCookie(res, token);
@@ -257,7 +253,8 @@ async function handleExpenses(req, res, pathname) {
   if (!user) return sendJson(res, 401, { error: 'Нужно войти в аккаунт' });
 
   if (pathname === '/api/expenses' && req.method === 'GET') {
-    return sendJson(res, 200, readExpenses(user.login));
+    const rows = readExpenses().filter((row) => row.userId === user._id);
+    return sendJson(res, 200, rows);
   }
 
   if (pathname === '/api/expenses' && req.method === 'POST') {
@@ -265,7 +262,7 @@ async function handleExpenses(req, res, pathname) {
     const problem = validateExpense(payload);
     if (problem) return sendJson(res, 400, { error: problem });
 
-    const rows = readExpenses(user.login);
+    const rows = readExpenses();
     const expense = {
       _id: objectId(),
       userId: user._id,
@@ -275,7 +272,7 @@ async function handleExpenses(req, res, pathname) {
       sum: Math.round(Number(payload.sum)),
     };
 
-    saveExpenses(user.login, [expense, ...rows]);
+    saveExpenses([expense, ...rows]);
     return sendJson(res, 201, expense);
   }
 
@@ -283,14 +280,17 @@ async function handleExpenses(req, res, pathname) {
     const id = decodeURIComponent(pathname.replace('/api/expenses/', ''));
     if (!id) return sendJson(res, 400, { error: 'Не указан _id' });
 
-    const rows = readExpenses(user.login);
-    const nextRows = rows.filter((row) => row._id !== id);
-    if (nextRows.length === rows.length) {
+    const rows = readExpenses();
+    const target = rows.find((row) => row._id === id);
+
+    // Удалять можно только свои записи: чужая для этого пользователя «не найдена».
+    if (!target || target.userId !== user._id) {
       return sendJson(res, 404, { error: `Запись ${id} не найдена` });
     }
 
-    saveExpenses(user.login, nextRows);
-    return sendJson(res, 200, { ok: true, _id: id, removed: rows.length - nextRows.length });
+    const nextRows = rows.filter((row) => row._id !== id);
+    saveExpenses(nextRows);
+    return sendJson(res, 200, { ok: true, _id: id, removed: 1 });
   }
 
   res.setHeader('Allow', 'GET, POST, DELETE');
