@@ -1,12 +1,36 @@
 .home-page {
-  min-height: 100vh;
-  background-color: #F5F5F7;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #f5f5f7;
+}
+
+/* Короткое окно: отпускаем страницу в обычный скролл, иначе форма не влезает */
+@media (max-height: 720px) {
+  .home-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .expenses-table-scroll {
+    max-height: 55vh;
+  }
 }
 
 .home-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 20px;
+  box-sizing: border-box;
 }
 
 .home-title {
@@ -18,17 +42,54 @@
 
 .home-content {
   display: grid;
+  flex: 1;
   grid-template-columns: 1fr 380px;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
+  min-height: 0;
 }
 
 .expenses-table-card,
 .new-expense-card {
-  background: #ffffff;
-  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   padding: 32px;
+  border-radius: 24px;
+  background: #ffffff;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Таблица не растягивает страницу: скролл внутри карточки */
+.expenses-table-card {
+  overflow: hidden;
+}
+
+.expenses-table-scroll {
+  flex: 1;
+  min-height: 240px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c8b5ff transparent;
+  overscroll-behavior: contain;
+}
+
+.expenses-table-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.expenses-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.expenses-table-scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #d9d9e0;
+}
+
+.expenses-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7b2ff2;
 }
 
 .table-title,
@@ -46,18 +107,18 @@
 
 .expenses-table th {
   text-align: left;
-  padding: 12px 16px;
+  padding: 12px;
   font-size: 14px;
   color: #999999;
   font-weight: 400;
-  border-bottom: 1px solid #E5E5E5;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .expenses-table td {
   padding: 16px;
   font-size: 14px;
   color: #000000;
-  border-bottom: 1px solid #F0F0F0;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .delete-btn {
@@ -75,6 +136,7 @@
 
 .form-group {
   margin-bottom: 20px;
+  text-align: left;
 }
 
 .form-label {
@@ -86,13 +148,13 @@
 }
 
 .required {
-  color: #FF4D4F;
+  color: #ff4d4f;
 }
 
 .form-input {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid #D1D1D1;
+  border: 1px solid #d1d1d1;
   border-radius: 8px;
   font-size: 14px;
   color: #000000;
@@ -108,8 +170,8 @@
 
 .form-input:focus,
 .form-input--filled {
-  border-color: #7B2FF2;
-  background-color: #F3E8FF;
+  border-color: #7b2ff2;
+  background-color: #f3e8ff;
 }
 
 .category-chips {
@@ -123,7 +185,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border: 1px solid #D1D1D1;
+  border: 1px solid #d1d1d1;
   border-radius: 20px;
   background: #ffffff;
   font-size: 13px;
@@ -133,13 +195,13 @@
 }
 
 .category-chip:hover {
-  border-color: #7B2FF2;
+  border-color: #7b2ff2;
 }
 
 .category-chip--active {
-  background: #7B2FF2;
+  background: #7b2ff2;
   color: #ffffff;
-  border-color: #7B2FF2;
+  border-color: #7b2ff2;
 }
 
 .category-icon {
@@ -149,7 +211,7 @@
 .submit-button {
   width: 100%;
   padding: 16px;
-  background-color: #7B2FF2;
+  background-color: #7b2ff2;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -161,10 +223,231 @@
 }
 
 .submit-button:hover:not(.submit-button--disabled) {
-  background-color: #6A1FE0;
+  background-color: #6a1fe0;
 }
 
 .submit-button--disabled {
-  background-color: #B0B0B0;
+  background-color: #b0b0b0;
   cursor: not-allowed;
+}
+
+/* Заголовок таблицы с итогами */
+.table-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.table-header .table-title {
+  margin: 0 0 6px 0;
+}
+
+.table-summary {
+  margin: 0;
+  font-size: 13px;
+  color: #999999;
+}
+
+.collapse-all {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid #d1d1d1;
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.collapse-all:hover {
+  border-color: #7b2ff2;
+  color: #7b2ff2;
+}
+
+/* Таблица: шапка и группировка */
+.expenses-table {
+  table-layout: fixed;
+}
+
+.expenses-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #ffffff;
+  white-space: nowrap;
+}
+
+.col-category {
+  width: 132px;
+}
+
+.col-date {
+  width: 100px;
+}
+
+.col-amount {
+  width: 104px;
+}
+
+.col-actions {
+  width: 60px;
+}
+
+.group-row td {
+  padding: 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Заголовок месяца липнет под шапкой таблицы */
+.group-row--month td {
+  position: sticky;
+  top: 51px;
+  z-index: 1;
+  background: #fafafb;
+  box-shadow: 0 1px 0 #f0f0f0;
+}
+
+.group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: #f3e8ff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.group-toggle:hover {
+  background: #eadbff;
+}
+
+.group-row--year .group-toggle {
+  background: #e6d5ff;
+}
+
+.group-row--year .group-toggle:hover {
+  background: #dcc6ff;
+}
+
+.group-row--month .group-toggle {
+  padding-left: 26px;
+  background: #fafafb;
+}
+
+.group-row--month .group-toggle:hover {
+  background: #f3e8ff;
+}
+
+.group-toggle--month {
+  font-weight: 500;
+}
+
+.group-caret {
+  width: 12px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #7b2ff2;
+}
+
+.group-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-row--month .group-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.group-meta {
+  margin-left: auto;
+  font-size: 12px;
+  color: #6b6375;
+  white-space: nowrap;
+}
+
+.expense-row td {
+  padding: 14px 12px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expense-row .cell-description {
+  padding-left: 32px;
+}
+
+.expense-row:hover td {
+  background: #fafafb;
+}
+
+.expenses-table .cell-date {
+  color: #666666;
+  font-variant-numeric: tabular-nums;
+}
+
+.expenses-table .cell-category {
+  color: #666666;
+}
+
+.expenses-table .cell-amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.expenses-table th.cell-amount {
+  text-align: right;
+}
+
+.expenses-table .cell-actions {
+  text-align: right;
+}
+
+.table-empty {
+  text-align: center;
+  color: #999999;
+  padding: 32px 16px;
+}
+
+.table-header {
+  flex-shrink: 0;
+}
+
+.collapse-all:disabled {
+  border-color: #e5e5e5;
+  color: #b0b0b0;
+  cursor: default;
+}
+
+.data-error,
+.form-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #c0392b;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.form-error {
+  margin: 0 0 12px;
+}
+
+.data-error {
+  flex-shrink: 0;
 }
