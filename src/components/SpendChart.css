@@ -1,0 +1,23 @@
+.spend-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+
+.chart-axis {
+  font-family: inherit;
+  font-size: 11px;
+  fill: #9a94a6;
+}
+
+.chart-marker-value {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  fill: #7b2ff2;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}

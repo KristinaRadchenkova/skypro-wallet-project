@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import Header from '../components/Header';
 import { useAuth } from '../auth/AuthContext';
-import './RegisterPage.css';
+import '../styles/auth.css';
 
 function RegisterPage() {
   const { user, signUp } = useAuth();
