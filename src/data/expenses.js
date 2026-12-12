@@ -9,12 +9,12 @@
 //   "sum": 1 }
 
 export const CATEGORIES = [
-  { id: 'food', name: 'Еда', icon: '🍔', color: '#C8B5FF' },
-  { id: 'transport', name: 'Транспорт', icon: '', color: '#FFB84D' },
-  { id: 'housing', name: 'Жильё', icon: '', color: '#97E7FF' },
-  { id: 'joy', name: 'Развлечения', icon: '🎬', color: '#9F9FFF' },
-  { id: 'education', name: 'Образование', icon: '', color: '#A5FF8F' },
-  { id: 'other', name: 'Другое', icon: '', color: '#FFB8B8' },
+  { id: 'food', name: 'Еда', color: '#C8B5FF' },
+  { id: 'transport', name: 'Транспорт', color: '#FFB84D' },
+  { id: 'housing', name: 'Жильё', color: '#97E7FF' },
+  { id: 'joy', name: 'Развлечения', color: '#9F9FFF' },
+  { id: 'education', name: 'Образование', color: '#A5FF8F' },
+  { id: 'other', name: 'Другое', color: '#FFB8B8' },
 ];
 
 export const CATEGORY_IDS = CATEGORIES.map((category) => category.id);
