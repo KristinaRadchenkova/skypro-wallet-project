@@ -21,10 +21,14 @@ import {
   monthKeysBetween,
   shiftMonths,
   startOfMonth,
+  startOfWeek,
+  weekKeysBetween,
 } from '../utils/dates';
 import './AnalysisPage.css';
 
 const MAX_DAY_MODE_SPAN = 62;
+const MAX_WEEK_MODE_SPAN = 200;
+const MODE_LABELS = { day: 'По дням', week: 'По неделям', month: 'По месяцам' };
 
 function AnalysisPage() {
   const { expenses, status, error } = useExpenses();
@@ -75,7 +79,11 @@ function AnalysisPage() {
   );
 
   const spanDays = range.from && range.to ? diffDays(range.from, range.to) + 1 : 0;
-  const mode = spanDays <= MAX_DAY_MODE_SPAN ? 'day' : 'month';
+
+  // До двух месяцев — по дням, до ~полугода — по неделям (сюда попадает «3 месяца»), дальше — по месяцам.
+  let mode = 'month';
+  if (spanDays <= MAX_DAY_MODE_SPAN) mode = 'day';
+  else if (spanDays <= MAX_WEEK_MODE_SPAN) mode = 'week';
 
   const buckets = useMemo(() => {
     if (!range.from || !range.to || spanDays < 1) return [];
@@ -92,6 +100,17 @@ function AnalysisPage() {
           count: 0,
         });
       }
+    } else if (mode === 'week') {
+      weekKeysBetween(range.from, range.to).forEach((key) => {
+        // Первая неделя может начинаться раньше диапазона — подписываем её началом периода.
+        const labelStart = key < range.from ? range.from : key;
+        map.set(key, {
+          key,
+          label: `${labelStart.slice(8)}.${labelStart.slice(5, 7)}`,
+          total: 0,
+          count: 0,
+        });
+      });
     } else {
       monthKeysBetween(range.from, range.to).forEach((key) => {
         const month = Number(key.slice(5, 7)) - 1;
@@ -104,9 +123,14 @@ function AnalysisPage() {
       });
     }
 
+    const bucketKeyOf = (dayKey) => {
+      if (mode === 'day') return dayKey;
+      if (mode === 'week') return startOfWeek(dayKey);
+      return dayKey.slice(0, 7);
+    };
+
     filtered.forEach((expense) => {
-      const dayKey = dateKey(expense.date);
-      const bucket = map.get(mode === 'day' ? dayKey : dayKey.slice(0, 7));
+      const bucket = map.get(bucketKeyOf(dateKey(expense.date)));
       if (bucket) {
         bucket.total += expense.sum;
         bucket.count += 1;
@@ -244,8 +268,8 @@ function AnalysisPage() {
                 <>
                   <SpendChart buckets={buckets} chartType={chartType} />
                   <p className="chart-caption">
-                    {mode === 'day' ? 'По дням' : 'По месяцам'} · {recordsWord(filtered.length)} ·
-                    средний чек {formatAmount(Math.round(total / filtered.length))} ₽ ·{' '}
+                    {MODE_LABELS[mode]} · {recordsWord(filtered.length)} · средний чек{' '}
+                    {formatAmount(Math.round(total / filtered.length))} ₽ ·{' '}
                     {formatAmount(Math.round(total / Math.max(spanDays, 1)))} ₽ в день
                   </p>
                 </>

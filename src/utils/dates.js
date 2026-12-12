@@ -38,6 +38,27 @@ export function shiftMonths(iso, delta) {
   return dayISO(new Date(date.getFullYear(), date.getMonth() + delta, 1));
 }
 
+// Понедельник недели, в которую попадает день.
+export function startOfWeek(iso) {
+  const date = parseDay(iso);
+  const offset = (date.getDay() + 6) % 7;
+  date.setDate(date.getDate() - offset);
+  return dayISO(date);
+}
+
+export function weekKeysBetween(from, to) {
+  const keys = [];
+  const last = startOfWeek(to);
+  let cursor = startOfWeek(from);
+
+  while (cursor <= last) {
+    keys.push(cursor);
+    cursor = addDays(cursor, 7);
+  }
+
+  return keys;
+}
+
 export function monthKeysBetween(from, to) {
   const keys = [];
   let year = Number(from.slice(0, 4));
