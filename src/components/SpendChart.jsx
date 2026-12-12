@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { compactAmount, niceMax } from '../utils/dates';
 import { formatAmount } from '../data/expenses';
 import './SpendChart.css';
@@ -8,6 +9,9 @@ const PADDING = { top: 20, right: 16, bottom: 36, left: 72 };
 
 // Столбцы и линейный график по готовым бакетам { key, label, total }.
 function SpendChart({ buckets, chartType }) {
+  const svgRef = useRef(null);
+  const [hoverIndex, setHoverIndex] = useState(null);
+
   const innerWidth = WIDTH - PADDING.left - PADDING.right;
   const innerHeight = HEIGHT - PADDING.top - PADDING.bottom;
   const maxValue = niceMax(Math.max(...buckets.map((bucket) => bucket.total), 1));
@@ -26,12 +30,41 @@ function SpendChart({ buckets, chartType }) {
 
   const ticks = Array.from({ length: 5 }, (_, index) => (maxValue / 4) * index);
 
+  // Данные пересчитались — старый индекс наведения больше не актуален.
+  useEffect(() => {
+    setHoverIndex(null);
+  }, [buckets, chartType]);
+
+  // Переводим координату курсора в индекс ближайшей точки графика.
+  const handleMove = (event) => {
+    if (chartType !== 'line' || !svgRef.current) return;
+
+    const rect = svgRef.current.getBoundingClientRect();
+    if (rect.width === 0) return;
+
+    const x = ((event.clientX - rect.left) / rect.width) * WIDTH;
+    const index = Math.round((x - PADDING.left - slot / 2) / slot);
+    setHoverIndex(Math.max(0, Math.min(buckets.length - 1, index)));
+  };
+
+  const handleLeave = () => setHoverIndex(null);
+
+  const hovered = hoverIndex !== null && chartType === 'line' ? buckets[hoverIndex] : null;
+  const hoverX = hovered ? xCenter(hoverIndex) : 0;
+  const hoverY = hovered ? yOf(hovered.total) : 0;
+  const labelAnchor =
+    hoverX < PADDING.left + 70 ? 'start' : hoverX > WIDTH - PADDING.right - 70 ? 'end' : 'middle';
+  const labelY = Math.max(hoverY - 14, PADDING.top + 10);
+
   return (
     <svg
+      ref={svgRef}
       className="spend-chart"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
       aria-label="График расходов за выбранный период"
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
     >
       <defs>
         <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
@@ -98,11 +131,29 @@ function SpendChart({ buckets, chartType }) {
               fill="#FFFFFF"
               stroke="#7B2FF2"
               strokeWidth="2"
-            >
-              <title>{`${buckets[index].label}: ${formatAmount(buckets[index].total)} ₽`}</title>
-            </circle>
+            />
           ))}
         </>
+      )}
+
+      {/* Вертикальный маркер при наведении на линейный график */}
+      {hovered && (
+        <g className="chart-marker" pointerEvents="none" aria-hidden="true">
+          <line
+            x1={hoverX}
+            x2={hoverX}
+            y1={PADDING.top}
+            y2={baseY}
+            stroke="#7B2FF2"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            opacity="0.6"
+          />
+          <circle cx={hoverX} cy={hoverY} r="5" fill="#7B2FF2" stroke="#FFFFFF" strokeWidth="2" />
+          <text x={hoverX} y={labelY} textAnchor={labelAnchor} className="chart-marker-value">
+            {`${hovered.label} · ${formatAmount(hovered.total)} ₽`}
+          </text>
+        </g>
       )}
 
       <line

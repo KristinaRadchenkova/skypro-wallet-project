@@ -34,7 +34,7 @@ function AnalysisPage() {
   const { expenses, status, error } = useExpenses();
   const [range, setRange] = useState({ from: '', to: '' });
   const [categories, setCategories] = useState([]);
-  const [chartType, setChartType] = useState('bar');
+  const [chartType, setChartType] = useState('line');
 
   // Начальный диапазон — месяц самой свежей записи (или текущий месяц).
   useEffect(() => {
