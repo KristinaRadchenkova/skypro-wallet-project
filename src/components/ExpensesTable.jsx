@@ -138,106 +138,107 @@ function ExpensesTable({ expenses, status, error, onDelete, reveal }) {
               <th aria-label="Действия"></th>
             </tr>
           </thead>
-          <tbody>
-            {isLoading && (
+          {isLoading && (
+            <tbody>
               <tr>
                 <td colSpan={5} className="table-empty">
                   Загружаем расходы…
                 </td>
               </tr>
-            )}
+            </tbody>
+          )}
 
-            {!isLoading && groups.length === 0 && (
+          {!isLoading && groups.length === 0 && (
+            <tbody>
               <tr>
                 <td colSpan={5} className="table-empty">
                   Расходов пока нет
                 </td>
               </tr>
-            )}
+            </tbody>
+          )}
 
-            {groups.map((yearGroup) => {
-              const yearKey = `y-${yearGroup.year}`;
-              const yearCollapsed = Boolean(collapsed[yearKey]);
+          {groups.map((yearGroup) => {
+            const yearKey = `y-${yearGroup.year}`;
+            const yearCollapsed = Boolean(collapsed[yearKey]);
 
-              return (
-                <Fragment key={yearKey}>
-                  <tbody>
-                    <tr className="group-row group-row--year">
-                      <td colSpan={5}>
-                        <button
-                          type="button"
-                          className="group-toggle"
-                          onClick={() => toggleGroup(yearKey)}
-                          aria-expanded={!yearCollapsed}
-                        >
-                          <span className="group-caret" aria-hidden="true">
-                            {yearCollapsed ? '▸' : '▾'}
-                          </span>
-                          <span className="group-name">{yearGroup.year} год</span>
-                          <span className="group-meta">
-                            {yearGroup.months.length} мес · {recordsWord(yearGroup.count)} ·{' '}
-                            {formatAmount(yearGroup.total)} ₽
-                          </span>
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
+            return (
+              <Fragment key={yearKey}>
+                <tbody>
+                  <tr className="group-row group-row--year">
+                    <td colSpan={5}>
+                      <button
+                        type="button"
+                        className="group-toggle"
+                        onClick={() => toggleGroup(yearKey)}
+                        aria-expanded={!yearCollapsed}
+                      >
+                        <span className="group-caret" aria-hidden="true">
+                          {yearCollapsed ? '▸' : '▾'}
+                        </span>
+                        <span className="group-name">{yearGroup.year} год</span>
+                        <span className="group-meta">
+                          {yearGroup.months.length} мес · {recordsWord(yearGroup.count)} ·{' '}
+                          {formatAmount(yearGroup.total)} ₽
+                        </span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
 
-                  {!yearCollapsed &&
-                    yearGroup.months.map((monthGroup) => {
-                      const monthKey = `m-${yearGroup.year}-${monthGroup.month}`;
-                      const monthCollapsed = Boolean(collapsed[monthKey]);
+                {!yearCollapsed &&
+                  yearGroup.months.map((monthGroup) => {
+                    const monthKey = `m-${yearGroup.year}-${monthGroup.month}`;
+                    const monthCollapsed = Boolean(collapsed[monthKey]);
 
-                      return (
-                        <tbody key={monthKey}>
-                          <tr className="group-row group-row--month">
-                            <td colSpan={5}>
-                              <button
-                                type="button"
-                                className="group-toggle group-toggle--month"
-                                onClick={() => toggleGroup(monthKey)}
-                                aria-expanded={!monthCollapsed}
-                              >
-                                <span className="group-caret" aria-hidden="true">
-                                  {monthCollapsed ? '▸' : '▾'}
-                                </span>
-                                <span className="group-name">
-                                  {monthGroup.label} {yearGroup.year}
-                                </span>
-                                <span className="group-meta">
-                                  {recordsWord(monthGroup.count)} · {formatAmount(monthGroup.total)}{' '}
-                                  ₽
-                                </span>
-                              </button>
-                            </td>
-                          </tr>
+                    return (
+                      <tbody key={monthKey}>
+                        <tr className="group-row group-row--month">
+                          <td colSpan={5}>
+                            <button
+                              type="button"
+                              className="group-toggle group-toggle--month"
+                              onClick={() => toggleGroup(monthKey)}
+                              aria-expanded={!monthCollapsed}
+                            >
+                              <span className="group-caret" aria-hidden="true">
+                                {monthCollapsed ? '▸' : '▾'}
+                              </span>
+                              <span className="group-name">
+                                {monthGroup.label} {yearGroup.year}
+                              </span>
+                              <span className="group-meta">
+                                {recordsWord(monthGroup.count)} · {formatAmount(monthGroup.total)} ₽
+                              </span>
+                            </button>
+                          </td>
+                        </tr>
 
-                          {!monthCollapsed &&
-                            monthGroup.items.map((expense) => (
-                              <tr key={expense._id} className="expense-row">
-                                <td className="cell-description">{expense.description}</td>
-                                <td className="cell-category">{categoryName(expense.category)}</td>
-                                <td className="cell-date">{formatDate(expense.date)}</td>
-                                <td className="cell-amount">{formatAmount(expense.sum)} ₽</td>
-                                <td className="cell-actions">
-                                  <button
-                                    type="button"
-                                    className="delete-btn"
-                                    onClick={() => onDelete(expense._id)}
-                                    aria-label={`Удалить расход ${expense.description}`}
-                                  >
-                                    🗑
-                                  </button>
-                                </td>
-                              </tr>
-                            ))}
-                        </tbody>
-                      );
-                    })}
-                </Fragment>
-              );
-            })}
-          </tbody>
+                        {!monthCollapsed &&
+                          monthGroup.items.map((expense) => (
+                            <tr key={expense._id} className="expense-row">
+                              <td className="cell-description">{expense.description}</td>
+                              <td className="cell-category">{categoryName(expense.category)}</td>
+                              <td className="cell-date">{formatDate(expense.date)}</td>
+                              <td className="cell-amount">{formatAmount(expense.sum)} ₽</td>
+                              <td className="cell-actions">
+                                <button
+                                  type="button"
+                                  className="delete-btn"
+                                  onClick={() => onDelete(expense._id)}
+                                  aria-label={`Удалить расход ${expense.description}`}
+                                >
+                                  🗑
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    );
+                  })}
+              </Fragment>
+            );
+          })}
         </table>
       </div>
     </div>
