@@ -79,7 +79,6 @@ function ExpenseForm({ onCreate }) {
                 onClick={() => setForm((prev) => ({ ...prev, category: category.id }))}
                 aria-pressed={form.category === category.id}
               >
-                <span className="category-icon">{category.icon}</span>
                 {category.name}
               </button>
             ))}
