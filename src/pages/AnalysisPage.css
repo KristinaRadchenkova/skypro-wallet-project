@@ -183,19 +183,6 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
-.spend-chart {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 12px;
-}
-
-.chart-axis {
-  font-family: inherit;
-  font-size: 11px;
-  fill: #9a94a6;
-}
-
 .chart-caption {
   margin: 10px 0 0;
   font-size: 13px;

@@ -157,19 +157,30 @@ API (работает в `npm run dev` и `npm run preview`):
 ```
 data/users.json             — аккаунты
 data/expenses.json          — расходы всех аккаунтов (userId)
-server/api.js               — REST: авторизация и расходы
+server/api.js               — маршруты REST и обработчики
+server/http.js              — JSON-ответы, тело запроса, cookie сессии
+server/store.js             — чтение/запись data/*.json, генерация _id
 server/auth.js              — scrypt-хэши и подпись сессии
 scripts/seed-expenses.mjs   — создание демо-аккаунтов и данных
 src/api/client.js           — fetch, ошибки, реакция на 401
 src/api/auth.js             — вход, регистрация, выход, /me
 src/api/expenses.js         — расходы
 src/auth/AuthContext.jsx    — состояние пользователя в приложении
-src/components/ProtectedRoute.jsx — защита маршрутов
-src/components/DatePicker.*  — календарь выбора даты
+src/hooks/useExpenses.js    — загрузка, добавление и удаление расходов
+src/utils/dates.js          — арифметика по дням, «красивый» максимум оси
+src/data/expenses.js        — справочники, форматирование, группировка
+src/styles/auth.css         — общий стиль страниц входа и регистрации
+src/components/ProtectedRoute.jsx   — защита маршрутов
+src/components/ExpensesTable.*      — таблица с группировкой по годам и месяцам
+src/components/ExpenseForm.*        — форма «Новый расход»
+src/components/DatePicker.*         — календарь выбора даты
+src/components/AnalysisFilters.jsx  — диапазон дат и категории
+src/components/SpendChart.*         — столбцы и линейный график (SVG)
+src/components/CategoryBreakdown.jsx — разбивка по категориям
 src/pages/LoginPage.jsx      — вход
 src/pages/RegisterPage.jsx   — регистрация
-src/pages/HomePage.jsx       — таблица расходов с группировкой и форма
-src/pages/AnalysisPage.jsx   — диапазон дат, графики и категории
+src/pages/HomePage.jsx       — компоновка таблицы и формы
+src/pages/AnalysisPage.jsx   — расчёт периода и компоновка аналитики
 vite.config.js              — сборка + подключение API
 ```
 

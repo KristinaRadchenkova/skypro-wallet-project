@@ -1,6 +1,6 @@
 .auth-page {
   min-height: 100vh;
-  background-color: #F5F5F7;
+  background-color: #f5f5f7;
   display: flex;
   flex-direction: column;
 }
@@ -40,7 +40,7 @@
 .auth-input {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid #D1D1D1;
+  border: 1px solid #d1d1d1;
   border-radius: 8px;
   font-size: 16px;
   color: #000000;
@@ -55,27 +55,26 @@
 }
 
 .auth-input:focus {
-  border-color: #7B2FF2;
-  background-color: #F3E8FF;
+  border-color: #7b2ff2;
+  background-color: #f3e8ff;
 }
 
 .auth-input--filled {
-  border-color: #7B2FF2;
-  background-color: #F3E8FF;
+  border-color: #7b2ff2;
+  background-color: #f3e8ff;
 }
 
-/* Состояние ошибки */
 .auth-input--error {
-  border-color: #FF4D4F;
-  background-color: #FFE5E5;
+  border-color: #ff4d4f;
+  background-color: #ffe5e5;
 }
 
 .auth-input--error::placeholder {
-  color: #FF4D4F;
+  color: #ff4d4f;
 }
 
 .auth-error-message {
-  color: #FF4D4F;
+  color: #ff4d4f;
   font-size: 14px;
   text-align: center;
   margin: 8px 0 0 0;
@@ -85,7 +84,7 @@
 .auth-button {
   width: 100%;
   padding: 16px;
-  background-color: #7B2FF2;
+  background-color: #7b2ff2;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -97,11 +96,11 @@
 }
 
 .auth-button:hover:not(.auth-button--disabled) {
-  background-color: #6A1FE0;
+  background-color: #6a1fe0;
 }
 
 .auth-button--disabled {
-  background-color: #B0B0B0;
+  background-color: #b0b0b0;
   cursor: not-allowed;
 }
 
@@ -116,11 +115,18 @@
   margin: 0 0 8px 0;
 }
 
+.auth-footer-link {
+  font-size: 14px;
+  color: #7b2ff2;
+  text-decoration: underline;
+}
+
+/* Подсказка с демо-аккаунтами (только на странице входа) */
 .auth-hint {
   margin-top: 24px;
   padding: 12px 16px;
   border-radius: 12px;
-  background: #F5F5F7;
+  background: #f5f5f7;
   text-align: left;
 }
 
@@ -128,7 +134,7 @@
   margin: 0 0 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #6B6375;
+  color: #6b6375;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -138,10 +144,4 @@
   font-size: 13px;
   color: #333333;
   line-height: 1.6;
-}
-
-.auth-footer-link {
-  font-size: 14px;
-  color: #7B2FF2;
-  text-decoration: underline;
 }

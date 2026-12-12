@@ -1,0 +1,12 @@
+.spend-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+
+.chart-axis {
+  font-family: inherit;
+  font-size: 11px;
+  fill: #9a94a6;
+}
