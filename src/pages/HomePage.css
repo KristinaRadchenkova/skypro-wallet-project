@@ -1,3 +1,4 @@
+
 .home-page {
   display: flex;
   flex-direction: column;
@@ -5,7 +6,7 @@
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
-  background-color: #f5f5f7;
+  background-color: var(--page-bg);
 }
 
 .home-container {
@@ -13,38 +14,145 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  box-sizing: border-box;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
-  box-sizing: border-box;
+  padding: 36px 0 72px;
+}
+
+.home-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.home-new-expense {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.home-new-expense__icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.home-new-expense__icon::before,
+.home-new-expense__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+.home-new-expense__icon::before {
+  width: 8px;
+  height: 1.5px;
+}
+
+.home-new-expense__icon::after {
+  width: 1.5px;
+  height: 8px;
 }
 
 .home-title {
-  margin: 0 0 32px 0;
-  font-size: 40px;
+  margin: 0;
+  flex-shrink: 0;
+  color: var(--ink);
+  font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  line-height: 1.5;
+  text-align: left;
 }
 
 .home-content {
   display: grid;
   flex: 1;
-  grid-template-columns: 1fr 380px;
-  gap: 24px;
+  grid-template-columns: 1fr 379px;
+  gap: 32px;
   align-items: stretch;
   min-height: 0;
 }
 
-/* Короткое окно: отпускаем страницу в обычный скролл, иначе форма не влезает */
-@media (max-height: 720px) {
+@media (max-width: 1280px) {
+  .home-container {
+    padding: 32px 20px 40px;
+  }
+}
+
+@media (max-height: 760px) {
   .home-page {
     height: auto;
     min-height: 100vh;
     overflow: visible;
   }
 
+  .home-container {
+    padding-bottom: 32px;
+  }
+
+  .home-content {
+    min-height: 618px;
+  }
+
   .expenses-table-scroll {
     max-height: 55vh;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .home-container {
+    padding: 22px 16px 24px;
+  }
+
+  .home-head {
+    align-items: flex-end;
+    margin-bottom: 24px;
+  }
+
+  .home-title {
+    font-size: 24px;
+    line-height: 29px;
+  }
+
+  .home-new-expense {
+    display: inline-flex;
+  }
+
+  .home-content {
+    display: block;
+    min-height: 0;
   }
 }

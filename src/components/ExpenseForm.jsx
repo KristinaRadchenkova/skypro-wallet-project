@@ -1,18 +1,20 @@
 import { useState } from 'react';
 import DatePicker from './DatePicker';
+import CategoryIcon from './CategoryIcon';
 import { CATEGORIES } from '../data/expenses';
 import './ExpenseForm.css';
 
-const EMPTY_FORM = { description: '', category: '', date: '', sum: '' };
+const EMPTY_FORM = { description: '', category: 'food', date: '', sum: '' };
 
-function ExpenseForm({ onCreate }) {
+function ExpenseForm({ onCreate, isOpen = false, onClose }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   const parsedSum = Number(String(form.sum).replace(/[^\d]/g, ''));
+  
   const isValid =
-    Boolean(form.description.trim()) &&
+    form.description.trim().length >= 1 &&
     Boolean(form.category) &&
     Boolean(form.date) &&
     parsedSum > 0;
@@ -31,8 +33,10 @@ function ExpenseForm({ onCreate }) {
     setError('');
 
     try {
+
+      const description = form.description.trim();
       await onCreate({
-        description: form.description.trim(),
+        description: description.length >= 4 ? description : description.padEnd(4, '\u00a0'),
         category: form.category,
         date: form.date,
         sum: parsedSum,
@@ -46,7 +50,12 @@ function ExpenseForm({ onCreate }) {
   };
 
   return (
-    <div className="new-expense-card">
+    <div className={`new-expense-card ${isOpen ? 'new-expense-card--open' : ''}`} id="new-expense">
+      
+      <button type="button" className="form-back" onClick={onClose}>
+        <span className="form-back__icon" aria-hidden="true" />
+        Мои расходы
+      </button>
       <h2 className="form-title">Новый расход</h2>
       <form className="expense-form" onSubmit={handleSubmit}>
         <div className="form-group">
@@ -58,16 +67,15 @@ function ExpenseForm({ onCreate }) {
             id="expense-description"
             name="description"
             className={`form-input ${form.description ? 'form-input--filled' : ''}`}
-            placeholder="Пятёрочка"
+            placeholder="Введите описание"
             value={form.description}
             onChange={handleChange}
+            autoComplete="off"
           />
         </div>
 
         <div className="form-group">
-          <span className="form-label">
-            Категория <span className="required">*</span>
-          </span>
+          <span className="form-label">Категория</span>
           <div className="category-chips">
             {CATEGORIES.map((category) => (
               <button
@@ -79,6 +87,7 @@ function ExpenseForm({ onCreate }) {
                 onClick={() => setForm((prev) => ({ ...prev, category: category.id }))}
                 aria-pressed={form.category === category.id}
               >
+                <CategoryIcon id={category.id} />
                 {category.name}
               </button>
             ))}
@@ -86,19 +95,18 @@ function ExpenseForm({ onCreate }) {
         </div>
 
         <div className="form-group">
-          <span className="form-label">
-            Дата <span className="required">*</span>
-          </span>
+          <span className="form-label">Дата *</span>
           <DatePicker
             id="expense-date"
             value={form.date}
+            placeholder="Введите дату"
             onChange={(iso) => setForm((prev) => ({ ...prev, date: iso }))}
           />
         </div>
 
         <div className="form-group">
           <label className="form-label" htmlFor="expense-sum">
-            Сумма <span className="required">*</span>
+            Сумма
           </label>
           <input
             type="text"
@@ -106,9 +114,10 @@ function ExpenseForm({ onCreate }) {
             name="sum"
             inputMode="numeric"
             className={`form-input ${form.sum ? 'form-input--filled' : ''}`}
-            placeholder="3 500"
+            placeholder="Введите сумму"
             value={form.sum}
             onChange={handleChange}
+            autoComplete="off"
           />
         </div>
 

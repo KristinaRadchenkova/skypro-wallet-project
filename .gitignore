@@ -25,3 +25,6 @@ dist-ssr
 
 # локальный секрет подписи cookie
 data/.secret
+
+# локальные снимки экрана
+.screens/

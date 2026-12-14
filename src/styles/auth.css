@@ -1,6 +1,6 @@
 .auth-page {
   min-height: 100vh;
-  background-color: #f5f5f7;
+  background-color: var(--page-bg);
   display: flex;
   flex-direction: column;
 }
@@ -26,7 +26,7 @@
 .auth-title {
   font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: var(--ink);
   text-align: center;
   margin: 0 0 32px 0;
 }
@@ -40,10 +40,10 @@
 .auth-input {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid #d1d1d1;
+  border: 1px solid #d9d9de;
   border-radius: 8px;
   font-size: 16px;
-  color: #000000;
+  color: var(--ink);
   background: #ffffff;
   outline: none;
   transition: all 0.2s;
@@ -51,30 +51,30 @@
 }
 
 .auth-input::placeholder {
-  color: #999999;
+  color: var(--muted);
 }
 
 .auth-input:focus {
-  border-color: #7b2ff2;
-  background-color: #f3e8ff;
+  border-color: var(--accent);
+  background-color: #ede4ff;
 }
 
 .auth-input--filled {
-  border-color: #7b2ff2;
-  background-color: #f3e8ff;
+  border-color: var(--accent);
+  background-color: #ede4ff;
 }
 
 .auth-input--error {
-  border-color: #ff4d4f;
+  border-color: var(--error);
   background-color: #ffe5e5;
 }
 
 .auth-input--error::placeholder {
-  color: #ff4d4f;
+  color: var(--error);
 }
 
 .auth-error-message {
-  color: #ff4d4f;
+  color: var(--error);
   font-size: 14px;
   text-align: center;
   margin: 8px 0 0 0;
@@ -83,8 +83,9 @@
 
 .auth-button {
   width: 100%;
-  padding: 16px;
-  background-color: #7b2ff2;
+  height: 56px;
+  padding: 0 16px;
+  background-color: var(--accent);
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -100,7 +101,8 @@
 }
 
 .auth-button--disabled {
-  background-color: #b0b0b0;
+  background-color: #e6e6ec;
+  color: #9a9aa0;
   cursor: not-allowed;
 }
 
@@ -111,37 +113,17 @@
 
 .auth-footer-text {
   font-size: 14px;
-  color: #999999;
+  color: var(--muted);
   margin: 0 0 8px 0;
 }
 
 .auth-footer-link {
   font-size: 14px;
-  color: #7b2ff2;
+  color: var(--muted);
   text-decoration: underline;
+  transition: color 0.2s;
 }
 
-/* Подсказка с демо-аккаунтами (только на странице входа) */
-.auth-hint {
-  margin-top: 24px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: #f5f5f7;
-  text-align: left;
-}
-
-.auth-hint-title {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b6375;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.auth-hint-text {
-  margin: 0;
-  font-size: 13px;
-  color: #333333;
-  line-height: 1.6;
+.auth-footer-link:hover {
+  color: var(--accent);
 }

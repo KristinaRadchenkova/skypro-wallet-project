@@ -1,16 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createExpense, deleteExpense, fetchExpenses } from '../api/expenses';
+import { useAuth } from '../auth/AuthContext';
 
-// Загрузка и изменение расходов текущего аккаунта.
 export function useExpenses() {
+  const { token } = useAuth();
   const [expenses, setExpenses] = useState([]);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
 
   useEffect(() => {
-    let active = true;
+    if (!token) {
+      setStatus('error');
+      setError('Нужно войти в аккаунт');
+      return undefined;
+    }
 
-    fetchExpenses()
+    let active = true;
+    setStatus('loading');
+    setError('');
+
+    fetchExpenses(token)
       .then((rows) => {
         if (!active) return;
         setExpenses(rows);
@@ -25,23 +34,30 @@ export function useExpenses() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [token]);
 
-  const add = useCallback(async (payload) => {
-    const created = await createExpense(payload);
-    setExpenses((prev) => [created, ...prev]);
-    return created;
-  }, []);
+  const add = useCallback(
+    async (payload) => {
+      const rows = await createExpense(token, payload);
+      setExpenses(rows);
+      setStatus('ready');
+      return rows;
+    },
+    [token]
+  );
 
-  const remove = useCallback(async (id) => {
-    try {
-      await deleteExpense(id);
-      setExpenses((prev) => prev.filter((expense) => expense._id !== id));
-      setError('');
-    } catch (deleteError) {
-      setError(deleteError.message);
-    }
-  }, []);
+  const remove = useCallback(
+    async (id) => {
+      try {
+        const rows = await deleteExpense(token, id);
+        setExpenses(rows);
+        setError('');
+      } catch (deleteError) {
+        setError(deleteError.message);
+      }
+    },
+    [token]
+  );
 
   return { expenses, status, error, add, remove };
 }

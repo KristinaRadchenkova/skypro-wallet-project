@@ -1,58 +1,58 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getMe, loginRequest, logoutRequest, registerRequest } from '../api/auth';
+import { loginRequest, registerRequest } from '../api/auth';
 
+const STORAGE_KEY = 'skypro.wallet.user';
 const AuthContext = createContext(null);
 
+function readStoredUser() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+    return parsed?.token ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(readStoredUser);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    let active = true;
-
-    getMe()
-      .then((me) => {
-        if (active) setUser(me);
-      })
-      .catch(() => {
-        if (active) setUser(null);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    const handleUnauthorized = () => setUser(null);
-    window.addEventListener('auth:unauthorized', handleUnauthorized);
-
-    return () => {
-      active = false;
-      window.removeEventListener('auth:unauthorized', handleUnauthorized);
+    const handleUnauthorized = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      setUser(null);
     };
+
+    window.addEventListener('auth:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized);
   }, []);
 
-  const signIn = useCallback(async (login, password) => {
-    const me = await loginRequest(login, password);
-    setUser(me);
-    return me;
+  const remember = useCallback((nextUser) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
+    setUser(nextUser);
+    return nextUser;
   }, []);
 
-  const signUp = useCallback(async ({ name, login, password }) => {
-    const me = await registerRequest({ name, login, password });
-    setUser(me);
-    return me;
-  }, []);
+  const signIn = useCallback(
+    async (login, password) => remember(await loginRequest(login, password)),
+    [remember]
+  );
 
-  const signOut = useCallback(async () => {
-    try {
-      await logoutRequest();
-    } catch {
-      // Даже если сервер недоступен, локально выходим.
-    }
+  const signUp = useCallback(
+    async (payload) => remember(await registerRequest(payload)),
+    [remember]
+  );
+
+  const signOut = useCallback(() => {
+    localStorage.removeItem(STORAGE_KEY);
     setUser(null);
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, signIn, signUp, signOut }),
+    () => ({ user, loading, token: user?.token ?? null, signIn, signUp, signOut }),
     [user, loading, signIn, signUp, signOut]
   );
 

@@ -17,19 +17,49 @@ function splitISO(iso) {
   return { year, month: month - 1, day };
 }
 
-function DatePicker({ value, onChange, id }) {
+function parseTypedDate(text) {
+  const match = /^(\d{2})\.(\d{2})\.(\d{2}|\d{4})$/.exec(String(text).trim());
+  if (!match) return null;
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = match[3].length === 2 ? 2000 + Number(match[3]) : Number(match[3]);
+  if (month < 1 || month > 12) return null;
+  if (day < 1 || day > getDaysInMonth(year, month - 1)) return null;
+
+  return toISO(year, month - 1, day);
+}
+
+function maskDate(raw) {
+  const digits = String(raw).replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}.${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}.${digits.slice(2, 4)}.${digits.slice(4)}`;
+}
+
+function DatePicker({ value, onChange, id, placeholder = 'Введите дату' }) {
   const [isOpen, setIsOpen] = useState(false);
   const [flipUp, setFlipUp] = useState(false);
+  const [text, setText] = useState(() => (value ? formatDate(value) : ''));
   const [view, setView] = useState(() => {
     const base = value ? splitISO(value) : splitISO(getTodayISO());
     return { year: base.year, month: base.month };
   });
   const rootRef = useRef(null);
+  const inputRef = useRef(null);
   const triggerRef = useRef(null);
-  const popupRef = useRef(null);
 
   const todayISO = getTodayISO();
   const selected = value ? splitISO(value) : null;
+
+  
+  useEffect(() => {
+    const typed = parseTypedDate(text);
+    if ((value || null) !== typed) {
+      setText(value ? formatDate(value) : '');
+    }
+    
+  }, [value]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -42,7 +72,7 @@ function DatePicker({ value, onChange, id }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsOpen(false);
-        triggerRef.current?.focus();
+        inputRef.current?.focus();
       }
     };
 
@@ -68,10 +98,23 @@ function DatePicker({ value, onChange, id }) {
     setIsOpen((prev) => !prev);
   };
 
+  const applyDate = (iso) => {
+    setText(formatDate(iso));
+    onChange(iso);
+  };
+
+  const handleInput = (event) => {
+    const masked = maskDate(event.target.value);
+    setText(masked);
+
+    const iso = parseTypedDate(masked);
+    onChange(iso ?? '');
+  };
+
   const selectDay = (day) => {
-    onChange(toISO(view.year, view.month, day));
+    applyDate(toISO(view.year, view.month, day));
     setIsOpen(false);
-    triggerRef.current?.focus();
+    inputRef.current?.focus();
   };
 
   const stepMonth = (delta) => {
@@ -90,40 +133,41 @@ function DatePicker({ value, onChange, id }) {
 
   return (
     <div className="date-picker" ref={rootRef}>
-      <button
-        type="button"
-        id={id}
-        ref={triggerRef}
-        className={`form-input date-picker__trigger ${value ? 'form-input--filled' : ''}`}
-        onClick={openPopup}
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-        aria-label={value ? `Выбранная дата: ${formatDate(value)}` : 'Выберите дату'}
-      >
-        <span className="date-picker__value">{value ? formatDate(value) : 'дд.мм.гггг'}</span>
-        <span className="date-picker__icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <rect
-              x="3"
-              y="5"
-              width="18"
-              height="16"
-              rx="3"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
+      <div className="date-picker__field">
+        <input
+          type="text"
+          id={id}
+          ref={inputRef}
+          className={`form-input date-picker__input ${value ? 'form-input--filled' : ''}`}
+          placeholder={placeholder}
+          value={text}
+          onChange={handleInput}
+          inputMode="numeric"
+          autoComplete="off"
+          aria-label="Дата"
+        />
+        <button
+          type="button"
+          ref={triggerRef}
+          className="date-picker__toggle"
+          onClick={openPopup}
+          aria-haspopup="dialog"
+          aria-expanded={isOpen}
+          aria-label="Открыть календарь"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" strokeWidth="1.8" />
             <path d="M3 10H21" stroke="currentColor" strokeWidth="1.8" />
             <path d="M8 3V7M16 3V7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
-        </span>
-      </button>
+        </button>
+      </div>
 
       {isOpen && (
         <div
           className={`date-picker__popup ${flipUp ? 'date-picker__popup--up' : ''}`}
           role="dialog"
           aria-label="Календарь"
-          ref={popupRef}
         >
           <div className="date-picker__header">
             <button
@@ -139,9 +183,7 @@ function DatePicker({ value, onChange, id }) {
               <select
                 className="date-picker__select date-picker__select--month"
                 value={view.month}
-                onChange={(event) =>
-                  setView((prev) => ({ ...prev, month: Number(event.target.value) }))
-                }
+                onChange={(event) => setView((prev) => ({ ...prev, month: Number(event.target.value) }))}
                 aria-label="Месяц"
               >
                 {MONTHS.map((month, index) => (
@@ -154,9 +196,7 @@ function DatePicker({ value, onChange, id }) {
               <select
                 className="date-picker__select date-picker__select--year"
                 value={view.year}
-                onChange={(event) =>
-                  setView((prev) => ({ ...prev, year: Number(event.target.value) }))
-                }
+                onChange={(event) => setView((prev) => ({ ...prev, year: Number(event.target.value) }))}
                 aria-label="Год"
               >
                 {YEARS.map((year) => (
@@ -191,10 +231,7 @@ function DatePicker({ value, onChange, id }) {
 
               const iso = toISO(view.year, view.month, day);
               const isSelected =
-                selected &&
-                selected.year === view.year &&
-                selected.month === view.month &&
-                selected.day === day;
+                selected && selected.year === view.year && selected.month === view.month && selected.day === day;
 
               return (
                 <button
@@ -224,9 +261,9 @@ function DatePicker({ value, onChange, id }) {
               onClick={() => {
                 const base = splitISO(todayISO);
                 setView({ year: base.year, month: base.month });
-                onChange(todayISO);
+                applyDate(todayISO);
                 setIsOpen(false);
-                triggerRef.current?.focus();
+                inputRef.current?.focus();
               }}
             >
               Сегодня
@@ -236,9 +273,10 @@ function DatePicker({ value, onChange, id }) {
                 type="button"
                 className="date-picker__clear"
                 onClick={() => {
+                  setText('');
                   onChange('');
                   setIsOpen(false);
-                  triggerRef.current?.focus();
+                  inputRef.current?.focus();
                 }}
               >
                 Очистить
