@@ -1,123 +1,256 @@
+
 .new-expense-card {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   min-height: 0;
   padding: 32px;
   border-radius: 24px;
   background: #ffffff;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.form-back {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.form-back__icon {
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M12 19l-7-7 7-7'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M12 19l-7-7 7-7'/%3E%3C/svg%3E")
+    no-repeat center / contain;
 }
 
 .form-title {
-  margin: 0 0 24px 0;
+  flex-shrink: 0;
+  margin: 0 0 24px;
+  color: var(--ink);
   font-size: 24px;
   font-weight: 700;
-  color: #000000;
-}
-
-.form-group {
-  margin-bottom: 20px;
+  line-height: normal;
   text-align: left;
 }
 
+.expense-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  overflow-y: auto;
+  text-align: left;
+  overscroll-behavior: contain;
+  
+  margin-right: -32px;
+  padding-right: 32px;
+  scrollbar-color: #d9d9d9 transparent;
+  scrollbar-width: thin;
+}
+
+.expense-form::-webkit-scrollbar,
+.new-expense-card::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.expense-form::-webkit-scrollbar-button,
+.new-expense-card::-webkit-scrollbar-button {
+  display: none;
+}
+
+.expense-form::-webkit-scrollbar-track,
+.new-expense-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.expense-form::-webkit-scrollbar-thumb,
+.new-expense-card::-webkit-scrollbar-thumb {
+  border-radius: 30px;
+  background: #d9d9d9;
+}
+
+.expense-form::-webkit-scrollbar-thumb:hover,
+.new-expense-card::-webkit-scrollbar-thumb:hover {
+  background: #bdbdbd;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .form-label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
+  color: var(--ink);
+  font-size: 16px;
   font-weight: 600;
-  color: #000000;
+  line-height: 20px;
+  text-align: left;
 }
 
 .required {
-  color: #ff4d4f;
+  color: var(--ink);
 }
 
 .form-input {
-  width: 100%;
   box-sizing: border-box;
-  padding: 12px 16px;
-  border: 1px solid #d1d1d1;
-  border-radius: 8px;
+  width: 100%;
+  height: 39px;
+  padding: 0 12px;
+  border: 0.5px solid var(--muted);
+  border-radius: 6px;
   background: #ffffff;
-  font-family: inherit;
-  font-size: 14px;
-  color: #000000;
   outline: none;
-  transition: all 0.2s;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 15px;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    border-width 0.2s ease;
 }
 
 .form-input::placeholder {
-  color: #999999;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.form-input:focus,
+.form-input:focus {
+  border-color: var(--accent);
+  border-width: 1px;
+}
+
 .form-input--filled {
-  border-color: #7b2ff2;
-  background-color: #f3e8ff;
+  border-color: var(--accent);
 }
 
 .category-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .category-chip {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border: 1px solid #d1d1d1;
-  border-radius: 20px;
-  background: #ffffff;
-  font-family: inherit;
-  font-size: 13px;
-  color: #000000;
+  gap: 12px;
+  height: 31px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 30px;
+  background: var(--chip-bg);
+  color: var(--ink);
   cursor: pointer;
-  transition: all 0.2s;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .category-chip:hover {
-  border-color: #7b2ff2;
+  background: #ececf1;
 }
 
 .category-chip--active {
-  border-color: #7b2ff2;
-  background: #7b2ff2;
-  color: #ffffff;
-}
-
-.submit-button {
-  width: 100%;
-  margin-top: 8px;
-  padding: 16px;
-  border: none;
-  border-radius: 8px;
-  background-color: #7b2ff2;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  color: #ffffff;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.submit-button:hover:not(.submit-button--disabled) {
-  background-color: #6a1fe0;
-}
-
-.submit-button--disabled {
-  background-color: #b0b0b0;
-  cursor: not-allowed;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .form-error {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #fff1f0;
-  color: #c0392b;
-  font-size: 13px;
+  margin: 0;
+  color: var(--error);
+  font-size: 12px;
   line-height: 1.4;
-  text-align: left;
+}
+
+.submit-button {
+  flex-shrink: 0;
+  height: 39px;
+  margin-top: auto;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  transition: background-color 0.2s ease;
+}
+
+.submit-button:hover:not(.submit-button--disabled) {
+  background: #6126c9;
+}
+
+.submit-button--disabled {
+  background: #d9d9d9;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .new-expense-card {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    box-sizing: border-box;
+    padding: 20px 16px 0;
+    border-radius: 0;
+    background: #ffffff;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    
+    scrollbar-color: #d9d9d9 transparent;
+    scrollbar-width: thin;
+  }
+
+  .new-expense-card--open {
+    display: flex;
+  }
+
+  .form-back {
+    display: inline-flex;
+  }
+
+  .form-title {
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 29px;
+  }
+
+  .expense-form {
+    gap: 24px;
+    padding-bottom: 24px;
+    
+    margin-right: 0;
+    padding-right: 0;
+    overflow-y: visible;
+  }
+
+  .submit-button {
+    position: sticky;
+    bottom: 0;
+    height: 39px;
+  }
 }

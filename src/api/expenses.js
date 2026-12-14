@@ -1,17 +1,20 @@
-// Клиент REST-обёртки над JSON-файлом текущего аккаунта (см. server/api.js).
 
-import { postJson, request } from './client';
 
-const ENDPOINT = '/api/expenses';
+import { request } from './client';
 
-export function fetchExpenses() {
-  return request(ENDPOINT);
+export function fetchExpenses(token) {
+  return request('/transactions', { token });
 }
 
-export function createExpense(payload) {
-  return postJson(ENDPOINT, payload);
+export async function createExpense(token, payload) {
+  const data = await request('/transactions', { method: 'POST', token, body: payload });
+  return data?.transactions ?? [];
 }
 
-export function deleteExpense(id) {
-  return request(`${ENDPOINT}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export async function deleteExpense(token, id) {
+  const data = await request(`/transactions/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    token,
+  });
+  return data?.transactions ?? [];
 }

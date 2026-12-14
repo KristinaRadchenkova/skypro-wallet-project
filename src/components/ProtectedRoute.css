@@ -4,5 +4,5 @@
   justify-content: center;
   min-height: 60vh;
   font-size: 15px;
-  color: #999999;
+  color: var(--muted);
 }

@@ -42,8 +42,9 @@ function LoginPage() {
             <input
               type="text"
               className={`auth-input ${login ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
-              placeholder="Логин"
-              autoComplete="username"
+              placeholder="Эл. почта"
+              autoComplete="email"
+              type="email"
               value={login}
               onChange={(event) => {
                 setLogin(event.target.value);
@@ -76,12 +77,6 @@ function LoginPage() {
               {submitting ? 'Проверяем…' : 'Войти'}
             </button>
           </form>
-
-          <div className="auth-hint">
-            <p className="auth-hint-title">Демо-аккаунты</p>
-            <p className="auth-hint-text">misha / misha123 — Миша</p>
-            <p className="auth-hint-text">anya / anya123 — Аня</p>
-          </div>
 
           <div className="auth-footer">
             <p className="auth-footer-text">Нужно зарегистрироваться?</p>

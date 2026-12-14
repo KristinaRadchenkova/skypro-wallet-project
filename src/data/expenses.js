@@ -1,20 +1,12 @@
-// Справочники и хелперы для работы с расходами.
-//
-// Запись хранится в data/accounts/<login>.json в таком виде:
-// { "_id": "67e4688c8d573f845a6083f3",
-//   "userId": "67e2cba0d743f2b960865bcb",
-//   "description": "test1",
-//   "category": "joy",
-//   "date": "2025-12-11T21:00:00.000Z",
-//   "sum": 1 }
+
 
 export const CATEGORIES = [
   { id: 'food', name: 'Еда', color: '#C8B5FF' },
   { id: 'transport', name: 'Транспорт', color: '#FFB84D' },
-  { id: 'housing', name: 'Жильё', color: '#97E7FF' },
+  { id: 'housing', name: 'Жилье', color: '#97E7FF' },
   { id: 'joy', name: 'Развлечения', color: '#9F9FFF' },
   { id: 'education', name: 'Образование', color: '#A5FF8F' },
-  { id: 'other', name: 'Другое', color: '#FFB8B8' },
+  { id: 'others', name: 'Другое', color: '#FFB8B8' },
 ];
 
 export const CATEGORY_IDS = CATEGORIES.map((category) => category.id);
@@ -80,7 +72,6 @@ export function toISO(year, month, day) {
   return `${year}-${pad(month + 1)}-${pad(day)}`;
 }
 
-// Дата записи приходит ISO-строкой UTC; в интерфейсе показываем локальный день.
 export function dateKey(value) {
   if (!value) return '';
 
@@ -104,7 +95,6 @@ export function formatAmount(amount) {
   return Number(amount).toLocaleString('ru-RU');
 }
 
-// Русские склонения: 1 запись, 2 записи, 5 записей.
 export function plural(count, one, few, many) {
   const mod10 = count % 10;
   const mod100 = count % 100;
@@ -127,7 +117,6 @@ export function getDaysInMonth(year, month) {
   return new Date(year, month + 1, 0).getDate();
 }
 
-// Смещение первого дня месяца при неделе с понедельника.
 export function getFirstWeekdayOffset(year, month) {
   return (new Date(year, month, 1).getDay() + 6) % 7;
 }

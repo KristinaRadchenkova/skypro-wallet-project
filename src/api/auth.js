@@ -1,17 +1,13 @@
-import { postJson, request } from './client';
-
-export function getMe() {
-  return request('/api/auth/me');
-}
+import { request } from './client';
 
 export function loginRequest(login, password) {
-  return postJson('/api/auth/login', { login, password });
+  return request('/user/login', { method: 'POST', body: { login, password } }).then(
+    (data) => data.user
+  );
 }
 
 export function registerRequest({ name, login, password }) {
-  return postJson('/api/auth/register', { name, login, password });
-}
-
-export function logoutRequest() {
-  return request('/api/auth/logout', { method: 'POST' });
+  return request('/user', { method: 'POST', body: { name, login, password } }).then(
+    (data) => data.user
+  );
 }

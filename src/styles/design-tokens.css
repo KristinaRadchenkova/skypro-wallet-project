@@ -1,0 +1,36 @@
+@import '../fonts.css';
+
+:root {
+  --accent: #7334ea;
+  --accent-soft: #f1ebfd;
+  --chip-bg: #f4f5f6;
+  --muted: #999999;
+  --page-bg: #f4f5f6;
+  --ink: #000000;
+  --error: #f25050;
+  --error-bg: #ffebeb;
+  --font: 'Montserrat', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--page-bg);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  border-inline: none;
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+h1,
+h2 {
+  font-family: var(--font);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: normal;
+}

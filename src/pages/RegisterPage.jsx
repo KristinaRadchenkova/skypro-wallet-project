@@ -53,7 +53,7 @@ function RegisterPage() {
             <input
               type="text"
               className={`auth-input ${login ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
-              placeholder="Логин (латиница, 3–20 символов)"
+              placeholder="Эл. почта"
               autoComplete="username"
               value={login}
               onChange={(event) => {
@@ -64,7 +64,7 @@ function RegisterPage() {
             <input
               type="password"
               className={`auth-input ${password ? 'auth-input--filled' : ''} ${error ? 'auth-input--error' : ''}`}
-              placeholder="Пароль (от 4 символов)"
+              placeholder="Пароль (любые символы)"
               autoComplete="new-password"
               value={password}
               onChange={(event) => {

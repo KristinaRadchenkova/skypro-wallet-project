@@ -1,0 +1,42 @@
+.category-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.category-icon--food {
+  -webkit-mask-image: url('../assets/icons/food.svg');
+  mask-image: url('../assets/icons/food.svg');
+}
+
+.category-icon--transport {
+  -webkit-mask-image: url('../assets/icons/transport.svg');
+  mask-image: url('../assets/icons/transport.svg');
+}
+
+.category-icon--housing {
+  -webkit-mask-image: url('../assets/icons/housing.svg');
+  mask-image: url('../assets/icons/housing.svg');
+}
+
+.category-icon--joy {
+  -webkit-mask-image: url('../assets/icons/joy.svg');
+  mask-image: url('../assets/icons/joy.svg');
+}
+
+.category-icon--education {
+  -webkit-mask-image: url('../assets/icons/education.svg');
+  mask-image: url('../assets/icons/education.svg');
+}
+
+.category-icon--others,
+.category-icon--other {
+  -webkit-mask-image: url('../assets/icons/others.svg');
+  mask-image: url('../assets/icons/others.svg');
+}

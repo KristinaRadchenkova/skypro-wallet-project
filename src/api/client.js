@@ -1,12 +1,23 @@
-// Общий HTTP-клиент: JSON, коды ошибок и централизованная реакция на 401.
 
-export async function request(url, options = {}) {
+
+export const API_URL = 'https://wedev-api.sky.pro/api';
+
+export async function request(path, { method = 'GET', body, token } = {}) {
+  const headers = {};
+
+  if (body !== undefined) headers['Content-Type'] = 'text/plain';
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   let response;
 
   try {
-    response = await fetch(url, options);
+    response = await fetch(`${API_URL}${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
   } catch {
-    throw new Error('Нет связи с сервером. Запустите npm run dev');
+    throw new Error('Нет связи с API. Проверьте интернет и попробуйте снова');
   }
 
   const text = await response.text();
@@ -16,16 +27,17 @@ export async function request(url, options = {}) {
     try {
       data = JSON.parse(text);
     } catch {
-      throw new Error('Сервер вернул ответ не в формате JSON');
+      throw new Error('API вернул ответ не в формате JSON');
     }
   }
 
   if (!response.ok) {
-    const error = new Error(data?.error || `Ошибка запроса: HTTP ${response.status}`);
+    const error = new Error(
+      data?.error || data?.message || `Ошибка запроса: HTTP ${response.status}`
+    );
     error.status = response.status;
 
-    // Истёкшая сессия: сообщаем приложению, что пора на страницу входа.
-    if (response.status === 401 && !url.startsWith('/api/auth/')) {
+    if (response.status === 401 && !path.startsWith('/user')) {
       window.dispatchEvent(new Event('auth:unauthorized'));
     }
 
@@ -33,12 +45,4 @@ export async function request(url, options = {}) {
   }
 
   return data;
-}
-
-export function postJson(url, payload) {
-  return request(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
 }
